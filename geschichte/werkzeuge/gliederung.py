@@ -90,9 +90,10 @@ KI_HINWEIS_EK = ("Titelbilder der beiden Bereiche: KI-generierte Illustrationen,
                  "Ausrüstung, Geschütz, Gebäude und Fahnen sind nicht quellengeprüft und in Einzelheiten nicht historisch "
                  "genau. Plakattext und die Inschrift „REICHSTAG“ im Kaiserreich-Bild hat die KI erzeugt. Beide Bilder "
                  "sind Zusammenstellungen, kein realer Moment, und zeigen keine bestimmte Person und keinen bestimmten Ort.")
-KI_HINWEIS_KRIEGE = ("Bilder der drei Kriege: KI-generierte Illustrationen, keine historischen Fotos. Uniformen, Fahnen, "
+KI_HINWEIS_KRIEGE = ("Bilder der vier Kacheln: KI-generierte Illustrationen, keine historischen Fotos. Uniformen, Fahnen, "
                      "Geschütze und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Die Bilder "
-                     "zeigen keinen bestimmten Moment und keine bestimmte Person.")
+                     "zeigen keinen bestimmten Moment und keine bestimmte Person, auch nicht Wilhelm Luchmann. Das Wegschild "
+                     "im Luchmann-Bild hat die KI erzeugt; Regiment Nr. 12 und III. Bataillon passen zu seiner Einheit.")
 KI_HINWEIS_G = ("Titelbilder beider Bereiche: KI-generierte Illustrationen, keine historischen Fotos. Uniformen, "
                 "Fahnen, Gasmasken, Gebäude und Stellungen sind nicht quellengeprüft und in Einzelheiten nicht historisch "
                 "genau. Das Bild der Einigungskriege und des Kaiserreichs ist eine Zusammenstellung aus Schlachtfeld und "
@@ -144,7 +145,7 @@ EK_KACHELN = [
          bild=("geschichte/einigungskriege/bilder/krieg-1870-71.jpg", "50% 50%"),
          text="Frankreich gegen die deutschen Staaten unter preußischer Führung.", hinweis="Mit Reliefkarte und Personen"),
     dict(rubrik="Ein Soldat in zwei Kriegen", titel="Feldwebel Luchmann 1866 und 1870/71", href=SITE + "luchmann187071/",
-         icon="luchmann", muster=True,
+         icon="luchmann", muster=True, bild=("geschichte/einigungskriege/bilder/luchmann.jpg", "50% 22%"),
          text="Ein Soldat aus Brandenburg schrieb seine Erlebnisse später in einem Heft nieder; Karten folgen seinem Text.",
          hinweis="Mit Karten und Quellenabgleich"),
 ]
