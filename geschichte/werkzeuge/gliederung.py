@@ -88,6 +88,10 @@ KI_HINWEIS_EK = ("Titelbilder der beiden Bereiche: KI-generierte Illustrationen,
                  "Ausrüstung, Geschütz, Gebäude und Fahnen sind nicht quellengeprüft und in Einzelheiten nicht historisch "
                  "genau. Plakattext und die Inschrift „REICHSTAG“ im Kaiserreich-Bild hat die KI erzeugt. Beide Bilder "
                  "sind Zusammenstellungen, kein realer Moment, und zeigen keine bestimmte Person und keinen bestimmten Ort.")
+KI_HINWEIS_WK = ("Titelbild des Ersten Weltkriegs: KI-generierte Illustration, kein historisches Foto. Uniformen, "
+                 "Gasmasken und Stellung sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Das "
+                 "Maschinengewehr und seine Lafette hat die KI erzeugt; sie entsprechen keinem bestimmten Modell. Das Bild "
+                 "zeigt keine bestimmte Person und keinen bestimmten Ort.")
 KI_HINWEIS = ("KI-generierte Illustrationen (erstellt mit Gemini und ChatGPT), keine historischen Fotos. Uniformen, "
               "Flaggen, Schriften, Flugzeug und Schiff sind nicht quellengeprüft und zeigen keine bestimmte Person.")
 
@@ -322,11 +326,13 @@ def main():
                   "Feldwebels Luchmann und das Kaiserreich bis 1914.",
              hinweis="Einigungskriege · Kaiserreich 1871–1914"),
         dict(rubrik="Bereich 2 von 2 · 1914–1918", titel="Erster Weltkrieg", href="erster-weltkrieg/", icon="erster-weltkrieg",
+             bild=("geschichte/erster-weltkrieg/bilder/titelbild.jpg", "40% 35%"),
              text="Wie es zum Krieg kam und welche Staaten wann beteiligt waren, dazu Seiten zum Krieg an Land, in der Luft, "
                   "auf See, in Übersee und zum Kaiserreich im Krieg.",
              hinweis="Landkrieg · Luftkrieg · Seekrieg · Übersee · Kaiserreich 1914–1918"),
     ]
-    inhalt = abschnitt("g-bereiche", "Zwei Bereiche", raster(oben, "../", "bereiche-raster zwei", gross=True), sichtbar=False)
+    inhalt = abschnitt("g-bereiche", "Zwei Bereiche", raster(oben, "../", "bereiche-raster zwei", gross=True)
+                       + f'\n    <p class="ki-hinweis"><span class="ki">KI-Bild</span> {e(KI_HINWEIS_WK)}</p>', sichtbar=False)
     inhalt += bezuege("g-bezug", "Bezüge zu den anderen Bereichen", [
         ("Sicherheitspolitik: Die Bundeswehr seit 1955", SITE + "sicherheitspolitik/bundeswehr/",
          "Die Streitkräfte der Bundesrepublik: Gründung 1955, Auftrag im Bündnis und Auslandseinsätze bis heute."),
