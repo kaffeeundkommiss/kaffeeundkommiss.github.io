@@ -314,3 +314,14 @@ body.kk-breit{--kk-max:1200px}
   .bereiche-raster .projekt .titel,.bereiche-raster.zwei .projekt .titel{font-size:20px}
   .bereiche-raster .projekt.vorbereitung .hinweis{display:none}
 }
+
+/* Titelbild in einer Bereichskachel (29.11.2026, gliederung.py kachel() mit "bild"), zuerst Einigungskriege.
+   Das Bild ist KI-generiert und trägt das Schild „KI-Bild“. Startwerte: 220 px hoch, Handy 170 px. */
+.projekt .band.mit-bild{position:relative;height:220px;background:#1d1b17}
+.bereiche-raster.zwei .projekt .band.mit-bild{height:220px}
+.projekt .band.mit-bild .titelbild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:0;margin:0;background:none}
+.projekt .band.mit-bild .ki{position:absolute;top:10px;right:10px;z-index:1}
+.projekt .band.mit-bild img:not(.titelbild){position:relative;z-index:1}
+@media (max-width:640px){
+  .bereiche-raster .projekt .band.mit-bild,.bereiche-raster.zwei .projekt .band.mit-bild{height:170px}
+}

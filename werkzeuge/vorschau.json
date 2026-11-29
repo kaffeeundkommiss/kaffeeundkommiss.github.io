@@ -73,7 +73,8 @@
       "kicker": "Kaffee und Kommiss · Geschichte",
       "titel": "Einigungskriege 1864–1871",
       "unter": "Dänemark 1864, Österreich 1866, Frankreich 1870/71: Ursachen, Anlässe, Karte der Staaten im Zeitverlauf und bekannte Personen.",
-      "karte": "#ek-svg"
+      "vorlage": "geschichte/einigungskriege/werkzeuge/vorschau-bild.html",
+      "alt": "Einigungskriege 1864–1871: KI-generierte Illustration (Soldat mit Pickelhaube an einer Mauer, Verwundetenversorgung, Geschütz), kein historisches Foto. Kaffee und Kommiss"
     },
     {
       "datei": "geschichte/kaiserreich/index.html",
@@ -81,7 +82,8 @@
       "kicker": "Kaffee und Kommiss · Geschichte",
       "titel": "Das Kaiserreich 1871–1914",
       "unter": "Reichsverfassung, Militär im Kaiserreich und Bismarcks Bündnissystem, mit einer Karte der Bündnisse 1871–1907.",
-      "karte": "#ek-svg"
+      "vorlage": "geschichte/kaiserreich/werkzeuge/vorschau-bild.html",
+      "alt": "Das Kaiserreich 1871–1914: KI-generierte Illustration (Offizier mit Pickelhaube, Arbeiter vor einem Parteiplakat, Fabriken, Reichstagsgebäude), kein historisches Foto. Kaffee und Kommiss"
     },
     {
       "datei": "geschichte/erster-weltkrieg/index.html",
