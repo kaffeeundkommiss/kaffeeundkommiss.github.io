@@ -88,6 +88,12 @@ KI_HINWEIS_EK = ("Titelbilder der beiden Bereiche: KI-generierte Illustrationen,
                  "Ausrüstung, Geschütz, Gebäude und Fahnen sind nicht quellengeprüft und in Einzelheiten nicht historisch "
                  "genau. Plakattext und die Inschrift „REICHSTAG“ im Kaiserreich-Bild hat die KI erzeugt. Beide Bilder "
                  "sind Zusammenstellungen, kein realer Moment, und zeigen keine bestimmte Person und keinen bestimmten Ort.")
+KI_HINWEIS_G = ("Titelbilder beider Bereiche: KI-generierte Illustrationen, keine historischen Fotos. Uniformen, "
+                "Fahnen, Gasmasken, Gebäude und Stellungen sind nicht quellengeprüft und in Einzelheiten nicht historisch "
+                "genau. Das Bild der Einigungskriege und des Kaiserreichs ist eine Zusammenstellung aus Schlachtfeld und "
+                "Festsaal, kein realer Moment; Saal und Stadtansicht im Fenster hat die KI erzeugt. Das Maschinengewehr "
+                "und seine Lafette im Weltkriegs-Bild entsprechen keinem bestimmten Modell. Die Bilder zeigen keine "
+                "bestimmte Person und keinen bestimmten Ort.")
 KI_HINWEIS = ("KI-generierte Illustrationen (erstellt mit Gemini und ChatGPT), keine historischen Fotos. Uniformen, "
               "Flaggen, Schriften, Flugzeug und Schiff sind nicht quellengeprüft und zeigen keine bestimmte Person.")
 
@@ -318,15 +324,18 @@ def main():
     oben = [
         dict(rubrik="Bereich 1 von 2 · 1864–1914", titel="Einigungskriege und Kaiserreich", href="einigungskriege-kaiserreich/",
              icon="einigungskriege", muster=True,
+             bild=("geschichte/einigungskriege-kaiserreich/bilder/titelbild.jpg", "50% 30%"),
              text="Die drei Kriege von 1864 bis 1871, an deren Ende das Deutsche Kaiserreich stand, die Erlebnisse des "
                   "Feldwebels Luchmann und das Kaiserreich bis 1914.",
              hinweis="Einigungskriege · Kaiserreich 1871–1914"),
         dict(rubrik="Bereich 2 von 2 · 1914–1918", titel="Erster Weltkrieg", href="erster-weltkrieg/", icon="erster-weltkrieg",
+             bild=("geschichte/erster-weltkrieg/bilder/titelbild.jpg", "40% 35%"),
              text="Wie es zum Krieg kam und welche Staaten wann beteiligt waren, dazu Seiten zum Krieg an Land, in der Luft, "
                   "auf See, in Übersee und zum Kaiserreich im Krieg.",
              hinweis="Landkrieg · Luftkrieg · Seekrieg · Übersee · Kaiserreich 1914–1918"),
     ]
-    inhalt = abschnitt("g-bereiche", "Zwei Bereiche", raster(oben, "../", "bereiche-raster zwei", gross=True), sichtbar=False)
+    inhalt = abschnitt("g-bereiche", "Zwei Bereiche", raster(oben, "../", "bereiche-raster zwei", gross=True)
+                       + f'\n    <p class="ki-hinweis"><span class="ki">KI-Bild</span> {e(KI_HINWEIS_G)}</p>', sichtbar=False)
     inhalt += bezuege("g-bezug", "Bezüge zu den anderen Bereichen", [
         ("Sicherheitspolitik: Die Bundeswehr seit 1955", SITE + "sicherheitspolitik/bundeswehr/",
          "Die Streitkräfte der Bundesrepublik: Gründung 1955, Auftrag im Bündnis und Auslandseinsätze bis heute."),
