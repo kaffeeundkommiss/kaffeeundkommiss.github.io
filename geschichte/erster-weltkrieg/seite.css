@@ -23,6 +23,12 @@ main{gap:30px}
 .abschnitt h2{margin:0 0 4px;font:700 26px/1.05 var(--kk-titel);text-transform:uppercase;letter-spacing:.02em}
 .abschnitt>p.lead{margin:6px 0 14px;color:var(--kk-grau)}
 .abschnitt h3{margin:0;font:700 19px/1.15 var(--kk-titel);text-transform:uppercase;letter-spacing:.02em}
+/* Einklappbare Abschnitte (../einklappen.js): rote Linie wie auf den Kriegsseiten, engerer Abstand zwischen
+   eingeklappten Abschnitten (main hat gap:30px). Startwerte zum Anpassen. */
+.abschnitt.klapp{border-top:3px solid var(--kk-akzent)}
+.abschnitt.klapp > h2.klapp-kopf{margin:0}
+main > .abschnitt.klapp + .abschnitt.klapp{margin-top:-16px}
+main > .klapp-alle{margin:0 0 -22px}
 
 .inhalt{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:10px 0 0;list-style:none;font:500 14px var(--kk-text)}
 .inhalt a{color:var(--kk-tinte);text-decoration-color:var(--kk-akzent);text-underline-offset:3px}
