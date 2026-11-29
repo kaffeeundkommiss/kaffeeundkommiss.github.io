@@ -46,7 +46,8 @@ BULLECOURT = dict(titel="Bullecourt 1917: ein Panzerangriff in Nordfrankreich", 
 RICHTHOFEN = dict(titel="Der „Rote Baron“ und sein Jagdgeschwader 1916–1918", href=SITE + "erster-Weltkrieg/", icon="richthofen",
                   text="Manfred von Richthofen gilt als erfolgreichster Jagdflieger des Krieges. Eine Karte zeigt, wo seine "
                        "Einheit an der Westfront lag; dazu Seiten zu einzelnen Ereignissen bis zu seinem Tod 1918.",
-                  hinweis="Mit Karte und Ereignisseiten")
+                  hinweis="Mit Karte und Ereignisseiten",
+                  bild=("geschichte/erster-weltkrieg/bilder/kacheln/richthofen.jpg", "50% 30%"))
 
 UBOOT = dict(titel="Der U-Boot-Krieg 1914–1918", href="u-boot-krieg/", icon="erster-weltkrieg",
              text="Deutsche U-Boote versenkten Tausende Handelsschiffe. Der uneingeschränkte U-Boot-Krieg ab Februar 1917 "
@@ -74,7 +75,8 @@ REVOLUTION = dict(titel="Revolution 1918/19", href="revolution/", icon="kaiserre
 
 LUFTSCHIFFE = dict(titel="Luftschiffe 1914–1918", href="luftschiffe/", icon="erster-weltkrieg",
                    text="Die Zeppelinangriffe auf England von 1915 bis 1918 und die Afrika-Fahrt von L 59 im November 1917.",
-                   hinweis="Mit zwei Karten und Lesarten")
+                   hinweis="Mit zwei Karten und Lesarten",
+                   bild=("geschichte/erster-weltkrieg/bilder/kacheln/luftschiffe.jpg", "50% 22%"))
 
 LUCKNER = dict(titel="Felix Graf von Luckner", href="luckner/", icon="erster-weltkrieg",
                text="Die Kaperfahrt der Seeadler 1916 und 1917 durch Atlantik und Pazifik und der Mythos vom "
@@ -94,6 +96,10 @@ KI_HINWEIS_G = ("Titelbilder beider Bereiche: KI-generierte Illustrationen, kein
                 "Festsaal, kein realer Moment; Saal und Stadtansicht im Fenster hat die KI erzeugt. Das Maschinengewehr "
                 "und seine Lafette im Weltkriegs-Bild entsprechen keinem bestimmten Modell. Die Bilder zeigen keine "
                 "bestimmte Person und keinen bestimmten Ort.")
+KI_HINWEIS_LUFT = ("Titelbilder der beiden Seiten: KI-generierte Illustrationen, keine historischen Fotos. Luftschiff, "
+                   "Flugzeug, Kennzeichen, Fliegerkleidung, Halle und Mast sind nicht quellengeprüft und entsprechen "
+                   "keinem bestimmten Typ. Die Bilder zeigen keine bestimmte Person, auch nicht Manfred von Richthofen, "
+                   "und keinen bestimmten Ort.")
 KI_HINWEIS = ("KI-generierte Illustrationen (erstellt mit Gemini und ChatGPT), keine historischen Fotos. Uniformen, "
               "Flaggen, Schriften, Flugzeug und Schiff sind nicht quellengeprüft und zeigen keine bestimmte Person.")
 
@@ -105,7 +111,7 @@ WK_BEREICHE = [
     dict(ordner="luftkrieg", bild=("luftkrieg.jpg", "58% 24%"), titel="Luftkrieg", rubrik="Bereich 2 von 5",
          einleitung="Der Krieg in der Luft: das Jagdgeschwader Richthofen an der Westfront und die Luftschiffe, die ab 1915 "
                     "Städte in England bombardierten.",
-         kurz="Jagdgeschwader Richthofen · Luftschiffe",
+         kurz="Jagdgeschwader Richthofen · Luftschiffe", ki_hinweis=KI_HINWEIS_LUFT,
          kacheln=[RICHTHOFEN, LUFTSCHIFFE]),
     dict(ordner="seekrieg", bild=("seekrieg.jpg", "50% 12%"), titel="Seekrieg", rubrik="Bereich 3 von 5",
          einleitung="Der Krieg auf See: der deutsche U-Boot-Krieg gegen den Handel von 1914 bis 1918 und die großen "
@@ -386,6 +392,9 @@ def main():
                    'Aussage mit zwei voneinander unabhängigen Quellen belegt ist.</p>') \
             if any(not k.get("href") for k in b["kacheln"]) else ""
         koerper = raster(b["kacheln"], "../../../") + ("\n" + hinweis if hinweis else "")
+        if b.get("ki_hinweis"):
+            koerper += f'\n    <p class="ki-hinweis"><span class="ki">KI-Bild</span> {e(b["ki_hinweis"])}</p>'
+
         inhalt = abschnitt("g-seiten", "Seiten in diesem Bereich", koerper)
         andere = [(x["titel"], WK + x["ordner"] + "/", x["kurz"]) for x in WK_BEREICHE if x is not b]
         andere.append(("Übersicht Erster Weltkrieg", WK, "Ursachen, Julikrise, Kriegsende, Kriegsschuldfrage, Karte der beteiligten Staaten"))
