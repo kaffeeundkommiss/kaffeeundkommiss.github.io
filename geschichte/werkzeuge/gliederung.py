@@ -29,7 +29,7 @@ EUK = G + "einigungskriege-kaiserreich/"
 
 VORSCHAU = {  # vorhandene Vorschaubilder (werkzeuge/vorschau.js); neue Bereichsseiten nutzen das ihres Oberbereichs
     "geschichte": ("geschichte.jpg?v=0f378e6e", "Kriege 1864 bis 1918: Kaffee und Kommiss"),
-    "einigungskriege": ("einigungskriege.jpg?v=0e8a6dc7", "Einigungskriege 1864–1871: Kaffee und Kommiss"),
+    "einigungskriege": ("einigungskriege.jpg?v=1ee97db7", "Einigungskriege 1864–1871: KI-generierte Illustration (Soldat mit Pickelhaube an einer Mauer, Verwundetenversorgung, Geschütz), kein historisches Foto. Kaffee und Kommiss"),
     "erster-weltkrieg": ("erster-weltkrieg.jpg?v=4285885d", "Der Erste Weltkrieg 1914–1918: drei KI-generierte Illustrationen (Soldat im Schützengraben, Flieger vor einem roten Doppeldecker, Marineoffizier an Deck), keine historischen Fotos. Kaffee und Kommiss"),
 }
 
@@ -84,6 +84,9 @@ LUCKNER = dict(titel="Felix Graf von Luckner", href="luckner/", icon="erster-wel
 # "bild": (Datei in geschichte/erster-weltkrieg/bilder/bereiche/, Bildausschnitt als object-position). Bereiche ohne
 # "bild" zeigen im Bildband das Muster; ein neues Bild dort ablegen, hier eintragen, Skripte neu ausführen.
 # Alle Bilder im Bildband sind KI-generiert und tragen deshalb das Schild „KI-Bild“ (siehe KI_HINWEIS).
+KI_HINWEIS_EK = ("Titelbild der Einigungskriege: KI-generierte Illustration, kein historisches Foto. Uniformen, "
+                 "Ausrüstung, Geschütz und Gebäude sind nicht quellengeprüft und in Einzelheiten nicht historisch genau; "
+                 "das Bild zeigt keine bestimmte Person und keinen bestimmten Ort.")
 KI_HINWEIS = ("KI-generierte Illustrationen (erstellt mit Gemini und ChatGPT), keine historischen Fotos. Uniformen, "
               "Flaggen, Schriften, Flugzeug und Schiff sind nicht quellengeprüft und zeigen keine bestimmte Person.")
 
@@ -152,6 +155,11 @@ def kachel(k, pre, gross=False):
     klassen = "projekt kk-b-gesch" + (" kk-einigung" if k.get("muster") else "") + (" gross" if gross else "")
     icon = k.get("icon", "erster-weltkrieg")
     band = f'<span class="band"><img src="{pre}icons/{icon}.svg" alt="" width="40" height="40"></span>'
+    if k.get("bild"):  # Titelbild statt Musterband; Bilder sind KI-generiert (Schild „KI-Bild“, Hinweis unter dem Raster)
+        datei, pos = k["bild"]
+        band = (f'<span class="band mit-bild"><img class="titelbild" src="{pre}{e(datei)}" alt="" '
+                f'style="object-position:{e(pos)}" loading="lazy"><span class="ki">KI-Bild</span>'
+                f'<img src="{pre}icons/{icon}.svg" alt="" width="40" height="40"></span>')
     if not k.get("href"):
         return (f'      <div class="{klassen} vorbereitung">\n        {band}\n'
                 f'        <span class="rubrik">In Vorbereitung</span>\n'
@@ -336,7 +344,7 @@ def main():
     # 2. Einigungskriege und Kaiserreich
     kacheln = [
         dict(rubrik="Bereich 1 von 2", titel="Einigungskriege 1864–1871", href="../einigungskriege/", icon="einigungskriege",
-             muster=True,
+             muster=True, bild=("geschichte/einigungskriege/bilder/titelbild.jpg", "22% 30%"),
              text="Drei Kriege in sieben Jahren: 1864 gegen Dänemark, 1866 zwischen Preußen und Österreich, 1870/71 gegen "
                   "Frankreich. Dazu ein Soldat, der in zwei dieser Kriege kämpfte: Feldwebel Luchmann.",
              hinweis="1864 · 1866 · 1870/71 · Feldwebel Luchmann"),
@@ -345,7 +353,8 @@ def main():
                   "Industrie und Kulturkampf und die Politik mit Reichsverfassung, Militär und Bismarcks Bündnissystem.",
              hinweis="Kaiser · Gesellschaft · Politik"),
     ]
-    inhalt = abschnitt("g-bereiche", "Zwei Bereiche", raster(kacheln, "../../", "bereiche-raster zwei", gross=True))
+    inhalt = abschnitt("g-bereiche", "Zwei Bereiche", raster(kacheln, "../../", "bereiche-raster zwei", gross=True)
+                       + f'\n    <p class="ki-hinweis"><span class="ki">KI-Bild</span> {e(KI_HINWEIS_EK)}</p>')
     inhalt += bezuege("g-weiter", "Danach", [
         ("Erster Weltkrieg 1914–1918", WK, "Das Kaiserreich zog 1914 in den Krieg: Ursachen, Julikrise, Verlauf und Kriegsende."),
     ])

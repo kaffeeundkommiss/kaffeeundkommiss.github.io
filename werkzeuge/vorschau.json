@@ -73,7 +73,8 @@
       "kicker": "Kaffee und Kommiss · Geschichte",
       "titel": "Einigungskriege 1864–1871",
       "unter": "Dänemark 1864, Österreich 1866, Frankreich 1870/71: Ursachen, Anlässe, Karte der Staaten im Zeitverlauf und bekannte Personen.",
-      "karte": "#ek-svg"
+      "vorlage": "geschichte/einigungskriege/werkzeuge/vorschau-bild.html",
+      "alt": "Einigungskriege 1864–1871: KI-generierte Illustration (Soldat mit Pickelhaube an einer Mauer, Verwundetenversorgung, Geschütz), kein historisches Foto. Kaffee und Kommiss"
     },
     {
       "datei": "geschichte/kaiserreich/index.html",
