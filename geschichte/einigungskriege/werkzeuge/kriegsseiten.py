@@ -69,6 +69,7 @@ def kopf(k, pfad_bild):
 <link rel="stylesheet" href="../einigungskriege.css">
 <link rel="stylesheet" href="../kriege.css">
 <link rel="stylesheet" href="../../reiter.css">
+<link rel="stylesheet" href="../../einklappen.css">
 </head>
 <body class="kk-b-gesch kk-einigung kk-breit">
 <!-- Erzeugt mit werkzeuge/kriegsseiten.py aus werkzeuge/kriege_daten.py, nicht von Hand ändern. -->
@@ -143,18 +144,27 @@ def seite(k):
     # Überblick
     o.append('<section class="reiter-teil" id="ueberblick" data-reiter="ueberblick">')
     o.append(f'<p class="lead">{q(k["lead"])}</p>')
+    # Einklappbare Abschnitte (../einklappen.js): je Abschnitt section.klapp mit h2, zu Beginn eingeklappt
+    o.append('<section class="klapp" aria-labelledby="auf-einen-blick">')
+    o.append('<h2 id="auf-einen-blick">Auf einen Blick</h2>')
     o.append('<dl class="steckbrief">')
     for dt, dd in k["steckbrief"]:
         o.append(f"<div><dt>{html.escape(dt)}</dt><dd>{q(dd)}</dd></div>")
     o.append("</dl>")
+    o.append("</section>")
     for h, absaetze in k["abschnitte"]:
         hid = re.sub(r"[^a-z]+", "-", h.lower()).strip("-")
+        o.append(f'<section class="klapp" aria-labelledby="{hid}">')
         o.append(f'<h2 id="{hid}">{html.escape(h)}</h2>')
         if h == "Ergebnis und Folgen":
             o.append('<p class="verweis">Den Verlauf mit allen Gefechten zeigt der Reiter <a href="#karte">Karte und Verlauf</a>.</p>')
         for a in absaetze: o.append(f"<p>{q(a)}</p>")
-    o.append('<section class="kasten" aria-labelledby="h-einordnung"><h3 id="h-einordnung"><span class="marke deutung">Einordnung</span>Lesarten</h3>')
+        o.append("</section>")
+    o.append('<section class="klapp" aria-labelledby="lesarten">')
+    o.append('<h2 id="lesarten"><span class="marke deutung">Einordnung</span> Lesarten</h2>')
+    o.append('<div class="kasten">')
     for a in k["einordnung"]: o.append(f"<p>{q(a)}</p>")
+    o.append("</div>")
     o.append("</section>")
     o.append("</section>")
 
@@ -262,7 +272,9 @@ def seite(k):
   <p><a href="https://kaffeeundkommiss.github.io/">Kaffee und Kommiss</a>: Geschichte, Sicherheitspolitik und Politik mit Quellen. Private, nichtkommerzielle Zusammenstellung. Fehler gefunden? <a href="https://kaffeeundkommiss.github.io/kontakt/">Bitte mit Quelle melden</a>. <a href="https://kaffeeundkommiss.github.io/kontakt/#impressum">Impressum</a> · <a href="https://kaffeeundkommiss.github.io/kontakt/#datenschutz">Datenschutz</a></p>
 </div></footer>
 <script src="../ablauf.js"></script>
+<script src="../../einklappen.js"></script>
 <script src="../../reiter.js"></script>
+<script src="../../../link-teilen.js?v=1" defer></script>
 </body>
 </html>
 ''')
