@@ -82,7 +82,8 @@
       "kicker": "Kaffee und Kommiss · Geschichte",
       "titel": "Das Kaiserreich 1871–1914",
       "unter": "Reichsverfassung, Militär im Kaiserreich und Bismarcks Bündnissystem, mit einer Karte der Bündnisse 1871–1907.",
-      "karte": "#ek-svg"
+      "vorlage": "geschichte/kaiserreich/werkzeuge/vorschau-bild.html",
+      "alt": "Das Kaiserreich 1871–1914: KI-generierte Illustration (Offizier mit Pickelhaube, Arbeiter vor einem Parteiplakat, Fabriken, Reichstagsgebäude), kein historisches Foto. Kaffee und Kommiss"
     },
     {
       "datei": "geschichte/erster-weltkrieg/index.html",

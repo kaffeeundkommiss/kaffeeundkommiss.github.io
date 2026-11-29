@@ -84,9 +84,10 @@ LUCKNER = dict(titel="Felix Graf von Luckner", href="luckner/", icon="erster-wel
 # "bild": (Datei in geschichte/erster-weltkrieg/bilder/bereiche/, Bildausschnitt als object-position). Bereiche ohne
 # "bild" zeigen im Bildband das Muster; ein neues Bild dort ablegen, hier eintragen, Skripte neu ausführen.
 # Alle Bilder im Bildband sind KI-generiert und tragen deshalb das Schild „KI-Bild“ (siehe KI_HINWEIS).
-KI_HINWEIS_EK = ("Titelbild der Einigungskriege: KI-generierte Illustration, kein historisches Foto. Uniformen, "
-                 "Ausrüstung, Geschütz und Gebäude sind nicht quellengeprüft und in Einzelheiten nicht historisch genau; "
-                 "das Bild zeigt keine bestimmte Person und keinen bestimmten Ort.")
+KI_HINWEIS_EK = ("Titelbilder der beiden Bereiche: KI-generierte Illustrationen, keine historischen Fotos. Uniformen, "
+                 "Ausrüstung, Geschütz, Gebäude und Fahnen sind nicht quellengeprüft und in Einzelheiten nicht historisch "
+                 "genau. Plakattext und die Inschrift „REICHSTAG“ im Kaiserreich-Bild hat die KI erzeugt. Beide Bilder "
+                 "sind Zusammenstellungen, kein realer Moment, und zeigen keine bestimmte Person und keinen bestimmten Ort.")
 KI_HINWEIS = ("KI-generierte Illustrationen (erstellt mit Gemini und ChatGPT), keine historischen Fotos. Uniformen, "
               "Flaggen, Schriften, Flugzeug und Schiff sind nicht quellengeprüft und zeigen keine bestimmte Person.")
 
@@ -349,6 +350,7 @@ def main():
                   "Frankreich. Dazu ein Soldat, der in zwei dieser Kriege kämpfte: Feldwebel Luchmann.",
              hinweis="1864 · 1866 · 1870/71 · Feldwebel Luchmann"),
         dict(rubrik="Bereich 2 von 2", titel="Kaiserreich 1871–1914", href="../kaiserreich/", icon="kaiserreich", muster=True,
+             bild=("geschichte/kaiserreich/bilder/titelbild.jpg", "62% 30%"),
              text="Das Deutsche Kaiserreich von der Gründung 1871 bis 1914: die drei Kaiser, die Gesellschaft zwischen "
                   "Industrie und Kulturkampf und die Politik mit Reichsverfassung, Militär und Bismarcks Bündnissystem.",
              hinweis="Kaiser · Gesellschaft · Politik"),
