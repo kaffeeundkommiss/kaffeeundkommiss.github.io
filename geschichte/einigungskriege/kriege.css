@@ -3,6 +3,13 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--kk-flaeche:.38;--kk-wasser:#7FA6C4;--kk-relief-filter:brightness(.58) contrast(1.1) saturate(.8)}}
 :root[data-theme="dark"]{--kk-flaeche:.38;--kk-wasser:#7FA6C4;--kk-relief-filter:brightness(.58) contrast(1.1) saturate(.8)}
 
+/* Kopfbild (KI-generiertes Symbolbild, Schild „KI-Bild“ und Hinweis darunter) */
+.kopfbild{margin:0 0 8px}
+.kopfbild-rahmen{position:relative;height:clamp(180px,26vw,320px);overflow:hidden;background:#24221D;border-bottom:4px solid var(--kk-akzent)}
+.kopfbild img{display:block;width:100%;height:100%;object-fit:cover}
+.kopfbild .ki{position:absolute;top:10px;right:10px}
+.kopfbild figcaption{margin-top:6px;font-size:12.5px;line-height:1.4;color:var(--kk-grau)}
+
 /* Steckbrief */
 .steckbrief{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin:16px 0}
 .steckbrief div{background:var(--kk-papier);border:1px solid var(--kk-linie);border-top:3px solid var(--kk-akzent);padding:10px 14px}

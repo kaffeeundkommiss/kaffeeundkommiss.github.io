@@ -100,7 +100,8 @@
       "kicker": "Kaffee und Kommiss · Einigungskriege",
       "titel": "Deutsch-Dänischer Krieg 1864",
       "unter": "Vom Danewerk über Düppel bis Alsen: Reliefkarte mit abspielbarem Verlauf, Personen beider Seiten und der Wiener Frieden.",
-      "karte": "svg.kk-karte"
+      "vorlage": "geschichte/einigungskriege/werkzeuge/vorschau-1864.html",
+      "alt": "Deutsch-Dänischer Krieg 1864: KI-generierte Illustration (Infanterie mit Pickelhauben stürmt eine Schanze unter dänischer Flagge), kein historisches Foto. Kaffee und Kommiss"
     },
     {
       "datei": "geschichte/einigungskriege/1866/index.html",
@@ -108,7 +109,8 @@
       "kicker": "Kaffee und Kommiss · Einigungskriege",
       "titel": "Deutscher Krieg 1866",
       "unter": "Preußen gegen Österreich und den Deutschen Bund: Reliefkarte mit abspielbarem Verlauf bis Königgrätz, Personen beider Seiten und der Prager Frieden.",
-      "karte": "svg.kk-karte"
+      "vorlage": "geschichte/einigungskriege/werkzeuge/vorschau-1866.html",
+      "alt": "Deutscher Krieg 1866: KI-generierte Illustration (preußische Infanterie und Geschütz gegen Soldaten in weißen Röcken), kein historisches Foto. Kaffee und Kommiss"
     },
     {
       "datei": "geschichte/einigungskriege/1870-71/index.html",
@@ -116,7 +118,8 @@
       "kicker": "Kaffee und Kommiss · Einigungskriege",
       "titel": "Deutsch-Französischer Krieg 1870/71",
       "unter": "Von der Emser Depesche über Sedan bis zur Kaiserproklamation: Reliefkarte mit abspielbarem Verlauf und Personen beider Seiten.",
-      "karte": "svg.kk-karte"
+      "vorlage": "geschichte/einigungskriege/werkzeuge/vorschau-1870-71.html",
+      "alt": "Deutsch-Französischer Krieg 1870/71: KI-generierte Illustration (französische Soldaten hinter einer Mauer, angreifende Infanterie mit Pickelhauben), kein historisches Foto. Kaffee und Kommiss"
     },
     {
       "datei": "geschichte/erster-weltkrieg/technik/index.html",

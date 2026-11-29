@@ -129,6 +129,12 @@ def seite(k):
 
     o = [kopf(k, ordner), "<main>"]
     o.append('<header class="seitenkopf">')
+    if k.get("titelbild"):  # KI-generiertes Symbolbild, Schild „KI-Bild“ und Hinweis darunter
+        datei, pos, inhalt = k["titelbild"]
+        o.append(f'<figure class="kopfbild"><div class="kopfbild-rahmen"><img src="../bilder/{datei}" alt="KI-generierte Illustration: '
+                 f'{html.escape(inhalt)}" style="object-position:{pos}" width="1400" height="788"><span class="ki">KI-Bild</span></div>')
+        o.append('<figcaption>KI-generierte Illustration, kein historisches Foto. Uniformen, Fahnen und Gelände sind nicht '
+                 'quellengeprüft und in Einzelheiten nicht historisch genau; das Bild zeigt keinen bestimmten Moment.</figcaption></figure>')
     o.append(f'<div class="kicker">{html.escape(k["kicker"])}</div>')
     o.append(f'<h1>{html.escape(k["seitentitel"])}</h1>')
     o.append('<nav class="pages" aria-label="Bereiche dieser Seite"><a href="#ueberblick" data-reiter="ueberblick">Überblick</a><a href="#karte" data-reiter="karte">Karte und Verlauf</a><a href="#personen" data-reiter="personen">Personen</a><a href="#quellen" data-reiter="quellen">Quellen</a></nav>')

@@ -90,6 +90,9 @@ KI_HINWEIS_EK = ("Titelbilder der beiden Bereiche: KI-generierte Illustrationen,
                  "Ausrüstung, Geschütz, Gebäude und Fahnen sind nicht quellengeprüft und in Einzelheiten nicht historisch "
                  "genau. Plakattext und die Inschrift „REICHSTAG“ im Kaiserreich-Bild hat die KI erzeugt. Beide Bilder "
                  "sind Zusammenstellungen, kein realer Moment, und zeigen keine bestimmte Person und keinen bestimmten Ort.")
+KI_HINWEIS_KRIEGE = ("Bilder der drei Kriege: KI-generierte Illustrationen, keine historischen Fotos. Uniformen, Fahnen, "
+                     "Geschütze und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Die Bilder "
+                     "zeigen keinen bestimmten Moment und keine bestimmte Person.")
 KI_HINWEIS_G = ("Titelbilder beider Bereiche: KI-generierte Illustrationen, keine historischen Fotos. Uniformen, "
                 "Fahnen, Gasmasken, Gebäude und Stellungen sind nicht quellengeprüft und in Einzelheiten nicht historisch "
                 "genau. Das Bild der Einigungskriege und des Kaiserreichs ist eine Zusammenstellung aus Schlachtfeld und "
@@ -132,10 +135,13 @@ WK_BEREICHE = [
 
 EK_KACHELN = [
     dict(rubrik="Krieg 1 von 3", titel="Deutsch-Dänischer Krieg 1864", href="1864/", icon="einigungskriege", muster=True,
+         bild=("geschichte/einigungskriege/bilder/krieg-1864.jpg", "50% 45%"),
          text="Preußen und Österreich gegen Dänemark, im Streit um das Herzogtum Schleswig.", hinweis="Mit Reliefkarte und Personen"),
     dict(rubrik="Krieg 2 von 3", titel="Deutscher Krieg 1866", href="1866/", icon="einigungskriege", muster=True,
+         bild=("geschichte/einigungskriege/bilder/krieg-1866.jpg", "45% 50%"),
          text="Preußen und Italien gegen Österreich und dessen Verbündete.", hinweis="Mit Reliefkarte und Personen"),
     dict(rubrik="Krieg 3 von 3", titel="Deutsch-Französischer Krieg 1870/71", href="1870-71/", icon="einigungskriege", muster=True,
+         bild=("geschichte/einigungskriege/bilder/krieg-1870-71.jpg", "50% 50%"),
          text="Frankreich gegen die deutschen Staaten unter preußischer Führung.", hinweis="Mit Reliefkarte und Personen"),
     dict(rubrik="Ein Soldat in zwei Kriegen", titel="Feldwebel Luchmann 1866 und 1870/71", href=SITE + "luchmann187071/",
          icon="luchmann", muster=True,
@@ -415,7 +421,7 @@ def main():
     einsetzen("geschichte/einigungskriege/index.html",
               '  <section class="themen bereiche" data-reiter="ueberblick" aria-labelledby="h-bereiche">\n'
               '    <h2 class="gruppe" id="h-bereiche">Drei Kriege und ein Soldat</h2>\n' + raster(EK_KACHELN, "../../", "bereiche-raster vier")
-              + '\n  </section>')
+              + f'\n    <p class="ki-hinweis"><span class="ki">KI-Bild</span> {e(KI_HINWEIS_KRIEGE)}</p>\n  </section>')
     einsetzen("geschichte/kaiserreich/index.html",
               '  <section class="themen bereiche" data-reiter="ueberblick" aria-labelledby="h-bereiche">\n'
               '    <h2 class="gruppe" id="h-bereiche">Drei Bereiche</h2>\n' + raster(KR_KACHELN, "../../", "bereiche-raster drei")

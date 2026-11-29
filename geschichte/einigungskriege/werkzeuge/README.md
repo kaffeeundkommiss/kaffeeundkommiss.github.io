@@ -18,6 +18,7 @@
   (`ne_10m_land`, `ne_10m_lakes`, `ne_10m_rivers_europe`, `ne_10m_rivers_lake_centerlines`, `ne_10m_admin_0_countries`,
   `ne_10m_admin_1_states_provinces`, GeoJSON aus nvkelso/natural-earth-vector).
 - Aufruf: `pip install shapely numpy pillow && GEO=<geo-ordner> python3 kriegsseiten.py` (Kacheln werden in `<geo-ordner>/tiles` zwischengespeichert).
+- Titelbild: `titelbild` je Krieg in `kriege_daten.py` (Datei in `../bilder/`, object-position, Bildinhalt für den Alternativtext). Die Bilder sind KI-generiert; die Seite zeigt sie im Kopf mit Schild „KI-Bild“ und Hinweis. Dieselben Bilder nutzen die Kacheln der Übersicht (`EK_KACHELN` in `geschichte/werkzeuge/gliederung.py`) und die Linkvorschauen (Vorlagen `vorschau-<ordner>.html`, Eintrag `vorlage` in `werkzeuge/vorschau.json`, danach `node werkzeuge/vorschau.js krieg-1864 krieg-1866 krieg-1870-71`).
 - Porträts: fehlt `bild`, zeigt die Seite Initialen. Neue Bilder als `../bilder/<name>.jpg` ablegen und in `BILDER` sowie beim Eintrag eintragen.
 - Abspielbarer Ablauf: `schritte` je Karte in `kriege_daten.py` (Datum, Titel, Ereignisnummern, `ohne` = Einträge ohne Ort,
   Pfeile als `(seite, [(lon, lat), …], beschriftung, stil, beschriftungsort)`). Die Seiten laden `../ablauf.js`;
