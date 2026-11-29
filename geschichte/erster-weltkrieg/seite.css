@@ -23,13 +23,7 @@ main{gap:30px}
 .abschnitt h2{margin:0 0 4px;font:700 26px/1.05 var(--kk-titel);text-transform:uppercase;letter-spacing:.02em}
 .abschnitt>p.lead{margin:6px 0 14px;color:var(--kk-grau)}
 .abschnitt h3{margin:0;font:700 19px/1.15 var(--kk-titel);text-transform:uppercase;letter-spacing:.02em}
-/* Einklappbare Abschnitte (../einklappen.js): rote Linie wie auf den Kriegsseiten, engerer Abstand zwischen
-   eingeklappten Abschnitten (main hat gap:30px). Startwerte zum Anpassen. */
-.abschnitt.klapp{border-top:3px solid var(--kk-akzent)}
-.abschnitt.klapp > h2.klapp-kopf{margin:0}
-main > .abschnitt.klapp + .abschnitt.klapp{margin-top:-16px}
-main > .klapp-alle{margin:0 0 -22px}
-/* Kriegsverlauf als Klapp-Abschnitt: Überschrift steht im h2, Bildunterschrift der Grafik daher ausgeblendet */
+/* Kriegsverlauf (Reiter seit 29.11.2026): Überschrift steht im h2, Bildunterschrift der Grafik daher ausgeblendet */
 #verlauf .fronten{max-width:640px;margin-top:8px}
 #verlauf .fronten figcaption{display:none}
 
@@ -131,7 +125,7 @@ ol.quellen li:target{background:var(--kk-akzent-hell);outline:6px solid var(--kk
 }
 
 
-/* Fronten-Zeitband „Kriegsverlauf“ (seit 29.11.2026 eigener Klapp-Abschnitt #verlauf) */
+/* Fronten-Zeitband „Kriegsverlauf“ (seit 29.11.2026 eigener Reiter #verlauf) */
 .fronten{margin:0;background:var(--kk-papier);border:1px solid var(--kk-linie);border-top:3px solid var(--kk-akzent);padding:12px 14px}
 .fronten figcaption{margin:0 0 8px}
 .fb-kopf{display:block;font:700 13px/1.2 var(--kk-titel);letter-spacing:.1em;text-transform:uppercase;color:var(--kk-akzent-schrift,var(--kk-akzent))}
@@ -158,7 +152,7 @@ ol.quellen li:target{background:var(--kk-akzent-hell);outline:6px solid var(--kk
 .fb-alle ol{margin:6px 0 0;padding-left:1.3em}
 .fb-alle li{margin:0 0 6px}
 .fb-fuss{margin:8px 0 0;font:500 11.5px/1.45 var(--kk-mono);color:var(--kk-grau);max-width:none}
-/* Staatentabelle zum Aufklappen (23.11.2026); Kapitel-Sprungleiste am 29.11.2026 entfernt (Klapp-Liste ersetzt sie) */
+/* Staatentabelle zum Aufklappen (23.11.2026); Kapitel-Sprungleiste am 29.11.2026 entfernt (Reiter ersetzen sie) */
 details.nachschlagen>summary{cursor:pointer;margin:0 0 10px;padding:9px 12px;border:1px solid var(--kk-linie);background:var(--kk-papier);font-weight:600;width:max-content;max-width:100%;box-sizing:border-box}
 details.nachschlagen>summary:focus-visible{outline:2px solid var(--kk-akzent);outline-offset:2px}
 details.nachschlagen[open]>summary{margin-bottom:12px}
