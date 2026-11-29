@@ -1,0 +1,20 @@
+/* Einklappbare Abschnitte (einklappen.js). Startwerte: Knopfhöhe 44 px, Abstand zwischen Abschnitten 14 px. */
+section.klapp > h2.klapp-kopf{padding-top:0;margin:14px 0 0}
+section.klapp:not(.zu) > .klapp-inhalt{padding-bottom:20px}
+h2.klapp-kopf > button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;margin:0;padding:10px 2px 6px 0;
+  background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;text-align:left;cursor:pointer}
+@media (hover:hover){h2.klapp-kopf > button:hover .klapp-text{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}}
+h2.klapp-kopf > button:focus-visible{outline:2px solid var(--kk-akzent);outline-offset:3px}
+h2.klapp-kopf .marke{vertical-align:middle;margin-right:4px}
+.klapp-pfeil{flex:none;width:16px;height:16px;fill:none;stroke:var(--kk-akzent-schrift,var(--kk-akzent));stroke-width:2;stroke-linecap:square;transition:transform .15s}
+section.klapp.zu .klapp-pfeil{transform:rotate(-90deg)}
+section.klapp.zu{margin-bottom:0}
+section.klapp > .klapp-inhalt > :first-child{margin-top:6px}
+.klapp-alle{display:flex;justify-content:flex-end;margin:22px 0 -8px}
+.klapp-alle button{background:none;border:0;padding:8px 0;min-height:36px;font:500 13px/1.2 var(--kk-mono);color:var(--kk-tinte);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.klapp-alle button:focus-visible{outline:2px solid var(--kk-akzent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){ .klapp-pfeil{transition:none} }
+@media print{
+  .klapp-inhalt[hidden]{display:block!important}
+  .klapp-pfeil,.klapp-alle{display:none}
+}
