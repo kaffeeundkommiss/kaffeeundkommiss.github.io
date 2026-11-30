@@ -42,3 +42,9 @@ ol.ablauf time{display:block;font:500 13px var(--kk-mono);color:var(--kk-grau)}
 
 /* Hinweisnamen auf der Karte */
 .ka-karte .ek-namen text.ob{font-style:italic;font-size:13px;fill:var(--r-ge)}
+
+/* Karikatur „Der Lotse geht von Bord“ im Eintrag 1890 */
+.karikatur{margin:12px 0 4px;max-width:340px}
+.karikatur img{display:block;width:100%;height:auto;border:1px solid var(--kk-linie)}
+.karikatur figcaption{margin-top:6px;font-size:13px;line-height:1.45;color:var(--kk-grau)}
+.karikatur figcaption a{color:var(--kk-grau)}
