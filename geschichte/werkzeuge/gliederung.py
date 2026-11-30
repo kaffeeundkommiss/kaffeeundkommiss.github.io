@@ -90,11 +90,12 @@ KI_HINWEIS_EK = ("Titelbilder der beiden Bereiche: KI-generierte Illustrationen,
                  "Ausrüstung, Geschütz, Gebäude und Fahnen sind nicht quellengeprüft und in Einzelheiten nicht historisch "
                  "genau. Plakattext und die Inschrift „REICHSTAG“ im Kaiserreich-Bild hat die KI erzeugt. Beide Bilder "
                  "sind Zusammenstellungen, kein realer Moment, und zeigen keine bestimmte Person und keinen bestimmten Ort.")
-KI_HINWEIS_KR = ("Bilder der Kacheln: KI-generierte Illustrationen, keine historischen Fotos. Gesichter, Uniformen, Orden, "
+KI_HINWEIS_KR = ("Bilder der Kacheln: KI-generierte Illustrationen, keine historischen Fotos. Gesichter, Uniformen, Kleidung, Orden, "
                  "Fahnen und Gebäude sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Das Kaiser-Bild "
                  "stellt Wilhelm I., Friedrich III. und Wilhelm II. sinnbildlich dar, nicht als Porträts. Das Politik-Bild "
                  "zeigt Bismarck sinnbildlich vor einer Europakarte; Grenzen und Linien darauf hat die KI erzeugt, die "
-                 "geprüfte Darstellung ist die Bündniskarte weiter unten. Die Gesellschaft-Kachel erhält ihr Bild später.")
+                 "geprüfte Darstellung ist die Bündniskarte weiter unten. Das Gesellschaft-Bild ist eine Zusammenstellung aus "
+                 "Fabrik, Eisenbahn und Kundgebung, kein realer Moment; Transparent und Zeitungstitel hat die KI erzeugt.")
 KI_HINWEIS_KRIEGE = ("Bilder der vier Kacheln: KI-generierte Illustrationen, keine historischen Fotos. Uniformen, Fahnen, "
                      "Geschütze und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Die Bilder "
                      "zeigen keinen bestimmten Moment und keine bestimmte Person, auch nicht Wilhelm Luchmann. Das Wegschild "
@@ -162,6 +163,7 @@ KR_KACHELN = [
               "was der Kaiser durfte und wie viel er zu sagen hatte.",
          hinweis="Mit Karte und Lesarten"),
     dict(titel="Gesellschaft", href="gesellschaft/", icon="kaiserreich", muster=True,
+         bild=("geschichte/kaiserreich/bilder/gesellschaft.jpg", "55% 30%"),
          text="Vom Agrarland zum Industriestaat: Lohnarbeit, Sozialversicherung, Kulturkampf, "
               "Juden und Frauenbewegung von 1871 bis 1914.",
          hinweis="Mit Lesarten"),
