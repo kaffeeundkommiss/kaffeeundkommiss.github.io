@@ -90,6 +90,11 @@ KI_HINWEIS_EK = ("Titelbilder der beiden Bereiche: KI-generierte Illustrationen,
                  "Ausrüstung, Geschütz, Gebäude und Fahnen sind nicht quellengeprüft und in Einzelheiten nicht historisch "
                  "genau. Plakattext und die Inschrift „REICHSTAG“ im Kaiserreich-Bild hat die KI erzeugt. Beide Bilder "
                  "sind Zusammenstellungen, kein realer Moment, und zeigen keine bestimmte Person und keinen bestimmten Ort.")
+KI_HINWEIS_KR = ("Bilder der Kacheln: KI-generierte Illustrationen, keine historischen Fotos. Gesichter, Uniformen, Orden, "
+                 "Fahnen und Gebäude sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Das Kaiser-Bild "
+                 "stellt Wilhelm I., Friedrich III. und Wilhelm II. sinnbildlich dar, nicht als Porträts. Das Politik-Bild "
+                 "zeigt Bismarck sinnbildlich vor einer Europakarte; Grenzen und Linien darauf hat die KI erzeugt, die "
+                 "geprüfte Darstellung ist die Bündniskarte weiter unten. Die Gesellschaft-Kachel erhält ihr Bild später.")
 KI_HINWEIS_KRIEGE = ("Bilder der vier Kacheln: KI-generierte Illustrationen, keine historischen Fotos. Uniformen, Fahnen, "
                      "Geschütze und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Die Bilder "
                      "zeigen keinen bestimmten Moment und keine bestimmte Person, auch nicht Wilhelm Luchmann. Das Wegschild "
@@ -152,6 +157,7 @@ EK_KACHELN = [
 
 KR_KACHELN = [
     dict(titel="Die drei Kaiser", href="kaiser/", icon="kaiserreich", muster=True,
+         bild=("geschichte/kaiserreich/bilder/kaiser.jpg", "50% 25%"),
          text="Wilhelm I., Friedrich III. und Wilhelm II. von der Proklamation in Versailles 1871 bis zum Juli 1914: "
               "was der Kaiser durfte und wie viel er zu sagen hatte.",
          hinweis="Mit Karte und Lesarten"),
@@ -160,6 +166,7 @@ KR_KACHELN = [
               "Juden und Frauenbewegung von 1871 bis 1914.",
          hinweis="Mit Lesarten"),
     dict(rubrik="Auf dieser Seite", titel="Politik", href="#verfassung", icon="kaiserreich", muster=True,
+         bild=("geschichte/kaiserreich/bilder/politik.jpg", "40% 35%"),
          text="Reichsverfassung, Militär und Bismarcks Bündnissystem, dazu die Bündniskarte 1871–1907.",
          hinweis="Weiter unten auf dieser Seite"),
 ]
@@ -426,6 +433,7 @@ def main():
     einsetzen("geschichte/kaiserreich/index.html",
               '  <section class="themen bereiche" data-reiter="ueberblick" aria-labelledby="h-bereiche">\n'
               '    <h2 class="gruppe" id="h-bereiche">Drei Bereiche</h2>\n' + raster(KR_KACHELN, "../../", "bereiche-raster drei")
+              + f'\n    <p class="ki-hinweis"><span class="ki">KI-Bild</span> {e(KI_HINWEIS_KR)}</p>'
               + '\n    <p class="vorbereitung-hinweis">Seiten „in Vorbereitung“ erscheinen erst mit Inhalt, wenn jede '
                 'Aussage mit zwei voneinander unabhängigen Quellen belegt ist.</p>\n  </section>')
 
