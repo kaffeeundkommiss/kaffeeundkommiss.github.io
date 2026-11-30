@@ -7,7 +7,7 @@ Erzeugt die reinen Bereichsseiten
   geschichte/erster-weltkrieg/<bereich>/index.html       Landkrieg, Luftkrieg, Seekrieg, Übersee, Kaiserreich 1914–1918
 und setzt die Kachelreihe zwischen <!-- bereiche:anfang --> und <!-- bereiche:ende --> in die vorhandenen Übersichten
   geschichte/einigungskriege/index.html                  drei Kriege und Luchmann
-  geschichte/kaiserreich/index.html                      Kaiser, Gesellschaft, Politik
+  geschichte/kaiserreich/index.html                      Kaiser, Gesellschaft (Politik steht auf der Seite selbst)
   geschichte/erster-weltkrieg/werkzeuge/vorlage.html     fünf Bereiche (danach werkzeuge/bau.py dort ausführen)
 
 Eine Kachel ohne "href" erscheint als „In Vorbereitung“: nur Titel, kein Inhalt. Inhalte kommen erst auf die
@@ -97,9 +97,7 @@ KI_HINWEIS_EK = ("Titelbilder der beiden Bereiche: KI-generierte Illustrationen,
                  "sind Zusammenstellungen, kein realer Moment, und zeigen keine bestimmte Person und keinen bestimmten Ort.")
 KI_HINWEIS_KR = ("Bilder der Kacheln: KI-generierte Illustrationen, keine historischen Fotos. Gesichter, Uniformen, Kleidung, Orden, "
                  "Fahnen und Gebäude sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Das Kaiser-Bild "
-                 "stellt Wilhelm I., Friedrich III. und Wilhelm II. sinnbildlich dar, nicht als Porträts. Das Politik-Bild "
-                 "zeigt Bismarck sinnbildlich vor einer Europakarte; Grenzen und Linien darauf hat die KI erzeugt, die "
-                 "geprüfte Darstellung ist die Bündniskarte weiter unten. Das Gesellschaft-Bild ist eine Zusammenstellung aus "
+                 "stellt Wilhelm I., Friedrich III. und Wilhelm II. sinnbildlich dar, nicht als Porträts. Das Gesellschaft-Bild ist eine Zusammenstellung aus "
                  "Fabrik, Eisenbahn und Kundgebung, kein realer Moment; Transparent und Zeitungstitel hat die KI erzeugt.")
 KI_HINWEIS_KRIEGE = ("Bilder der vier Kacheln: KI-generierte Illustrationen, keine historischen Fotos. Uniformen, Fahnen, "
                      "Geschütze und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Die Bilder "
@@ -180,14 +178,88 @@ KR_KACHELN = [
          text="Vom Agrarland zum Industriestaat: Lohnarbeit, Sozialversicherung, Kulturkampf, "
               "Juden und Frauenbewegung von 1871 bis 1914.",
          hinweis="Mit Lesarten"),
-    dict(rubrik="Auf dieser Seite", titel="Politik", href="#verfassung", icon="kaiserreich", muster=True,
-         bild=("geschichte/kaiserreich/bilder/politik.jpg", "40% 35%"),
-         text="Reichsverfassung, Militär und Bismarcks Bündnissystem, dazu die Bündniskarte 1871–1907.",
-         hinweis="Weiter unten auf dieser Seite"),
 ]
 
 
 # ---------------------------------------------------------------------------------------------------------------
+# ---------------------------------------------------------------------------------------------------------------
+# Seitenleisten „Eckdaten“ der fünf Weltkriegs-Bereiche (30.11.2026, Muster der Einigungskriege-Übersicht).
+# Nur Angaben, die auf den verlinkten Seiten schon stehen und dort belegt sind; Texte von dort übernommen.
+# Ändert sich eine Angabe auf der Quellseite, hier nachziehen. Eintrag: (Marke, Titel, Text, Seite, Link).
+# „abw“ am Ende: Die Quellen weichen in Einzelheiten ab (Hinweis wie auf der Quellseite).
+UEB = ("Übersicht Erster Weltkrieg", WK + "#verlauf")
+UEB_ENDE = ("Übersicht Erster Weltkrieg", WK + "#kriegsende")
+BULL = ("Bullecourt 1917", SITE + "bullecourt/")
+RH = ("Jagdgeschwader Richthofen", SITE + "erster-Weltkrieg/")
+LS = ("Luftschiffe", WK + "luftkrieg/luftschiffe/#verlauf")
+UB = ("U-Boot-Krieg", WK + "seekrieg/u-boot-krieg/#phasen")
+SS = ("Seeschlachten", WK + "seekrieg/seeschlachten/#schlachten")
+KOL = ("Kolonien", WK + "uebersee/kolonien/#verlauf")
+LU = ("Luckner", WK + "uebersee/luckner/#leben")
+LH = ("Ludendorff und Hindenburg", WK + "kaiserreich/ludendorff-hindenburg/")
+REV = ("Revolution", WK + "kaiserreich/revolution/#verlauf")
+
+WK_LEISTEN = {
+    "landkrieg": ("Krieg an Land", "Wendepunkte an West- und Ostfront.", [
+        ("1914", "Marne", "Der deutsche Vormarsch durch Belgien nach Frankreich kommt an der Marne zum Stehen. Danach erstarrt die Front im Westen zum Stellungskrieg. LeMO datiert die Schlacht auf den 5. bzw. 6. bis 12. September 1914.", *UEB),
+        ("1914", "Tannenberg", "Deutsche Truppen unter Hindenburg und Ludendorff schlagen vom 26. bis 30. August 1914 eine russische Armee in Ostpreußen.", *UEB),
+        ("1916", "Verdun", "Materialschlacht um die Festung Verdun. Sie begann am 21. Februar 1916 mit deutschem Artilleriefeuer. Das Ende geben die Quellen unterschiedlich an: Mémorial de Verdun 18. Dezember, LeMO Dezember 1916.", *UEB),
+        ("1916", "Somme", "Der britisch-französische Infanterieangriff begann am 1. Juli 1916 nach siebentägigem Artilleriefeuer. IWM und National Army Museum nennen als Ende den 18. November, LeMO den 26. November 1916.", *UEB),
+        ("1917", "Bullecourt", "Im April und Mai 1917 griffen australische und britische Truppen bei Bullecourt die Hindenburglinie an. Im ersten Angriff am 11. April sollten Panzer die fehlende Artillerie ersetzen. Der Angriff scheiterte.", *BULL),
+        ("1918", "Frühjahrsoffensive", "Deutsche Großoffensive in der Picardie, möglich geworden durch den Waffenstillstand mit Russland im Dezember 1917. Erster Angriff war die Operation „Michael“ am 21. März 1918.", *UEB),
+        ("1918", "Amiens", "Schlacht bei Amiens vom 8. bis 11. August 1918, Auftakt der alliierten Offensiven bis zum Kriegsende.", *UEB),
+    ]),
+    "luftkrieg": ("Krieg in der Luft", "Luftschiffe über England, Jagdflieger an der Westfront.", [
+        ("1915", "Erster Angriff auf England", "Am 19. Januar 1915 werfen Marineluftschiffe Bomben auf Great Yarmouth und King’s Lynn in Norfolk.", *LS),
+        ("1916", "Wende im Luftschiffkrieg", "Im September 1916 schießt ein britischer Pilot mit Brandmunition bei Cuffley nördlich von London das erste Luftschiff über England ab.", *LS),
+        ("1916", "Boelckes Tod", "Oswald Boelcke, Führer der Jasta 2 und Lehrer Manfred von Richthofens, starb am 28. Oktober 1916 nach einer Berührung mit der Maschine seines Freundes Erwin Böhme.", "Boelckes Tod", SITE + "erster-Weltkrieg/boelcke1916.html"),
+        ("1917", "„Blutiger April“", "Im April 1917 unterstützte das britische Royal Flying Corps die Offensive bei Arras und erlitt dabei die schwersten Verluste des Krieges. Die Jasta 11 unter Richthofen war die erfolgreichste deutsche Staffel dieses Monats.", "Der Blutige April", SITE + "erster-Weltkrieg/april1917.html"),
+        ("1917", "Jagdgeschwader I", "Im Juni 1917 wird das Jagdgeschwader I aus vier Jagdstaffeln gebildet, ab Mai 1918 „Jagdgeschwader Freiherr von Richthofen Nr. 1“.", *RH),
+        ("1918", "Richthofens Tod", "Manfred von Richthofen fiel am Vormittag des 21. April 1918 über den australischen Linien bei Vaux-sur-Somme. Wer schoss, ist bis heute offen.", "Der letzte Flug", SITE + "erster-Weltkrieg/tod.html"),
+        ("1918", "Letzter Luftschiffangriff", "Am 5. August 1918 stirbt der Führer der Marineluftschiffe, Peter Strasser, beim Abschuss von L 70 vor Norfolk.", *LS),
+    ]),
+    "seekrieg": ("Krieg auf See", "Seeschlachten und drei Feldzüge der U-Boote gegen den Handel.", [
+        ("1914", "Coronel", "Am 1. November 1914 versenkt das deutsche Kreuzergeschwader unter Vizeadmiral Graf von Spee vor Chile die britischen Panzerkreuzer Good Hope und Monmouth.", *SS),
+        ("1914", "Falklandinseln", "Am 8. Dezember 1914 vernichtet ein überlegenes britisches Geschwader Spees Geschwader; nur der Kleine Kreuzer Dresden entkommt.", *SS),
+        ("1915", "Doggerbank", "Am 24. Januar 1915 stellen britische Schlachtkreuzer in der Nordsee die deutschen Schlachtkreuzer; der Panzerkreuzer Blücher sinkt.", *SS),
+        ("1915", "Kriegsgebiet um Großbritannien", "Am 4. Februar 1915 erklärte das Reich die Gewässer um Großbritannien und Irland zum Kriegsgebiet. Nach der Versenkung der Lusitania und der Arabic wurde der Feldzug eingeschränkt und im Herbst 1915 beendet.", *UB),
+        ("1916", "Skagerrak", "Vom 31. Mai bis 1. Juni 1916 trifft die Hochseeflotte vor Jütland auf die Grand Fleet. Die Briten verlieren mehr Schiffe und Männer, an der Blockade ändert sich nichts.", *SS),
+        ("1917", "Uneingeschränkter U-Boot-Krieg", "Vom 1. Februar 1917 an sollte in Sperrgebieten jedes Schiff versenkt werden. Geleitzüge nahmen dem Feldzug ab Frühjahr 1917 die Wirkung; im Oktober 1918 wurde er eingestellt.", *UB),
+    ]),
+    "uebersee": ("Die Kolonien im Krieg", "Wann die deutschen Kolonien verloren gingen.", [
+        ("1914", "Togo", "Britische und französische Truppen erobern die kleine Kolonie im ersten Kriegsmonat, August 1914.", *KOL),
+        ("1914", "Tsingtau", "Am 7. November 1914 erobern japanische Truppen mit britischer Hilfe den Hafen Tsingtau im Pachtgebiet Kiautschou.", *KOL),
+        ("1915", "Deutsch-Südwestafrika", "Am 9. Juli 1915 kapituliert die Schutztruppe bei Khorab vor südafrikanischen Truppen.", *KOL),
+        ("1916", "Kamerun", "Im Februar 1916 weichen Verwaltung und Schutztruppe in die neutrale spanische Kolonie Rio Muni aus; die letzte Festung Mora ergibt sich.", *KOL, "abw"),
+        ("1916–17", "Kaperfahrt der Seeadler", "Felix Graf von Luckner führt die Seeadler auf Kaperfahrt durch Atlantik und Pazifik bis zum Schiffbruch vor Mopelia.", *LU),
+        ("1918", "Deutsch-Ostafrika", "Am 25. November 1918 ergibt sich die Schutztruppe unter Paul von Lettow-Vorbeck in Nordrhodesien, zwei Wochen nach dem Waffenstillstand in Europa.", *KOL, "abw"),
+        ("1919", "Versailler Vertrag", "Deutschland verzichtet auf alle Kolonien; sie werden Mandatsgebiete des Völkerbundes.", *KOL),
+    ]),
+    "kaiserreich": ("Vom Krieg zur Republik", "Wer im Reich entschied, und wie die Monarchie endete.", [
+        ("1916", "Dritte Oberste Heeresleitung", "Am 29. August 1916 entlässt der Kaiser den Generalstabschef Falkenhayn. Hindenburg wird sein Nachfolger, Ludendorff „Erster Generalquartiermeister“.", *LH),
+        ("29.9.1918", "Ruf nach Waffenstillstand", "Die Oberste Heeresleitung, die militärische Führung des Reichs, fordert Verhandlungen über einen Waffenstillstand.", *UEB_ENDE),
+        ("3./4.11.", "Kiel", "Matrosen und Arbeiter demonstrieren für die Freilassung verhafteter Meuterer; eine Militärstreife schießt in die Menge. Am 4. November bilden die Aufständischen den ersten Arbeiter- und Soldatenrat.", *REV),
+        ("9.11.1918", "Republik", "Max von Baden gibt eigenmächtig die Abdankung des Kaisers bekannt und übergibt sein Amt an Friedrich Ebert (SPD). Philipp Scheidemann ruft die Republik aus, etwa zwei Stunden später Karl Liebknecht die „freie sozialistische Republik“.", *REV),
+        ("11.11.1918", "Waffenstillstand", "Erzberger und Foch unterzeichnen bei Compiègne den Waffenstillstand. Um 11 Uhr enden die Kämpfe.", *UEB_ENDE),
+        ("28.11.1918", "Abdankung", "Wilhelm II., seit dem 11. November im Exil in den Niederlanden, unterzeichnet die Abdankungsurkunde.", *UEB_ENDE),
+    ]),
+}
+
+
+def wk_leiste(ordner):
+    """Seitenleiste „Eckdaten“ eines Weltkriegs-Bereichs (Muster .sl-leiste in style.css)."""
+    titel, defn, punkte = WK_LEISTEN[ordner]
+    z = ['  <section class="sl-leiste" aria-labelledby="h-eckdaten">',
+         f'    <h2 id="h-eckdaten">{e(titel)}</h2>',
+         f'    <p class="sl-def">{e(defn)} Kurzfassung; die Belege stehen auf der jeweils verlinkten Seite.</p>']
+    for marke, t, text, seite_, href, *abw in punkte:
+        hinweis = ' <span class="marke">Angaben weichen ab</span>' if abw else ''
+        z.append(f'    <details class="sl-punkt sl-kurz"><summary><span class="sl-marke">{e(marke)}</span><span>{e(t)}</span></summary>'
+                 f'<p>{e(text)}{hinweis} <span class="sl-quelle">Belege: <a href="{e(href)}">{e(seite_)}</a></span></p></details>')
+    z.append('  </section>')
+    return '\n'.join(z)
+
+
 def e(s):
     return html.escape(s, quote=True)
 
@@ -444,11 +516,13 @@ def main():
         hinweis = ('    <p class="vorbereitung-hinweis">Seiten „in Vorbereitung“ erscheinen erst mit Inhalt, wenn jede '
                    'Aussage mit zwei voneinander unabhängigen Quellen belegt ist.</p>') \
             if any(not k.get("href") for k in b["kacheln"]) else ""
-        koerper = raster(b["kacheln"], "../../../") + ("\n" + hinweis if hinweis else "")
+        koerper = raster(b["kacheln"], "../../../", "bereiche-raster drei" if len(b["kacheln"]) == 3 else "bereiche-raster") + ("\n" + hinweis if hinweis else "")
         if b.get("ki_hinweis"):
             koerper += f'\n    <p class="ki-hinweis"><span class="ki">KI-Bild</span> {e(b["ki_hinweis"])}</p>'
 
         inhalt = abschnitt("g-seiten", "Seiten in diesem Bereich", koerper)
+        if b["ordner"] in WK_LEISTEN:  # Kacheln links, Seitenleiste „Eckdaten“ rechts (ab 1024 px)
+            inhalt = '  <div class="sl-oben">\n' + inhalt + wk_leiste(b["ordner"]) + '\n  </div>\n'
         andere = [(x["titel"], WK + x["ordner"] + "/", x["kurz"]) for x in WK_BEREICHE if x is not b]
         andere.append(("Übersicht Erster Weltkrieg", WK, "Ursachen, Julikrise, Kriegsende, Kriegsschuldfrage, Karte der beteiligten Staaten"))
         inhalt += bezuege("g-andere", "Die anderen Bereiche", andere)
@@ -470,7 +544,7 @@ def main():
               + f'\n    <p class="ki-hinweis"><span class="ki">KI-Bild</span> {e(KI_HINWEIS_KRIEGE)}</p>\n  </section>')
     einsetzen("geschichte/kaiserreich/index.html",
               '  <section class="themen bereiche" data-reiter="ueberblick" aria-labelledby="h-bereiche">\n'
-              '    <h2 class="gruppe" id="h-bereiche">Drei Bereiche</h2>\n' + raster(KR_KACHELN, "../../", "bereiche-raster drei")
+              '    <h2 class="gruppe" id="h-bereiche">Zwei Bereiche</h2>\n' + raster(KR_KACHELN, "../../", "bereiche-raster zwei")
               + f'\n    <p class="ki-hinweis"><span class="ki">KI-Bild</span> {e(KI_HINWEIS_KR)}</p>'
               + '\n    <p class="vorbereitung-hinweis">Seiten „in Vorbereitung“ erscheinen erst mit Inhalt, wenn jede '
                 'Aussage mit zwei voneinander unabhängigen Quellen belegt ist.</p>\n  </section>')
