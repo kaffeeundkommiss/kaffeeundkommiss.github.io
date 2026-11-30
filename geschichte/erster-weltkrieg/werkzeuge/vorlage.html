@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="seite.css">
 <link rel="stylesheet" href="../reiter.css">
 </head>
-<body class="kk-b-gesch">
+<body class="kk-b-gesch kk-breit">
 <div class="kk-leiste"><div class="kk-in">
   <a class="kk-haus" href="https://kaffeeundkommiss.github.io/"><img src="../../kk-tasse.svg" alt="" width="22" height="22"><span>Kaffee und Kommiss</span></a>
   <nav class="kk-bereiche" aria-label="Bereiche"><a href="https://kaffeeundkommiss.github.io/geschichte/" aria-current="true">Geschichte</a><a href="https://kaffeeundkommiss.github.io/sicherheitspolitik/"><span class="kk-lang">Sicherheitspolitik</span><span class="kk-kurz">Sicherheit</span></a><a href="https://kaffeeundkommiss.github.io/politik/">Politik</a></nav>
@@ -70,6 +70,8 @@
     </nav>
   </header>
 
+  <!-- Überblick: Bereiche und Einleitung links, Seitenleiste „Warum Krieg?“ rechts (ab 1024 px) -->
+  <div class="sl-oben" style="--sl-zeilen:2">
   <!-- bereiche:anfang -->
   <section class="themen bereiche" data-reiter="ueberblick" aria-labelledby="h-bereiche">
     <h2 class="gruppe" id="h-bereiche">Fünf Bereiche</h2>
@@ -95,6 +97,9 @@
     </ul>
     <p class="beleg-hinweis"><span class="marke">So sind die Seiten belegt</span> Jede Aussage trägt Quellenverweise; „einfach belegt“ heißt: nur eine Quelle oder keine zwei voneinander unabhängigen.</p>
   </section>
+
+  {{WARUM}}
+  </div>
 
   <section class="abschnitt" data-reiter="verlauf" id="verlauf" aria-labelledby="h-verlauf">
     <h2 id="h-verlauf">Kriegsverlauf: fünf Fronten, vier Jahre</h2>
@@ -380,6 +385,12 @@
 <script src="daten.js"></script>
 <script src="seite.js"></script>
 <script src="../reiter.js"></script>
+<script>
+// Drucken: aufklappbare Punkte der Seitenleiste „Warum Krieg?“ öffnen
+window.addEventListener('beforeprint', function () {
+  [].forEach.call(document.querySelectorAll('.sl-leiste details'), function (d) { d.open = true; });
+});
+</script>
 <script src="../../link-teilen.js?v=1" defer></script>
 </body>
 </html>

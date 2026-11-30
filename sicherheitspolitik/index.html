@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="../basis.css">
 <link rel="stylesheet" href="../style.css">
 </head>
-<body class="kk-b-sipo">
+<body class="kk-b-sipo kk-breit">
 <div class="kk-leiste"><div class="kk-in">
   <a class="kk-haus" href="https://kaffeeundkommiss.github.io/"><img src="../kk-tasse.svg" alt="" width="22" height="22"><span>Kaffee und Kommiss</span></a>
   <nav class="kk-bereiche" aria-label="Bereiche"><a href="https://kaffeeundkommiss.github.io/geschichte/">Geschichte</a><a href="https://kaffeeundkommiss.github.io/sicherheitspolitik/" aria-current="true"><span class="kk-lang">Sicherheitspolitik</span><span class="kk-kurz">Sicherheit</span></a><a href="https://kaffeeundkommiss.github.io/politik/">Politik</a></nav>
@@ -104,6 +104,9 @@
       </a>
     </div>
   </section>
+  <!-- Auslandseinsätze links, Seitenleiste „Wer schickt die Bundeswehr?“ rechts (ab 1024 px).
+       Inhalt = Kurzfassung von bundeswehr/#parlament; dort ändern, hier nachziehen. -->
+  <div class="sl-oben">
   <section class="themen" aria-labelledby="g-einsatz">
     <h2 class="gruppe" id="g-einsatz">Auslandseinsätze</h2>
     <div class="projekte">
@@ -137,6 +140,33 @@
       </a>
     </div>
   </section>
+  <section class="sl-leiste" aria-labelledby="h-mandat">
+    <h2 id="h-mandat">Wer schickt die Bundeswehr?</h2>
+    <p class="sl-def">Über bewaffnete Einsätze im Ausland entscheidet nicht die Bundesregierung allein, sondern der Bundestag. Deshalb gilt die Bundeswehr als „Parlamentsarmee“.</p>
+    <h3>Grundlage</h3>
+    <details class="sl-punkt"><summary>Artikel 87a und 24 Grundgesetz</summary>
+      <p>Artikel 87a erlaubt Streitkräfte zur Verteidigung; darüber hinaus nur, soweit das Grundgesetz es ausdrücklich zulässt. Nach Artikel 24 Absatz 2 kann sich der Bund einem System gegenseitiger kollektiver Sicherheit einordnen, etwa den Vereinten Nationen (UN) oder der NATO.</p></details>
+    <details class="sl-punkt"><summary>Urteil vom 12. Juli 1994</summary>
+      <p>Das Bundesverfassungsgericht entschied: Einsätze im Rahmen eines solchen Systems sind zulässig, brauchen aber grundsätzlich die vorherige Zustimmung des Bundestages. Dieser Parlamentsvorbehalt geht auf das Urteil zurück, nicht auf den Wortlaut des Grundgesetzes. Den Weg dorthin zeigt die <a href="https://kaffeeundkommiss.github.io/bundeswehr-somalia/#urteil">Somalia-Seite</a>.</p></details>
+    <details class="sl-punkt"><summary>Parlamentsbeteiligungsgesetz 2005</summary>
+      <p>Seit März 2005 regelt das Gesetz die Einzelheiten. Zustimmen muss der Bundestag, wenn Soldatinnen oder Soldaten in bewaffnete Unternehmungen einbezogen sind oder das zu erwarten ist. Den Antrag der Bundesregierung kann er nur im Ganzen annehmen oder ablehnen, nicht ändern.</p></details>
+    <h3>Der Weg eines Mandats</h3>
+    <p class="sl-def">Ein Mandat gilt in der Regel ein Jahr.</p>
+    <details class="sl-punkt sl-kurz sl-nr"><summary><span class="sl-marke">1</span><span>Entwurf</span></summary>
+      <p>Verteidigungsministerium und Auswärtiges Amt erarbeiten den Mandatsentwurf.</p></details>
+    <details class="sl-punkt sl-kurz sl-nr"><summary><span class="sl-marke">2</span><span>Kabinett</span></summary>
+      <p>Die Bundesregierung beschließt den Antrag und bringt ihn in den Bundestag ein.</p></details>
+    <details class="sl-punkt sl-kurz sl-nr"><summary><span class="sl-marke">3</span><span>Erste Lesung</span></summary>
+      <p>Das Plenum berät den Antrag erstmals und überweist ihn an die Ausschüsse.</p></details>
+    <details class="sl-punkt sl-kurz sl-nr"><summary><span class="sl-marke">4</span><span>Ausschüsse</span></summary>
+      <p>Federführend ist der Auswärtige Ausschuss, der Verteidigungsausschuss berät stets mit. Am Ende steht eine Beschlussempfehlung.</p></details>
+    <details class="sl-punkt sl-kurz sl-nr"><summary><span class="sl-marke">5</span><span>Zweite Lesung und Abstimmung</span></summary>
+      <p>Der Bundestag debattiert erneut und stimmt ab. Stimmt die Mehrheit zu, gilt das Mandat.</p></details>
+    <details class="sl-punkt sl-kurz sl-nr"><summary><span class="sl-marke">6</span><span>Verlängerung</span></summary>
+      <p>Soll der Einsatz weitergehen, muss die Regierung rechtzeitig eine Verlängerung beantragen.</p></details>
+    <p class="sl-mehr">Kurzfassung des Abschnitts <a href="bundeswehr/#parlament">Parlamentsarmee</a> der Bundeswehr-Übersicht. Dort stehen zu jeder Angabe die Quellen und ein Beispiel aus Mali.</p>
+  </section>
+  </div>
   <section class="themen" aria-labelledby="g-buendnis">
     <h2 class="gruppe" id="g-buendnis">Bündnisverteidigung</h2>
     <div class="projekte">
@@ -168,5 +198,11 @@
 <footer class="kk-fuss"><div class="kk-in">
   <p><a href="https://kaffeeundkommiss.github.io/">Kaffee und Kommiss</a>: Geschichte, Sicherheitspolitik und Politik mit Quellen. Private, nichtkommerzielle Zusammenstellung. Fehler gefunden? <a href="https://kaffeeundkommiss.github.io/kontakt/">Bitte mit Quelle melden</a>. <a href="https://kaffeeundkommiss.github.io/kontakt/#impressum">Impressum</a> · <a href="https://kaffeeundkommiss.github.io/kontakt/#datenschutz">Datenschutz</a></p>
 </div></footer>
+<script>
+// Drucken: aufklappbare Punkte der Seitenleiste öffnen
+window.addEventListener('beforeprint', function () {
+  [].forEach.call(document.querySelectorAll('.sl-leiste details'), function (d) { d.open = true; });
+});
+</script>
 </body>
 </html>

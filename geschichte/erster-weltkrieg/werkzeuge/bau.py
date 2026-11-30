@@ -434,6 +434,51 @@ def tabelle_html():
     return '\n'.join(rows)
 
 
+# Seitenleiste „Warum Krieg?“ neben den fünf Bereichen (30.11.2026, Muster der Einigungskriege-Übersicht).
+# Kurzfassung der Kapitel Ursachen und Julikrise: Texte und Belege werden aus der fertigen Seite übernommen,
+# damit sie nur an einer Stelle gepflegt werden. Kurztitel der Julikrise-Daten hier:
+JULI_KURZ = {
+    '1914-06-28': 'Attentat von Sarajevo',
+    '1914-07-05': '„Blankoscheck“',
+    '1914-07-23': 'Ultimatum an Serbien',
+    '1914-07-28': 'Kriegserklärung an Serbien',
+    '1914-08-01': 'Kriegserklärung an Russland',
+    '1914-08-03': 'Kriegserklärung an Frankreich',
+    '1914-08-04': 'Einmarsch in Belgien, Kriegseintritt Großbritanniens',
+}
+
+
+def warum_html(T):
+    import re
+
+    def teil(sid):
+        a = T.index(f'id="{sid}"')
+        return T[a:T.index('</section>', a)]
+
+    u, j = teil('ursachen'), teil('anlass')
+    lead_u = re.search(r'<p class="lead">(.*?)</p>', u, re.S).group(1)
+    lead_j = re.search(r'<p class="lead">(.*?)</p>', j, re.S).group(1)
+    z = ['<section class="sl-leiste" data-reiter="ueberblick" aria-labelledby="h-warum">',
+         '    <h2 id="h-warum">Warum Krieg?</h2>',
+         '    <h3>Ursachen</h3>',
+         f'    <p class="sl-def">{lead_u}</p>']
+    for titel, text in re.findall(r'<h3>(.*?)</h3>\s*<p>(.*?)</p>', u, re.S):
+        z.append(f'    <details class="sl-punkt"><summary>{titel}</summary><p>{text}</p></details>')
+    z += ['    <h3>Anlass: Julikrise 1914</h3>', f'    <p class="sl-def">{lead_j}</p>']
+    gefunden = 0
+    for dt, datum, text in re.findall(r'<li><time datetime="([^"]+)">(.*?)</time><p>(.*?)</p></li>', j, re.S):
+        if dt in JULI_KURZ:
+            gefunden += 1
+            z.append(f'    <details class="sl-punkt sl-kurz"><summary><span class="sl-marke">{datum}</span>'
+                     f'<span>{JULI_KURZ[dt]}</span></summary><p>{text}</p></details>')
+    if gefunden != len(JULI_KURZ):
+        raise SystemExit(f'Seitenleiste: {gefunden} von {len(JULI_KURZ)} Julikrise-Daten gefunden')
+    z += ['    <p class="sl-mehr">Ausführlich: <a href="#ursachen">Ursachen</a> und <a href="#anlass">Julikrise</a>, '
+          'dort auch die übrigen Tage der Julikrise.</p>',
+          '  </section>']
+    return '\n'.join(z)
+
+
 def main():
     ORDER.clear()
     T = (HIER / 'werkzeuge' / 'vorlage.html').read_text()
@@ -445,6 +490,7 @@ def main():
     T = T.replace('{{FRONTEN}}', fronten_html())
     T = re.sub(r'[ \t]+(\{\{q1?:)', r'\1', T)  # Verweise hochgestellt: kein Leerzeichen davor
     T = re.sub(r'\{\{(q1?):([^}]+)\}\}', rep, T)
+    T = T.replace('{{WARUM}}', warum_html(T))
     T = T.replace('{{TABELLE}}', tabelle_html())
     T = T.replace('{{PERSONEN}}', personen_html())
     T = T.replace('{{BILDER}}', bildnachweis_html())
