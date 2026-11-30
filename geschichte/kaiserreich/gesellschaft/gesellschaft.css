@@ -16,3 +16,11 @@ ol.ablauf time{display:block;font:500 13px var(--kk-mono);color:var(--kk-grau)}
 .ka-einl{max-width:72ch}
 
 @media (max-width:600px){.ka-tab{font-size:14px}}
+
+/* Personenkarten: auf dem Handy Bild links, Text rechts, damit 16 Karten nicht endlos lang werden */
+@media (max-width:600px){
+  .personen .person{display:grid;grid-template-columns:104px 1fr;align-items:start}
+  .personen .person .foto{grid-row:1 / span 2;border-bottom:0;border-right:1px solid var(--kk-linie);aspect-ratio:4/5}
+  .personen .person .txt{padding:10px 12px 6px}
+  .personen .person .bild{grid-column:2;padding:0 12px 10px}
+}
