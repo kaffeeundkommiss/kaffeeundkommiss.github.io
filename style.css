@@ -271,7 +271,7 @@ body.kk-breit{--kk-max:1200px}
 .projekt.vorbereitung{border:1px dashed var(--kk-linie);border-top:0;color:var(--kk-grau)}
 .projekt.vorbereitung .band{opacity:.45}
 .projekt.vorbereitung .rubrik{color:var(--kk-grau)}
-.vorbereitung-hinweis,.bereiche-auch{margin:2px 0 0;font-size:14px;color:var(--kk-grau)}
+.vorbereitung-hinweis{margin:2px 0 0;font-size:14px;color:var(--kk-grau)}
 .themen.bereiche{margin-bottom:8px}
 @media (max-width:1023px){.bereiche-raster.fuenf{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.bereiche-raster.zwei{grid-template-columns:1fr}.bereiche-raster.fuenf{grid-template-columns:1fr 1fr}}
@@ -305,6 +305,33 @@ body.kk-breit{--kk-max:1200px}
   .bw-kurz{display:block;font-size:12px}
   .bw-titel{font-size:20px}
   .bw-text{padding:12px}
+}
+/* Band „Technik im Modell“ unter dem Bildband (30.11.2026, gliederung.py technik_band()). */
+.tm-band{display:flex;align-items:center;gap:16px;margin-top:14px;padding:14px 18px;background:#1d1b17;color:#fff;text-decoration:none;border-bottom:4px solid var(--kk-akzent)}
+.tm-icon{flex:none;width:44px;height:44px;color:#EA6A58}
+.tm-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+.tm-rubrik{font:600 12px/1 var(--kk-titel);letter-spacing:.14em;text-transform:uppercase;color:#EA6A58}
+.tm-titel{font:700 22px/1.05 var(--kk-titel);text-transform:uppercase;letter-spacing:.02em}
+.tm-kurz{font-size:13px;line-height:1.4;color:rgba(255,255,255,.82)}
+.tm-daumen{display:flex;gap:6px;margin-left:auto}
+.tm-daumen img{width:72px;height:45px;object-fit:cover;border:1px solid rgba(255,255,255,.18)}
+.tm-pfeil{font:700 22px/1 var(--kk-titel);color:#EA6A58}
+.tm-band:hover .tm-titel,.tm-band:focus-visible .tm-titel{text-decoration:underline;text-decoration-color:var(--kk-akzent);text-decoration-thickness:2px;text-underline-offset:3px}
+.tm-band:focus-visible{outline:3px solid var(--kk-akzent);outline-offset:2px}
+/* Dunkelmodus: Band hebt sich sonst nicht vom Seitengrund ab. */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tm-band{background:#2B2822;border:1px solid var(--kk-linie);border-bottom:4px solid var(--kk-akzent)}}
+:root[data-theme="dark"] .tm-band{background:#2B2822;border:1px solid var(--kk-linie);border-bottom:4px solid var(--kk-akzent)}
+@media (max-width:860px){.tm-daumen img:nth-child(n+4){display:none}}
+@media (max-width:640px){
+  .tm-band{flex-wrap:wrap;gap:12px;padding:12px}
+  .tm-band .tm-text{flex:1 1 0}
+  .tm-icon{width:38px;height:38px}
+  .tm-daumen{order:3;width:100%;margin-left:0}
+  .tm-daumen img{flex:1 1 0;min-width:0;width:auto;height:44px}
+  .tm-daumen img:nth-child(n+4){display:block}
+  .tm-pfeil{display:none}
+  .tm-titel{font-size:20px}
+  .tm-kurz{font-size:12px}
 }
 @media (max-width:640px){
   .bereiche-raster{gap:10px}
