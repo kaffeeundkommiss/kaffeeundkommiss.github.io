@@ -368,6 +368,7 @@ body.kk-breit{--kk-max:1200px}
 .sl-leiste .sl-def{margin:0 0 8px;font-size:13px;line-height:1.45;color:var(--kk-grau)}
 .sl-leiste .marke{font-size:10px}
 .sl-leiste .sl-mehr{margin:12px 0 0;font-size:14px}
+.sl-punkt .sl-quelle{font-size:13px;color:var(--kk-grau)}
 .sl-punkt{border-top:1px solid var(--kk-linie)}
 .sl-punkt summary{cursor:pointer;list-style:none;position:relative;padding:9px 24px 9px 0;font:600 15px/1.3 var(--kk-text)}
 .sl-punkt summary::-webkit-details-marker{display:none}
@@ -386,10 +387,15 @@ body.kk-breit{--kk-max:1200px}
 .sl-kurz.sl-nr summary{grid-template-columns:1.4em 1fr}
 .sl-marke{font:700 15px/1.3 var(--kk-titel);color:var(--kk-akzent-schrift,var(--kk-akzent));letter-spacing:.02em}
 /* Kachelraster in der linken Spalte: zwei Spalten */
-.sl-oben .projekte{grid-template-columns:1fr 1fr}
-@media (max-width:640px){.sl-oben .projekte{grid-template-columns:1fr}}
+.sl-oben .projekte,.sl-oben .bereiche-raster{grid-template-columns:1fr 1fr}
+.sl-oben .bereiche-raster.drei{grid-template-columns:repeat(3,1fr)}
+@media (max-width:640px){.sl-oben .projekte,.sl-oben .bereiche-raster,.sl-oben .bereiche-raster.drei{grid-template-columns:1fr}}
 @media (max-width:1023px){
   .sl-oben{grid-template-columns:minmax(0,1fr)}
   .sl-oben>.sl-leiste{grid-column:1;grid-row:auto;position:static;max-height:none;overflow:visible}
+  /* schmal: Leiste direkt unter den Kacheln (erstes Element), weiterer Text danach */
+  .sl-oben>*{order:2}
+  .sl-oben>:first-child{order:0}
+  .sl-oben>.sl-leiste{order:1}
 }
 @media print{.sl-oben{display:block}.sl-oben>.sl-leiste{position:static;max-height:none;overflow:visible;margin:16px 0}}

@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="kaiserreich.css">
 <link rel="stylesheet" href="../reiter.css">
 </head>
-<body class="kk-b-gesch kk-einigung">
+<body class="kk-b-gesch kk-einigung kk-breit">
 <div class="kk-leiste"><div class="kk-in">
   <a class="kk-haus" href="https://kaffeeundkommiss.github.io/"><img src="../../kk-tasse.svg" alt="" width="22" height="22"><span>Kaffee und Kommiss</span></a>
   <nav class="kk-bereiche" aria-label="Bereiche"><a href="https://kaffeeundkommiss.github.io/geschichte/" aria-current="true">Geschichte</a><a href="https://kaffeeundkommiss.github.io/sicherheitspolitik/"><span class="kk-lang">Sicherheitspolitik</span><span class="kk-kurz">Sicherheit</span></a><a href="https://kaffeeundkommiss.github.io/politik/">Politik</a></nav>
@@ -60,10 +60,13 @@
     </nav>
   </header>
 
+  <!-- Überblick: Kacheln und Text links, Seitenleiste „Wer hatte die Macht?“ rechts (ab 1024 px).
+       Die Leiste ist eine Kurzfassung der Abschnitte Verfassung und Bündnisse weiter unten; dort ändern, hier nachziehen. -->
+  <div class="sl-oben" style="--sl-zeilen:2">
   <!-- bereiche:anfang -->
   <section class="themen bereiche" data-reiter="ueberblick" aria-labelledby="h-bereiche">
-    <h2 class="gruppe" id="h-bereiche">Drei Bereiche</h2>
-    <div class="bereiche-raster drei">
+    <h2 class="gruppe" id="h-bereiche">Zwei Bereiche</h2>
+    <div class="bereiche-raster zwei">
       <a class="projekt kk-b-gesch kk-einigung" href="kaiser/">
         <span class="band mit-bild"><img class="titelbild" src="../../geschichte/kaiserreich/bilder/kaiser.jpg" alt="" style="object-position:50% 25%" loading="lazy"><span class="ki">KI-Bild</span><img src="../../icons/kaiserreich.svg" alt="" width="40" height="40"></span>
         <span class="rubrik">Seite</span>
@@ -78,15 +81,8 @@
         <span class="text">Vom Agrarland zum Industriestaat: Lohnarbeit, Sozialversicherung, Kulturkampf, Juden und Frauenbewegung von 1871 bis 1914.</span>
         <span class="hinweis">Mit Lesarten</span>
       </a>
-      <a class="projekt kk-b-gesch kk-einigung" href="#verfassung">
-        <span class="band mit-bild"><img class="titelbild" src="../../geschichte/kaiserreich/bilder/politik.jpg" alt="" style="object-position:40% 35%" loading="lazy"><span class="ki">KI-Bild</span><img src="../../icons/kaiserreich.svg" alt="" width="40" height="40"></span>
-        <span class="rubrik">Auf dieser Seite</span>
-        <span class="titel">Politik</span>
-        <span class="text">Reichsverfassung, Militär und Bismarcks Bündnissystem, dazu die Bündniskarte 1871–1907.</span>
-        <span class="hinweis">Weiter unten auf dieser Seite</span>
-      </a>
     </div>
-    <p class="ki-hinweis"><span class="ki">KI-Bild</span> Bilder der Kacheln: KI-generierte Illustrationen, keine historischen Fotos. Gesichter, Uniformen, Kleidung, Orden, Fahnen und Gebäude sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Das Kaiser-Bild stellt Wilhelm I., Friedrich III. und Wilhelm II. sinnbildlich dar, nicht als Porträts. Das Politik-Bild zeigt Bismarck sinnbildlich vor einer Europakarte; Grenzen und Linien darauf hat die KI erzeugt, die geprüfte Darstellung ist die Bündniskarte weiter unten. Das Gesellschaft-Bild ist eine Zusammenstellung aus Fabrik, Eisenbahn und Kundgebung, kein realer Moment; Transparent und Zeitungstitel hat die KI erzeugt.</p>
+    <p class="ki-hinweis"><span class="ki">KI-Bild</span> Bilder der Kacheln: KI-generierte Illustrationen, keine historischen Fotos. Gesichter, Uniformen, Kleidung, Orden, Fahnen und Gebäude sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Das Kaiser-Bild stellt Wilhelm I., Friedrich III. und Wilhelm II. sinnbildlich dar, nicht als Porträts. Das Gesellschaft-Bild ist eine Zusammenstellung aus Fabrik, Eisenbahn und Kundgebung, kein realer Moment; Transparent und Zeitungstitel hat die KI erzeugt.</p>
     <p class="vorbereitung-hinweis">Seiten „in Vorbereitung“ erscheinen erst mit Inhalt, wenn jede Aussage mit zwei voneinander unabhängigen Quellen belegt ist.</p>
   </section>
   <!-- bereiche:ende -->
@@ -159,6 +155,28 @@
   </a>
   </div>
   </section>
+  <section class="sl-leiste" data-reiter="ueberblick" aria-labelledby="h-macht">
+    <h2 id="h-macht">Wer hatte die Macht?</h2>
+    <h3>Die Reichsverfassung von 1871</h3>
+    <p class="sl-def">Vier Organe; einen Grundrechteteil hatte die Verfassung nicht.</p>
+    <details class="sl-punkt"><summary>Kaiser</summary><p><strong>Wer:</strong> der König von Preußen, erblich<span class="q"><a href="#q1">1</a>,<a href="#q3">3</a></span></p><p><strong>Rechte:</strong> vertritt das Reich nach außen, erklärt mit Zustimmung des Bundesrats den Krieg, beruft und schließt den Reichstag, ernennt den Reichskanzler<span class="q"><a href="#q1">1</a>,<a href="#q2">2</a></span></p></details>
+    <details class="sl-punkt"><summary>Reichskanzler</summary><p><strong>Wer:</strong> vom Kaiser ernannt, nur ihm verantwortlich<span class="q"><a href="#q1">1</a>,<a href="#q3">3</a></span></p><p><strong>Rechte:</strong> leitet die Geschäfte, führt den Vorsitz im Bundesrat, zeichnet Anordnungen des Kaisers gegen und übernimmt damit die Verantwortung<span class="q"><a href="#q1">1</a>,<a href="#q6">6</a></span></p></details>
+    <details class="sl-punkt"><summary>Bundesrat</summary><p><strong>Wer:</strong> Vertreter der Regierungen der Einzelstaaten; Preußen hatte 17 von 58 Stimmen<span class="q"><a href="#q4">4</a></span> <span class="eine">eine Quelle</span></p><p><strong>Rechte:</strong> muss allen Gesetzen zustimmen<span class="q"><a href="#q1">1</a>,<a href="#q2">2</a></span>; tagte nicht öffentlich<span class="q"><a href="#q2">2</a></span> <span class="eine">eine Quelle</span></p></details>
+    <details class="sl-punkt"><summary>Reichstag</summary><p><strong>Wer:</strong> gewählt in allgemeiner, gleicher, direkter und geheimer Wahl von Männern ab 25 Jahren; Frauen hatten kein Wahlrecht<span class="q"><a href="#q3">3</a>,<a href="#q7">7</a></span> <span class="eine">eine Quelle</span> Zunächst 382, später 397 Abgeordnete<span class="q"><a href="#q1">1</a>,<a href="#q4">4</a></span></p><p><strong>Rechte:</strong> beschließt Gesetze und den Haushalt mit<span class="q"><a href="#q1">1</a>,<a href="#q4">4</a></span>; kann den Kanzler nicht abwählen<span class="q"><a href="#q5">5</a>,<a href="#q4">4</a></span></p></details>
+    <details class="sl-punkt"><summary>Konstitutionelle Monarchie <span class="marke deutung">Einordnung</span></summary><p>Militär, Außenpolitik und Reichsverwaltung blieben dem Einfluss des Parlaments weitgehend entzogen; wer regierte, hing bis zum Herbst 1918 allein vom Vertrauen des Kaisers ab.<span class="q"><a href="#q5">5</a>,<a href="#q4">4</a></span> Zugleich gewann der Reichstag an Bedeutung, auch weil immer breitere Schichten sich durch ihn vertreten sahen.<span class="q"><a href="#q2">2</a>,<a href="#q5">5</a></span> Ob daraus eine schleichende Parlamentarisierung wurde, ist in der Forschung umstritten.<span class="q"><a href="#q5">5</a></span> <span class="eine">eine Quelle</span></p></details>
+    <h3>Bündnisse 1873–1907</h3>
+    <p class="sl-def">Von Bismarcks Bündnissystem zu zwei Blöcken.</p>
+    <details class="sl-punkt sl-kurz"><summary><span class="sl-marke">1873</span><span>Dreikaiserabkommen</span></summary><p>Juni/Oktober 1873: Dreikaiserabkommen mit Österreich-Ungarn und Russland.<span class="q"><a href="#q10">10</a>,<a href="#q11">11</a>,<a href="#q12">12</a></span></p></details>
+    <details class="sl-punkt sl-kurz"><summary><span class="sl-marke">1879</span><span>Zweibund</span></summary><p>7. Oktober 1879: Zweibund mit Österreich-Ungarn.<span class="q"><a href="#q10">10</a></span> <span class="eine">eine Quelle</span></p></details>
+    <details class="sl-punkt sl-kurz"><summary><span class="sl-marke">1881</span><span>Dreikaiserbund</span></summary><p>18. Juni 1881: Dreikaiserbund mit Österreich-Ungarn und Russland, auf drei Jahre; 1884 verlängert, 1887 nicht mehr.<span class="q"><a href="#q10">10</a>,<a href="#q13">13</a></span></p></details>
+    <details class="sl-punkt sl-kurz"><summary><span class="sl-marke">1882</span><span>Dreibund</span></summary><p>20. Mai 1882: Italien tritt dem Zweibund bei (Dreibund).<span class="q"><a href="#q11">11</a>,<a href="#q10">10</a></span></p></details>
+    <details class="sl-punkt sl-kurz"><summary><span class="sl-marke">1887</span><span>Rückversicherungsvertrag</span></summary><p>18. Juni 1887: Rückversicherungsvertrag mit Russland, geheim und auf drei Jahre.<span class="q"><a href="#q10">10</a>,<a href="#q11">11</a>,<a href="#q15">15</a></span></p></details>
+    <details class="sl-punkt sl-kurz"><summary><span class="sl-marke">1890</span><span>Bismarcks Rücktritt</span></summary><p>18. März 1890: Bismarck muss zurücktreten. Auf Druck Wilhelms II. reicht er sein Entlassungsgesuch ein.<span class="q"><a href="#q18">18</a>,<a href="#q19">19</a></span> Wenige Tage später lehnt die neue Reichsleitung die von Russland gewünschte Verlängerung des Rückversicherungsvertrags ab.<span class="q"><a href="#q9">9</a>,<a href="#q11">11</a></span></p></details>
+    <details class="sl-punkt sl-kurz"><summary><span class="sl-marke">1892–94</span><span>Russland und Frankreich</span></summary><p>Russland näherte sich Frankreich an und schloss mit ihm eine Militärkonvention.<span class="q"><a href="#q9">9</a>,<a href="#q14">14</a></span> <span class="marke">Datum abweichend</span>Das LeMO nennt 1893, Britannica eine 1892 vorbereitete und im Januar 1894 gebilligte Konvention.<span class="q"><a href="#q9">9</a>,<a href="#q14">14</a></span></p></details>
+    <details class="sl-punkt sl-kurz"><summary><span class="sl-marke">1904/07</span><span>Entente cordiale, Tripelentente</span></summary><p>Am 8. April 1904 schlossen Großbritannien und Frankreich die Entente cordiale, 1907 einigten sich auch Großbritannien und Russland; daraus wurde die Tripelentente.<span class="q"><a href="#q9">9</a>,<a href="#q11">11</a></span></p></details>
+    <p class="sl-mehr">Ausführlich: <a href="#verfassung">Verfassung</a>, <a href="#buendnisse">Bündnissystem</a> und <a href="#karte">Bündniskarte</a>.</p>
+  </section>
+  </div>
 
   <section class="reiter-teil" data-reiter="karte">
   <h2 id="karte">Bündniskarte 1871–1907</h2>
@@ -219,6 +237,12 @@
 <script src="karte-daten.js"></script>
 <script src="karte.js"></script>
 <script src="../reiter.js"></script>
+<script>
+// Drucken: aufklappbare Punkte der Seitenleiste öffnen
+window.addEventListener('beforeprint', function () {
+  [].forEach.call(document.querySelectorAll('.sl-leiste details'), function (d) { d.open = true; });
+});
+</script>
 <script src="../../link-teilen.js?v=1" defer></script>
 </body>
 </html>
