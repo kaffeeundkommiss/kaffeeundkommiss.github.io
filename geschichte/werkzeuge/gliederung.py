@@ -38,7 +38,8 @@ VORSCHAU = {  # vorhandene Vorschaubilder (werkzeuge/vorschau.js); neue Bereichs
 JUENGER = dict(titel="Ernst Jünger an der Westfront 1914–1918", href=SITE + "Stahlgewitter/", icon="juenger",
                text="Jünger wurde mit seinem Kriegsbuch „In Stahlgewittern“ bekannt. Eine Karte zeigt seinen Weg als "
                     "Infanterist mit sieben Verwundungen; dazu ein Vergleich zwischen Tagebuch und Buch.",
-               hinweis="Mit Karte und Textvergleich")
+               hinweis="Mit Karte und Textvergleich",
+               bild=("geschichte/erster-weltkrieg/bilder/kacheln/juenger.jpg", "50% 18%"))
 BULLECOURT = dict(titel="Bullecourt 1917: ein Panzerangriff in Nordfrankreich", href=SITE + "bullecourt/", icon="bullecourt",
                   text="Australische und britische Truppen griffen 1917 bei Bullecourt eine deutsche Verteidigungsstellung "
                        "an. Beim ersten Angriff sollten zwölf Panzer die fehlende Artillerie ersetzen; er scheiterte.",
@@ -119,8 +120,8 @@ KI_HINWEIS_WK_KR = ("Bilder der drei Kacheln: KI-generierte Illustrationen, kein
                     "Das Kaiser-Bild stellt Wilhelm II. sinnbildlich dar, das Bild am Kartentisch Hindenburg und Ludendorff; "
                     "beide sind keine Porträts. Das Revolutions-Bild ist eine Zusammenstellung aus Matrosen, Arbeitern und "
                     "Werft, kein realer Moment und kein bestimmter Ort.")
-KI_HINWEIS_LAND = ("Bild der Kachel Bullecourt: KI-generierte Illustration, keine historische Aufnahme. Panzer und "
-                   "Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau.")
+KI_HINWEIS_LAND = ("Bilder der Kacheln Ernst Jünger und Bullecourt: KI-generierte Illustrationen, keine historischen "
+                   "Aufnahmen. Uniformen, Panzer und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau.")
 KI_HINWEIS = ("KI-generierte Illustrationen (erstellt mit Gemini und ChatGPT), keine historischen Fotos. Uniformen, "
               "Flaggen, Schriften, Flugzeug und Schiff sind nicht quellengeprüft und zeigen keine bestimmte Person.")
 
