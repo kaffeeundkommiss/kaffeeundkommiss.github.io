@@ -354,6 +354,30 @@ def einsetzen(rel, block):
         print("aktualisiert:", rel)
 
 
+# Band „Technik im Modell“ unter dem Bildband der Weltkriegs-Übersicht (30.11.2026, Variante A).
+# Miniaturen sind die Vorschaubilder der Technikseite; neues Modell hier ergänzen.
+TECHNIK_MODELLE = [("graben.jpg", "Schützengraben"), ("dr1-dunkel.jpg", "Fokker Dr.I"),
+                   ("mk2-dunkel.jpg", "Mark II"), ("g98-dunkel.jpg", "Gewehr 98"),
+                   ("luetzow-dunkel.jpg", "SMS Lützow")]
+TECHNIK_SYMBOL = ('<svg class="tm-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">'
+                  '<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">'
+                  '<path d="M24 9 37 16.5v15L24 39 11 31.5v-15Z"/><path d="M11 16.5 24 24l13-7.5M24 24v15"/></g>'
+                  '<path d="M6 26a18 7 0 0 0 36 4" fill="none" stroke="currentColor" stroke-width="2" '
+                  'stroke-linecap="round" opacity=".75"/><path d="m38.5 27.2 3.8 2.9-4.4 1.6" fill="none" '
+                  'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/></svg>')
+
+
+def technik_band():
+    n = len(TECHNIK_MODELLE)
+    daumen = "".join(f'<img src="technik/bilder/{b}" alt="" width="72" height="45" loading="lazy">'
+                     for b, _ in TECHNIK_MODELLE)
+    return ('    <a class="tm-band" href="technik/">' + TECHNIK_SYMBOL
+            + f'<span class="tm-text"><span class="tm-rubrik">Zusatz · {n} Modelle</span>'
+            '<span class="tm-titel">Technik im Modell</span>'
+            '<span class="tm-kurz">Drehbare 3D-Modelle: Schützengraben, Flugzeug, Panzer, Gewehr und Schiff</span></span>'
+            f'<span class="tm-daumen">{daumen}</span><span class="tm-pfeil" aria-hidden="true">→</span></a>')
+
+
 def main():
     # 1. Geschichte
     oben = [
@@ -439,8 +463,7 @@ def main():
     einsetzen("geschichte/erster-weltkrieg/werkzeuge/vorlage.html",
               '  <section class="themen bereiche" data-reiter="ueberblick" aria-labelledby="h-bereiche">\n'
               '    <h2 class="gruppe" id="h-bereiche">Fünf Bereiche</h2>\n' + bildwahl(WK_BEREICHE, "../../")
-              + '\n    <p class="bereiche-auch">Außerdem: <a href="technik/">Technik im Modell</a>, drehbare 3D-Modelle '
-                'von Schützengraben, Flugzeug, Panzer und Gewehr.</p>\n  </section>')
+              + '\n' + technik_band() + '\n  </section>')
     einsetzen("geschichte/einigungskriege/index.html",
               '  <section class="themen bereiche" data-reiter="ueberblick" aria-labelledby="h-bereiche">\n'
               '    <h2 class="gruppe" id="h-bereiche">Drei Kriege und ein Soldat</h2>\n' + raster(EK_KACHELN, "../../", "bereiche-raster vier")
