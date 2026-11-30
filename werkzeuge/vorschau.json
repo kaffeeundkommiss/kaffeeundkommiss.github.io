@@ -113,6 +113,33 @@
       "alt": "Der Erste Weltkrieg 1914–1918: drei KI-generierte Illustrationen (Soldat im Schützengraben, Flieger vor einem roten Doppeldecker, Marineoffizier an Deck), keine historischen Fotos. Kaffee und Kommiss"
     },
     {
+      "datei": "geschichte/erster-weltkrieg/kaiserreich/kaiser/index.html",
+      "bild": "wk-kaiser",
+      "kicker": "Kaffee und Kommiss · Erster Weltkrieg",
+      "titel": "Der Kaiser im Krieg",
+      "unter": "Wilhelm II. von der Thronrede 1914 bis zur Abdankung 1918.",
+      "vorlage": "geschichte/erster-weltkrieg/kaiserreich/werkzeuge/vorschau-kaiser.html",
+      "alt": "Der Kaiser im Krieg 1914–1918: KI-generierte Illustration (Offizier in Uniform an einem Kartentisch), kein historisches Foto. Kaffee und Kommiss"
+    },
+    {
+      "datei": "geschichte/erster-weltkrieg/kaiserreich/ludendorff-hindenburg/index.html",
+      "bild": "wk-hindenburg-ludendorff",
+      "kicker": "Kaffee und Kommiss · Erster Weltkrieg",
+      "titel": "Hindenburg und Ludendorff",
+      "unter": "Von Tannenberg 1914 bis zur Dolchstoßlegende.",
+      "vorlage": "geschichte/erster-weltkrieg/kaiserreich/werkzeuge/vorschau-lh.html",
+      "alt": "Hindenburg und Ludendorff: KI-generierte Illustration (zwei Generäle an einem Kartentisch), kein historisches Foto. Kaffee und Kommiss"
+    },
+    {
+      "datei": "geschichte/erster-weltkrieg/kaiserreich/revolution/index.html",
+      "bild": "wk-revolution",
+      "kicker": "Kaffee und Kommiss · Erster Weltkrieg",
+      "titel": "Revolution 1918/19",
+      "unter": "Vom Matrosenaufstand in Kiel bis zur Nationalversammlung in Weimar.",
+      "vorlage": "geschichte/erster-weltkrieg/kaiserreich/werkzeuge/vorschau-revolution.html",
+      "alt": "Revolution 1918/19: KI-generierte Illustration (Matrosen und Arbeiter mit roter Fahne vor einer Werft), kein historisches Foto. Kaffee und Kommiss"
+    },
+    {
       "datei": "geschichte/einigungskriege/1864/index.html",
       "bild": "krieg-1864",
       "kicker": "Kaffee und Kommiss · Einigungskriege",
