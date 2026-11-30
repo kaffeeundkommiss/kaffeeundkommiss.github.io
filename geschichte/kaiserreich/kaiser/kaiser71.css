@@ -48,3 +48,19 @@ ol.ablauf time{display:block;font:500 13px var(--kk-mono);color:var(--kk-grau)}
 .karikatur img{display:block;width:100%;height:auto;border:1px solid var(--kk-linie)}
 .karikatur figcaption{margin-top:6px;font-size:13px;line-height:1.45;color:var(--kk-grau)}
 .karikatur figcaption a{color:var(--kk-grau)}
+
+/* Porträts neben den Kurzbiografien */
+.ka-bio{display:grid;grid-template-columns:minmax(0,auto) 190px;justify-content:start;gap:8px 28px;align-items:start}
+.ka-bio>p{grid-column:1;grid-row:1;margin-top:0}
+.ka-portraet{grid-column:2;grid-row:1;margin:4px 0 0}
+.ka-portraet img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;border:1px solid var(--kk-linie);background:var(--kk-papier)}
+.ka-portraet figcaption{margin-top:6px;font-size:12px;line-height:1.4;color:var(--kk-grau)}
+.ka-portraet figcaption a{color:var(--kk-grau)}
+/* Handy: Bild klein links, Bildzeile daneben, Text darunter */
+@media (max-width:600px){
+  .ka-bio{grid-template-columns:104px minmax(0,1fr);gap:6px 14px}
+  .ka-portraet{display:contents}
+  .ka-portraet img{grid-column:1;grid-row:1}
+  .ka-portraet figcaption{grid-column:2;grid-row:1;align-self:end;margin:0}
+  .ka-bio>p{grid-column:1 / -1;grid-row:2}
+}
