@@ -61,14 +61,17 @@ KOLONIEN = dict(titel="Die Kolonien 1914–1918", href="kolonien/", icon="erster
                 text="Togo, Kamerun, Südwestafrika, die Südsee und Tsingtau gingen schnell verloren; in Ostafrika "
                      "kämpfte Lettow-Vorbeck bis November 1918.",
                 hinweis="Mit zwei Karten und Lesarten")
-KAISER = dict(titel="Der Kaiser im Krieg", href="kaiser/", icon="kaiserreich",
+KAISER = dict(titel="Der Kaiser im Krieg", href="kaiser/", icon="erster-weltkrieg",
+              bild=("geschichte/erster-weltkrieg/bilder/kacheln/kaiser.jpg", "60% 22%"),
               text="Wilhelm II. von der Thronrede 1914 bis zur Abdankung 1918: wo er war und wie viel er noch zu sagen hatte.",
               hinweis="Mit Karte und Lesarten")
-LUDENDORFF = dict(titel="Hindenburg und Ludendorff", href="ludendorff-hindenburg/", icon="kaiserreich",
+LUDENDORFF = dict(titel="Hindenburg und Ludendorff", href="ludendorff-hindenburg/", icon="erster-weltkrieg",
+                  bild=("geschichte/erster-weltkrieg/bilder/kacheln/hindenburg-ludendorff.jpg", "50% 30%"),
                   text="Von Tannenberg 1914 über die Oberste Heeresleitung bis zum Eingeständnis der Niederlage 1918 "
                        "und zur Dolchstoßlegende.",
                   hinweis="Mit Karte und Lesarten")
-REVOLUTION = dict(titel="Revolution 1918/19", href="revolution/", icon="kaiserreich",
+REVOLUTION = dict(titel="Revolution 1918/19", href="revolution/", icon="erster-weltkrieg",
+                  bild=("geschichte/erster-weltkrieg/bilder/kacheln/revolution.jpg", "45% 30%"),
                   text="Vom Matrosenaufstand in Kiel über den 9. November bis zur Nationalversammlung in Weimar "
                        "und zu den Kämpfen im Frühjahr 1919.",
                   hinweis="Mit Karte und Lesarten")
@@ -110,6 +113,11 @@ KI_HINWEIS_LUFT = ("Titelbilder der beiden Seiten: KI-generierte Illustrationen,
                    "Flugzeug, Kennzeichen, Fliegerkleidung, Halle und Mast sind nicht quellengeprüft und entsprechen "
                    "keinem bestimmten Typ. Die Bilder zeigen keine bestimmte Person, auch nicht Manfred von Richthofen, "
                    "und keinen bestimmten Ort.")
+KI_HINWEIS_WK_KR = ("Bilder der drei Kacheln: KI-generierte Illustrationen, keine historischen Fotos. Gesichter, Uniformen, "
+                    "Orden, Karten, Fahne und Gebäude sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. "
+                    "Das Kaiser-Bild stellt Wilhelm II. sinnbildlich dar, das Bild am Kartentisch Hindenburg und Ludendorff; "
+                    "beide sind keine Porträts. Das Revolutions-Bild ist eine Zusammenstellung aus Matrosen, Arbeitern und "
+                    "Werft, kein realer Moment und kein bestimmter Ort.")
 KI_HINWEIS = ("KI-generierte Illustrationen (erstellt mit Gemini und ChatGPT), keine historischen Fotos. Uniformen, "
               "Flaggen, Schriften, Flugzeug und Schiff sind nicht quellengeprüft und zeigen keine bestimmte Person.")
 
@@ -136,7 +144,7 @@ WK_BEREICHE = [
     dict(ordner="kaiserreich", bild=("kaiserreich.jpg", "36% 20%"), titel="Kaiserreich 1914–1918", rubrik="Bereich 5 von 5",
          einleitung="Das Deutsche Reich im Krieg: der Kaiser als Oberster Kriegsherr, die Generäle Hindenburg und "
                     "Ludendorff und die Revolution, die 1918/19 das Kaiserreich beendete.",
-         kurz="Kaiser · Hindenburg und Ludendorff · Revolution",
+         kurz="Kaiser · Hindenburg und Ludendorff · Revolution", ki_hinweis=KI_HINWEIS_WK_KR,
          kacheln=[KAISER, LUDENDORFF, REVOLUTION]),
 ]
 
