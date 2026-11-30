@@ -42,7 +42,8 @@ JUENGER = dict(titel="Ernst Jünger an der Westfront 1914–1918", href=SITE + "
 BULLECOURT = dict(titel="Bullecourt 1917: ein Panzerangriff in Nordfrankreich", href=SITE + "bullecourt/", icon="bullecourt",
                   text="Australische und britische Truppen griffen 1917 bei Bullecourt eine deutsche Verteidigungsstellung "
                        "an. Beim ersten Angriff sollten zwölf Panzer die fehlende Artillerie ersetzen; er scheiterte.",
-                  hinweis="Mit Karte und Kartenablauf")
+                  hinweis="Mit Karte und Kartenablauf",
+                  bild=("geschichte/erster-weltkrieg/bilder/kacheln/bullecourt.jpg", "50% 45%"))
 RICHTHOFEN = dict(titel="Der „Rote Baron“ und sein Jagdgeschwader 1916–1918", href=SITE + "erster-Weltkrieg/", icon="richthofen",
                   text="Manfred von Richthofen gilt als erfolgreichster Jagdflieger des Krieges. Eine Karte zeigt, wo seine "
                        "Einheit an der Westfront lag; dazu Seiten zu einzelnen Ereignissen bis zu seinem Tod 1918.",
@@ -118,6 +119,8 @@ KI_HINWEIS_WK_KR = ("Bilder der drei Kacheln: KI-generierte Illustrationen, kein
                     "Das Kaiser-Bild stellt Wilhelm II. sinnbildlich dar, das Bild am Kartentisch Hindenburg und Ludendorff; "
                     "beide sind keine Porträts. Das Revolutions-Bild ist eine Zusammenstellung aus Matrosen, Arbeitern und "
                     "Werft, kein realer Moment und kein bestimmter Ort.")
+KI_HINWEIS_LAND = ("Bild der Kachel Bullecourt: KI-generierte Illustration, keine historische Aufnahme. Panzer und "
+                   "Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau.")
 KI_HINWEIS = ("KI-generierte Illustrationen (erstellt mit Gemini und ChatGPT), keine historischen Fotos. Uniformen, "
               "Flaggen, Schriften, Flugzeug und Schiff sind nicht quellengeprüft und zeigen keine bestimmte Person.")
 
@@ -125,7 +128,8 @@ WK_BEREICHE = [
     dict(ordner="landkrieg", bild=("landkrieg.jpg", "50% 14%"), titel="Landkrieg", rubrik="Bereich 1 von 5",
          einleitung="Zwei Seiten zum Krieg an Land: der Weg des Infanteristen Ernst Jünger an der Westfront und ein "
                     "Panzerangriff bei Bullecourt 1917.",
-         kurz="Ernst Jünger an der Westfront · Bullecourt 1917", kacheln=[JUENGER, BULLECOURT]),
+         kurz="Ernst Jünger an der Westfront · Bullecourt 1917", ki_hinweis=KI_HINWEIS_LAND,
+         kacheln=[JUENGER, BULLECOURT]),
     dict(ordner="luftkrieg", bild=("luftkrieg.jpg", "58% 24%"), titel="Luftkrieg", rubrik="Bereich 2 von 5",
          einleitung="Der Krieg in der Luft: das Jagdgeschwader Richthofen an der Westfront und die Luftschiffe, die ab 1915 "
                     "Städte in England bombardierten.",
