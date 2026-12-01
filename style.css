@@ -223,6 +223,31 @@ body.kk-breit{--kk-max:1200px}
   .ps-bild,.ps-seite,.ps-tab{grid-column:1;grid-row:auto}
   .ps-erkl{grid-template-columns:1fr;gap:10px}
 }
+/* Bundestag: heute und in Umfragen (01.12.2026, Variante B). Links Plenarsaal, rechts Umfragespannen; ab 860 px untereinander.
+   Startwerte: Spalten 3fr/2fr, Balkenhöhe 14 px. Ausführliches in details.bt-det. */
+.bt-zwei{display:grid;grid-template-columns:3fr 2fr;gap:20px;align-items:start}
+.bt-zwei>*{min-width:0}
+.bt-zwei .ps-rahmen{grid-template-columns:1fr}
+.bt-zwei .ps-bild,.bt-zwei .ps-seite,.bt-zwei .ps-tab-det{grid-column:1;grid-row:auto}
+.bt-det{border-top:1px solid var(--kk-linie);padding:8px 0 0}
+.bt-det>summary{cursor:pointer;font:600 15px/1.4 var(--kk-text);min-height:32px;display:list-item}
+.bt-det>summary:focus-visible{outline:3px solid var(--kk-akzent);outline-offset:2px}
+.bt-det[open]>summary{margin-bottom:8px}
+.bt-q>summary{font-weight:400;font-size:14px;color:var(--kk-grau)}
+.bt-q .uv-quelle{margin:0}
+.ps-tab-det{margin-top:4px}
+.umfragevergleich{margin-top:0;background:var(--kk-papier);border:1px solid var(--kk-linie);padding:16px}
+.umfragevergleich h3{margin:0;font:700 20px/1.2 var(--kk-titel);text-transform:uppercase;letter-spacing:.02em}
+.umfragevergleich .uv-text{font-size:14px}
+.uv-liste{list-style:none;margin:0;padding:0}
+.uv-liste li{display:grid;grid-template-columns:72px 1fr 64px;gap:8px;align-items:center;margin:0 0 8px;font-size:15px}
+.uv-achse{position:relative;height:14px;background:var(--kk-akzent-hell)}
+.uv-achse b{position:absolute;top:0;bottom:0;background:var(--linie)}
+.uv-huerde{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--kk-tinte)}
+.uv-w{text-align:right;font:500 14px var(--kk-mono)}
+.uv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:860px){.bt-zwei{grid-template-columns:1fr}}
+@media print{.bt-det>summary{list-style:none}}
 
 /* Gliederung Geschichte (27.11.2026, geschichte/werkzeuge/gliederung.py): Bereichskacheln auf Geschichte, Einigungskriege und
    Kaiserreich, den Übersichten und den fünf Weltkriegs-Bereichen. Kacheln ohne Seite: gestrichelt, „In Vorbereitung“.
