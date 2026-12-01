@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 80 80">
+  <!-- Symbol Seite Gaskrieg: Gasmaske mit zwei Augengläsern und Filtereinsatz, im Stil von erster-weltkrieg.svg -->
+  <circle r="38" fill="#FFFFFF" stroke="#23211C" stroke-width="3"/>
+  <circle r="32.5" fill="none" stroke="#23211C" stroke-width="1" opacity=".5"/>
+  <path d="M-17,-15 C-15,-24 15,-24 17,-15 C20,-6 19,4 12,10 L7,13 L-7,13 L-12,10 C-19,4 -20,-6 -17,-15 Z" fill="#AD281D"/>
+  <circle cx="-8.5" cy="-8" r="6.2" fill="#FFFFFF" stroke="#23211C" stroke-width="1.6"/>
+  <circle cx="8.5" cy="-8" r="6.2" fill="#FFFFFF" stroke="#23211C" stroke-width="1.6"/>
+  <path d="M-7,12 L-8,25 C-8,28 8,28 8,25 L7,12 Z" fill="#23211C"/>
+  <path d="M-7.6,17.5 H7.6 M-7.9,21.5 H7.9" stroke="#FFFFFF" stroke-width="1.2"/>
+  <path d="M-17,-13 C-24,-14 -26,-6 -23,-1 M17,-13 C24,-14 26,-6 23,-1" fill="none" stroke="#23211C" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
