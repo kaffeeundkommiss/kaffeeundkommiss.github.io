@@ -111,3 +111,35 @@ details.m-beleg[open]>summary .b{display:none}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .zp{--zp-bg:#15181c;--zp-ground:#20252b;--zp-dark:1} }
 :root[data-theme="dark"] .zp{--zp-bg:#15181c;--zp-ground:#20252b;--zp-dark:1}
 .zp-stage{background:var(--zp-bg)}
+
+/* Groß öffnen (01.12.2026): jedes Modell auch in einem neuen Tab über die ganze Fensterfläche (ansicht.html, beim Schützengraben schuetzengraben.html) */
+.m-voll{margin:-2px 0 0;font-size:14px}
+.m-voll a{display:inline-flex;align-items:center;gap:6px;min-height:32px;color:var(--kk-tinte);font-weight:600;text-decoration-color:var(--kk-akzent);text-underline-offset:3px}
+.m-voll a:focus-visible{outline:2px solid var(--kk-akzent);outline-offset:2px}
+.m-voll svg{flex:none;color:var(--kk-akzent-schrift,var(--kk-akzent))}
+@media (max-width:420px){ .m-voll-tab{display:none} }
+
+/* Große Ansicht (ansicht.html). Startwerte: Seitenspalte 300 px ab 900 px Breite, darunter Bühne 62 % der Fensterhöhe */
+body.m-ansicht{margin:0;background:var(--kk-grund);color:var(--kk-tinte);font:400 16px/1.5 var(--kk-text)}
+.mv-kopf{display:flex;align-items:center;gap:12px 16px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:var(--kk-papier);border-bottom:4px solid var(--kk-akzent)}
+.mv-kopf h1{margin:0;flex:1;min-width:0;font:700 22px/1.1 var(--kk-titel);text-transform:uppercase;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv-zurueck{flex:none;font-size:14px;color:var(--kk-tinte);font-weight:600;text-decoration-color:var(--kk-akzent);text-underline-offset:3px}
+.mv-vollbild{flex:none;font:600 13px/1 var(--kk-titel);letter-spacing:.06em;text-transform:uppercase;color:var(--kk-tinte);background:var(--kk-papier);border:1px solid var(--kk-linie);border-radius:2px;min-height:36px;padding:8px 12px 7px;cursor:pointer}
+.mv-vollbild[hidden]{display:none}
+.mv-zurueck:focus-visible,.mv-vollbild:focus-visible{outline:2px solid var(--kk-akzent);outline-offset:2px}
+.modelle.mv-haupt{display:block;padding:12px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+.mv-status{margin:24px 16px;font-size:15px}
+.mv-status a{color:var(--kk-tinte);font-weight:600}
+.mv-buehne figure{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;height:calc(100dvh - 92px);min-height:420px}
+.mv-buehne figure > [class$="-stage"]{height:100%;min-height:0}
+.mv-buehne figure canvas{aspect-ratio:auto;width:100%;height:100%}
+.mv-steuer{display:flex;flex-direction:column;gap:8px;overflow:auto;min-height:0}
+.mv-weg{margin:4px 0 0;padding-top:8px;border-top:1px solid var(--kk-linie);font-size:14px;color:var(--kk-grau)}
+.mv-weg a{color:var(--kk-tinte);font-weight:600;text-decoration-color:var(--kk-akzent);text-underline-offset:3px}
+@media (max-width:899px){
+  .mv-kopf h1{font-size:18px}
+  .mv-buehne figure{grid-template-columns:minmax(0,1fr);height:auto;min-height:0;gap:10px}
+  .mv-buehne figure > [class$="-stage"]{height:62dvh;min-height:300px}
+  .mv-steuer{overflow:visible}
+}
+@media (max-width:420px){ .mv-zurueck{font-size:0} .mv-zurueck::before{content:"← Zurück";font-size:14px} }
