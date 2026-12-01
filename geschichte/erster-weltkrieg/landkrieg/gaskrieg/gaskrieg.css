@@ -31,3 +31,11 @@ ol.ablauf time{display:block;font:500 13px var(--kk-mono);color:var(--kk-grau)}
   .ka-tab td{display:block;border:0;padding:2px 0}
   .ka-tab td[data-k]::before{content:attr(data-k) ": ";font:600 12px var(--kk-titel);letter-spacing:.06em;text-transform:uppercase;color:var(--kk-grau)}
 }
+/* Historische Fotos */
+figure.foto{margin:14px 0;max-width:640px}
+figure.foto.hoch{max-width:300px}
+figure.foto img{display:block;width:100%;height:auto;border:1px solid var(--kk-linie)}
+figure.foto figcaption{margin-top:6px;font-size:13px;line-height:1.45;color:var(--kk-grau)}
+figure.foto figcaption a{color:var(--kk-grau)}
+.fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;max-width:900px;margin:14px 0}
+.fotos figure.foto{margin:0;max-width:none}
