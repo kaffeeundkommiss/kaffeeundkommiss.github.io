@@ -95,10 +95,11 @@ LUFTSCHIFFE = dict(titel="Luftschiffe 1914–1918", href="luftschiffe/", icon="l
                    hinweis="Mit zwei Karten und Lesarten",
                    bild=("geschichte/erster-weltkrieg/bilder/kacheln/luftschiffe.jpg", "50% 22%"))
 
-LUCKNER = dict(titel="Felix Graf von Luckner", href="luckner/", icon="uebersee",
-               text="Die Kaperfahrt der Seeadler 1916 und 1917 durch Atlantik und Pazifik und der Mythos vom "
-                    "„Seeteufel“.",
-               hinweis="Mit zwei Karten und Lesarten")
+# Kapitel Kaperfahrten (seit 01.12.2026); die Seite luckner/ ist dort als Vertiefung zur Seeadler verlinkt.
+KAPERFAHRTEN = dict(titel="Kaperfahrten 1914–1918", href="kaperfahrten/", icon="uebersee",
+                    text="Emden, Karlsruhe, Königsberg, Möwe, Wolf und Seeadler: deutsche Kreuzer im Handelskrieg auf den "
+                         "Weltmeeren, ihre Kommandanten und Gegenspieler und was das Seekriegsrecht erlaubte.",
+                    hinweis="Mit zwei Karten, Porträts und Lesarten")
 
 # "bild": (Datei in geschichte/erster-weltkrieg/bilder/bereiche/, Bildausschnitt als object-position). Bereiche ohne
 # "bild" zeigen im Bildband das Muster; ein neues Bild dort ablegen, hier eintragen, Skripte neu ausführen.
@@ -160,10 +161,10 @@ WK_BEREICHE = [
          kurz="U-Boot-Krieg · Seeschlachten", ki_hinweis=KI_HINWEIS_SEE,
          kacheln=[UBOOT, SEESCHLACHTEN]),
     dict(ordner="uebersee", icon="uebersee", bild=("uebersee.jpg", "55% 18%"), titel="Krieg in Übersee", rubrik="Bereich 4 von 5",
-         einleitung="Der Krieg außerhalb Europas: wie das Reich seine Kolonien verlor und wie Felix Graf von Luckner "
-                    "mit dem Segelschiff Seeadler Handelskrieg führte.",
-         kurz="Kolonien · Felix Graf von Luckner", ki_hinweis=KI_HINWEIS_UEBERSEE,
-         kacheln=[KOLONIEN, LUCKNER]),
+         einleitung="Der Krieg außerhalb Europas: wie das Reich seine Kolonien verlor und wie deutsche Kreuzer wie die "
+                    "Emden und Hilfskreuzer wie die Seeadler auf den Weltmeeren Handelskrieg führten.",
+         kurz="Kolonien · Kaperfahrten", ki_hinweis=KI_HINWEIS_UEBERSEE,
+         kacheln=[KOLONIEN, KAPERFAHRTEN]),
     dict(ordner="kaiserreich", bild=("kaiserreich.jpg", "36% 20%"), titel="Kaiserreich 1914–1918", rubrik="Bereich 5 von 5",
          einleitung="Das Deutsche Reich im Krieg: der Kaiser als Oberster Kriegsherr, die Generäle Hindenburg und "
                     "Ludendorff und die Revolution, die 1918/19 das Kaiserreich beendete.",
@@ -218,6 +219,7 @@ UB = ("U-Boot-Krieg", WK + "seekrieg/u-boot-krieg/#phasen")
 SS = ("Seeschlachten", WK + "seekrieg/seeschlachten/#schlachten")
 KOL = ("Kolonien", WK + "uebersee/kolonien/#verlauf")
 LU = ("Luckner", WK + "uebersee/luckner/#leben")
+KF = ("Kaperfahrten", WK + "uebersee/kaperfahrten/#emden")
 LH = ("Ludendorff und Hindenburg", WK + "kaiserreich/ludendorff-hindenburg/")
 REV = ("Revolution", WK + "kaiserreich/revolution/#verlauf")
 
@@ -250,9 +252,10 @@ WK_LEISTEN = {
         ("1916", "Skagerrak", "Vom 31. Mai bis 1. Juni 1916 trifft die Hochseeflotte vor Jütland auf die Grand Fleet. Die Briten verlieren mehr Schiffe und Männer, an der Blockade ändert sich nichts.", *SS),
         ("1917", "Uneingeschränkter U-Boot-Krieg", "Vom 1. Februar 1917 an sollte in Sperrgebieten jedes Schiff versenkt werden. Geleitzüge nahmen dem Feldzug ab Frühjahr 1917 die Wirkung; im Oktober 1918 wurde er eingestellt.", *UB),
     ]),
-    "uebersee": ("Die Kolonien im Krieg", "Wann die deutschen Kolonien verloren gingen.", [
+    "uebersee": ("Krieg in Übersee", "Wann die deutschen Kolonien verloren gingen und wo deutsche Kreuzer Handelskrieg führten.", [
         ("1914", "Togo", "Britische und französische Truppen erobern die kleine Kolonie im ersten Kriegsmonat, August 1914.", *KOL),
         ("1914", "Tsingtau", "Am 7. November 1914 erobern japanische Truppen mit britischer Hilfe den Hafen Tsingtau im Pachtgebiet Kiautschou.", *KOL),
+        ("1914", "Emden", "Am 9. November 1914 zerstört der australische Kreuzer Sydney bei den Kokosinseln die Emden. Sie hatte im Indischen Ozean mehr als 20 Handelsschiffe aufgebracht.", *KF, "abw"),
         ("1915", "Deutsch-Südwestafrika", "Am 9. Juli 1915 kapituliert die Schutztruppe bei Khorab vor südafrikanischen Truppen.", *KOL),
         ("1916", "Kamerun", "Im Februar 1916 weichen Verwaltung und Schutztruppe in die neutrale spanische Kolonie Rio Muni aus; die letzte Festung Mora ergibt sich.", *KOL, "abw"),
         ("1916–17", "Kaperfahrt der Seeadler", "Felix Graf von Luckner führt die Seeadler auf Kaperfahrt durch Atlantik und Pazifik bis zum Schiffbruch vor Mopelia.", *LU),
