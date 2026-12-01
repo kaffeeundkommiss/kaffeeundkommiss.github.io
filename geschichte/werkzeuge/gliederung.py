@@ -54,7 +54,8 @@ RICHTHOFEN = dict(titel="Der „Rote Baron“ und sein Jagdgeschwader 1916–191
 UBOOT = dict(titel="Der U-Boot-Krieg 1914–1918", href="u-boot-krieg/", icon="erster-weltkrieg",
              text="Deutsche U-Boote versenkten Tausende Handelsschiffe. Der uneingeschränkte U-Boot-Krieg ab Februar 1917 "
                   "führte zum Kriegseintritt der USA; Geleitzüge nahmen ihm die Wirkung.",
-             hinweis="Mit Karte der Sperrgebiete und Lesarten")
+             hinweis="Mit Karte der Sperrgebiete und Lesarten",
+             bild=("geschichte/erster-weltkrieg/bilder/kacheln/u-boot.jpg", "50% 55%"))
 SEESCHLACHTEN = dict(titel="Seeschlachten 1914–1916", href="seeschlachten/", icon="erster-weltkrieg",
                      text="Coronel und die Falklandinseln 1914, die Doggerbank 1915 und der Skagerrak 1916, die einzige "
                           "Schlacht der beiden Hauptflotten.",
@@ -124,6 +125,9 @@ KI_HINWEIS_LAND = ("Bilder der Kacheln Ernst Jünger und Bullecourt: KI-generier
 KI_HINWEIS_UEBERSEE = ("Bild der Kachel Kolonien: KI-generierte Illustration, kein historisches Foto. Kleidung, Uniformen, "
                        "Waffen und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Das Bild zeigt "
                        "Träger und Askari sinnbildlich, keine bestimmten Personen und keinen bestimmten Ort.")
+KI_HINWEIS_SEE = ("Bild der Kachel U-Boot-Krieg: KI-generierte Illustration, kein historisches Foto. U-Boot, Turm, "
+                  "Kleidung und Schiff sind nicht quellengeprüft und entsprechen keinem bestimmten Boot oder Typ. Das Bild "
+                  "zeigt keine bestimmten Personen und keinen bestimmten Ort.")
 KI_HINWEIS = ("KI-generierte Illustrationen (erstellt mit Gemini und ChatGPT), keine historischen Fotos. Uniformen, "
               "Flaggen, Schriften, Flugzeug und Schiff sind nicht quellengeprüft und zeigen keine bestimmte Person.")
 
@@ -141,7 +145,7 @@ WK_BEREICHE = [
     dict(ordner="seekrieg", bild=("seekrieg.jpg", "50% 12%"), titel="Seekrieg", rubrik="Bereich 3 von 5",
          einleitung="Der Krieg auf See: der deutsche U-Boot-Krieg gegen den Handel von 1914 bis 1918 und die großen "
                     "Seeschlachten von Coronel bis zum Skagerrak.",
-         kurz="U-Boot-Krieg · Seeschlachten",
+         kurz="U-Boot-Krieg · Seeschlachten", ki_hinweis=KI_HINWEIS_SEE,
          kacheln=[UBOOT, SEESCHLACHTEN]),
     dict(ordner="uebersee", bild=("uebersee.jpg", "55% 18%"), titel="Krieg in Übersee", rubrik="Bereich 4 von 5",
          einleitung="Der Krieg außerhalb Europas: wie das Reich seine Kolonien verlor und wie Felix Graf von Luckner "
