@@ -84,6 +84,7 @@ zone17m = meer(mm.difference(box(26.2, 40.25, 33, 48)))  # ohne Marmarameer und 
 ORTE = [  # (Name, lon, lat, Ausrichtung)
     ("Wilhelmshaven", 8.12, 53.52, "start"), ("Helgoland", 7.89, 54.18, "end"), ("Brügge", 3.22, 51.21, "start"),
     ("Pola", 13.85, 44.87, "end"), ("Cattaro", 18.77, 42.42, "start"), ("Liverpool", -2.99, 53.4, "start"),
+    ("Queenstown", -8.29, 51.85, "end", -7),  # heute Cobh; dorthin kamen Überlebende und Tote der Lusitania
 ]
 STUETZ = {"Wilhelmshaven", "Helgoland", "Brügge", "Pola", "Cattaro"}
 EREIGNISSE = [  # (Nummer wie im Verlauf, lon, lat, Schritt, Klasse)
@@ -97,6 +98,10 @@ GELEIT = [  # Geleitzüge, schematisch: (Schritt, Punkte)
     ("5", [(-21, 47.5), (-12, 49.5), (-6.5, 50.6)]),
     ("5", [(-21, 55.5), (-12, 55.6), (-6.5, 54.6), (-4.2, 53.7)]),
 ]
+# Lusitania, 7.5.1915, schematisch: letzter Kurs aus dem Atlantik an Fastnet vorbei bis vor Old Head of Kinsale,
+# danach (gepunktet) der geplante Weg durch den St.-Georgs-Kanal nach Liverpool
+LUSITANIA = [(-24, 50.1), (-15, 50.85), (-9.7, 51.25), (-8.55, 51.42)]
+LUSITANIA_PLAN = [(-8.4, 51.47), (-6.3, 51.95), (-5.35, 52.9), (-4.1, 53.55), (-3.25, 53.47)]
 def kurve(pts):
     return "M" + "L".join("%s,%s" % xy(a, b) for a, b in pts)
 
@@ -114,10 +119,15 @@ t.append(f'<path class="ub-land" d="{pfad(landp)}"/>')
 t.append(f'<path class="ub-mittel" d="{pfad(mittel)}"/><path class="ub-gb" d="{pfad(gb)}"/>')
 t.append(f'<path class="ub-grenzen" d="{linie(grenzen)}"/>')
 t.append('<defs><marker id="ub-spitze" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto">'
-         '<path class="sp-pr" d="M0,0L10,5L0,10z"/></marker></defs>')
+         '<path class="sp-pr" d="M0,0L10,5L0,10z"/></marker>'
+         '<marker id="ub-spitze-lu" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
+         '<path class="sp-lu" d="M0,0L10,5L0,10z"/></marker></defs>')
 t.append('<g class="kk-pfeile">' + "".join(
     f'<g data-s="{st}"><path class="pf-pr" d="{kurve(p)}" pathLength="1" marker-end="url(#ub-spitze)"/></g>' for st, p in GELEIT)
-    + '<g data-s="5"><text class="tx-pr" x="%s" y="%s">Geleitzüge</text></g></g>' % xy(-16.5, 52.3))
+    + '<g data-s="5"><text class="tx-pr" x="%s" y="%s">Geleitzüge</text></g>' % xy(-16.5, 52.3)
+    + f'<g data-s="2"><path class="pf-lu" d="{kurve(LUSITANIA)}" pathLength="1"/>'
+    + f'<path class="pf-lu luft" d="{kurve(LUSITANIA_PLAN)}" pathLength="1" marker-end="url(#ub-spitze-lu)"/>'
+    + '<text class="tx-lu" x="%s" y="%s">Lusitania</text></g></g>' % xy(-17.5, 49.75))
 lab = [("Nordsee", 3.2, 56.2, "meer"), ("Atlantik", -14.5, 41.5, "meer"), ("Mittelmeer", 17.5, 34.6, "meer"),
        ("Ärmelkanal", -3.2, 49.55, "meer klein"), ("Adria", 15.6, 42.9, "meer klein")]
 t.append('<g class="kk-landschaft">' + "".join(
@@ -128,11 +138,11 @@ namen = [("Großbritannien", -2.0, 54.8, "gross"), ("Irland", -8.0, 53.1, ""), (
 t.append('<g class="ek-namen">' + "".join(
     '<text class="%s" x="%s" y="%s">%s</text>' % (k, *xy(a, b), nm) for nm, a, b, k in namen) + '</g>')
 o = []
-for nm, a, b, al in ORTE:
-    x, y = xy(a, b); dx = 7 if al == "start" else -7
+for nm, a, b, al, *dy in ORTE:
+    x, y = xy(a, b); dx = 7 if al == "start" else -7; dy = dy[0] if dy else 4
     kl = "stuetz" if nm in STUETZ else ""
     form = (f'<rect class="{kl}" x="{x-4}" y="{y-4}" width="8" height="8"/>' if kl else f'<circle cx="{x}" cy="{y}" r="3.2"/>')
-    o.append(f'{form}<text class="klein" x="{x+dx}" y="{y+4}" text-anchor="{al}">{nm}</text>')
+    o.append(f'{form}<text class="klein" x="{x+dx}" y="{y+dy}" text-anchor="{al}">{nm}</text>')
 t.append('<g class="ek-orte">' + "".join(o) + '</g>')
 e = []
 for nr, a, b, st, kl in EREIGNISSE:
