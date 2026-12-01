@@ -45,7 +45,7 @@ BULLECOURT = dict(titel="Bullecourt 1917: ein Panzerangriff in Nordfrankreich", 
                        "an. Beim ersten Angriff sollten zwölf Panzer die fehlende Artillerie ersetzen; er scheiterte.",
                   hinweis="Mit Karte und Kartenablauf",
                   bild=("geschichte/erster-weltkrieg/bilder/kacheln/bullecourt.jpg", "50% 45%"))
-RICHTHOFEN = dict(titel="Der „Rote Baron“ und sein Jagdgeschwader 1916–1918", href=SITE + "erster-Weltkrieg/", icon="richthofen",
+RICHTHOFEN = dict(titel="Der „Rote Baron“ und sein Jagdgeschwader 1916–1918", href=SITE + "erster-Weltkrieg/", icon="luftkrieg",
                   text="Manfred von Richthofen gilt als erfolgreichster Jagdflieger des Krieges. Eine Karte zeigt, wo seine "
                        "Einheit an der Westfront lag; dazu Seiten zu einzelnen Ereignissen bis zu seinem Tod 1918.",
                   hinweis="Mit Karte und Ereignisseiten",
