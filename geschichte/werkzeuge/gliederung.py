@@ -62,7 +62,8 @@ SEESCHLACHTEN = dict(titel="Seeschlachten 1914–1916", href="seeschlachten/", i
 KOLONIEN = dict(titel="Die Kolonien 1914–1918", href="kolonien/", icon="erster-weltkrieg",
                 text="Togo, Kamerun, Südwestafrika, die Südsee und Tsingtau gingen schnell verloren; in Ostafrika "
                      "kämpfte Lettow-Vorbeck bis November 1918.",
-                hinweis="Mit zwei Karten und Lesarten")
+                hinweis="Mit zwei Karten und Lesarten",
+                bild=("geschichte/erster-weltkrieg/bilder/kacheln/kolonien.jpg", "50% 40%"))
 KAISER = dict(titel="Der Kaiser im Krieg", href="kaiser/", icon="erster-weltkrieg",
               bild=("geschichte/erster-weltkrieg/bilder/kacheln/kaiser.jpg", "60% 22%"),
               text="Wilhelm II. von der Thronrede 1914 bis zur Abdankung 1918: wo er war und wie viel er noch zu sagen hatte.",
@@ -120,6 +121,9 @@ KI_HINWEIS_WK_KR = ("Bilder der drei Kacheln: KI-generierte Illustrationen, kein
                     "Werft, kein realer Moment und kein bestimmter Ort.")
 KI_HINWEIS_LAND = ("Bilder der Kacheln Ernst Jünger und Bullecourt: KI-generierte Illustrationen, keine historischen "
                    "Aufnahmen. Uniformen, Panzer und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau.")
+KI_HINWEIS_UEBERSEE = ("Bild der Kachel Kolonien: KI-generierte Illustration, kein historisches Foto. Kleidung, Uniformen, "
+                       "Waffen und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Das Bild zeigt "
+                       "Träger und Askari sinnbildlich, keine bestimmten Personen und keinen bestimmten Ort.")
 KI_HINWEIS = ("KI-generierte Illustrationen (erstellt mit Gemini und ChatGPT), keine historischen Fotos. Uniformen, "
               "Flaggen, Schriften, Flugzeug und Schiff sind nicht quellengeprüft und zeigen keine bestimmte Person.")
 
@@ -142,7 +146,7 @@ WK_BEREICHE = [
     dict(ordner="uebersee", bild=("uebersee.jpg", "55% 18%"), titel="Krieg in Übersee", rubrik="Bereich 4 von 5",
          einleitung="Der Krieg außerhalb Europas: wie das Reich seine Kolonien verlor und wie Felix Graf von Luckner "
                     "mit dem Segelschiff Seeadler Handelskrieg führte.",
-         kurz="Kolonien · Felix Graf von Luckner",
+         kurz="Kolonien · Felix Graf von Luckner", ki_hinweis=KI_HINWEIS_UEBERSEE,
          kacheln=[KOLONIEN, LUCKNER]),
     dict(ordner="kaiserreich", bild=("kaiserreich.jpg", "36% 20%"), titel="Kaiserreich 1914–1918", rubrik="Bereich 5 von 5",
          einleitung="Das Deutsche Reich im Krieg: der Kaiser als Oberster Kriegsherr, die Generäle Hindenburg und "

@@ -44,3 +44,21 @@ ol.ablauf time{display:block;font:500 13px var(--kk-mono);color:var(--kk-grau)}
   /* Am Rand angeschnittene Ländernamen (beide Karten) und Ozeannamen auf dem Handy weglassen */
   .ko-karte .ek-namen text.gross,.ko-karte .kk-landschaft text:not(.klein){display:none}
 }
+
+/* Historische Bilder (Bildnachweis auf quellen-kolonien.html) */
+.ko-foto{margin:14px 0;max-width:620px}
+.ko-foto img{display:block;width:100%;height:auto;border:1px solid var(--kk-linie)}
+.ko-foto figcaption,.ko-personen figcaption,.ko-portraet figcaption{margin-top:6px;font-size:13px;line-height:1.45;color:var(--kk-grau)}
+.ko-foto figcaption a,.ko-personen figcaption a,.ko-portraet figcaption a{color:var(--kk-grau)}
+.ko-personen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0 6px;max-width:660px}
+.ko-personen figure{margin:0}
+.ko-personen img,.ko-portraet img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;border:1px solid var(--kk-linie);background:var(--kk-papier)}
+.ko-bildhinweis{font-size:13px;color:var(--kk-grau);max-width:660px}
+.ko-portraet{float:right;width:190px;margin:4px 0 10px 18px}
+.kasten:has(> .ko-portraet){display:flow-root}
+@media (max-width:600px){
+  .ko-personen{grid-template-columns:1fr}
+  .ko-personen figure{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:end}
+  .ko-personen figcaption{margin:0}
+  .ko-portraet{width:120px;margin:4px 0 8px 12px}
+}
