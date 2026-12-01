@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 80 80">
+  <!-- Symbol Bereich Luftkrieg 1914–1918: roter Dreidecker von vorn (schlicht, keinem Einzelflugzeug nachgebildet), Bereichsrot -->
+  <circle r="38" fill="#FFFFFF" stroke="#23211C" stroke-width="3"/>
+  <circle r="32.5" fill="none" stroke="#23211C" stroke-width="1" opacity=".5"/>
+  <g fill="#AD281D">
+    <rect x="-23" y="-16" width="46" height="3.4" rx="1.7"/>
+    <rect x="-20" y="-6.5" width="40" height="3.2" rx="1.6"/>
+    <rect x="-18" y="3" width="36" height="3.2" rx="1.6"/>
+    <rect x="-15.8" y="-14" width="1.8" height="18"/>
+    <rect x="14" y="-14" width="1.8" height="18"/>
+    <rect x="-4.6" y="-14" width="1.4" height="9"/>
+    <rect x="3.2" y="-14" width="1.4" height="9"/>
+    <path d="M-2,6 L-8,15 H-5.8 L0,8 L5.8,15 H8 L2,6 Z"/>
+    <rect x="-11" y="13.4" width="22" height="2.8" rx="1.4"/>
+    <circle cx="-10.5" cy="15.5" r="4.2"/>
+    <circle cx="10.5" cy="15.5" r="4.2"/>
+  </g>
+  <circle r="7.2" cy="-1" fill="#AD281D" stroke="#FFFFFF" stroke-width="1.4"/>
+  <circle r="2.2" cy="-1" fill="#23211C"/>
+  <path d="M0,-12 C1.6,-9 1.4,-4 0.7,-1 C1.4,2 1.6,7 0,10 C-1.6,7 -1.4,2 -0.7,-1 C-1.4,-4 -1.6,-9 0,-12 Z" fill="#23211C" transform="rotate(62 0 -1)"/>
+  <circle cx="-10.5" cy="15.5" r="1.4" fill="#FFFFFF"/>
+  <circle cx="10.5" cy="15.5" r="1.4" fill="#FFFFFF"/>
+</svg>

@@ -51,16 +51,16 @@ RICHTHOFEN = dict(titel="Der „Rote Baron“ und sein Jagdgeschwader 1916–191
                   hinweis="Mit Karte und Ereignisseiten",
                   bild=("geschichte/erster-weltkrieg/bilder/kacheln/richthofen.jpg", "50% 30%"))
 
-UBOOT = dict(titel="Der U-Boot-Krieg 1914–1918", href="u-boot-krieg/", icon="erster-weltkrieg",
+UBOOT = dict(titel="Der U-Boot-Krieg 1914–1918", href="u-boot-krieg/", icon="seekrieg",
              text="Deutsche U-Boote versenkten Tausende Handelsschiffe. Der uneingeschränkte U-Boot-Krieg ab Februar 1917 "
                   "führte zum Kriegseintritt der USA; Geleitzüge nahmen ihm die Wirkung.",
              hinweis="Mit Karte der Sperrgebiete und Lesarten",
              bild=("geschichte/erster-weltkrieg/bilder/kacheln/u-boot.jpg", "50% 55%"))
-SEESCHLACHTEN = dict(titel="Seeschlachten 1914–1916", href="seeschlachten/", icon="erster-weltkrieg",
+SEESCHLACHTEN = dict(titel="Seeschlachten 1914–1916", href="seeschlachten/", icon="seekrieg",
                      text="Coronel und die Falklandinseln 1914, die Doggerbank 1915 und der Skagerrak 1916, die einzige "
                           "Schlacht der beiden Hauptflotten.",
                      hinweis="Mit zwei Karten und Lesarten")
-KOLONIEN = dict(titel="Die Kolonien 1914–1918", href="kolonien/", icon="erster-weltkrieg",
+KOLONIEN = dict(titel="Die Kolonien 1914–1918", href="kolonien/", icon="uebersee",
                 text="Togo, Kamerun, Südwestafrika, die Südsee und Tsingtau gingen schnell verloren; in Ostafrika "
                      "kämpfte Lettow-Vorbeck bis November 1918.",
                 hinweis="Mit zwei Karten und Lesarten",
@@ -80,12 +80,12 @@ REVOLUTION = dict(titel="Revolution 1918/19", href="revolution/", icon="erster-w
                        "und zu den Kämpfen im Frühjahr 1919.",
                   hinweis="Mit Karte und Lesarten")
 
-LUFTSCHIFFE = dict(titel="Luftschiffe 1914–1918", href="luftschiffe/", icon="erster-weltkrieg",
+LUFTSCHIFFE = dict(titel="Luftschiffe 1914–1918", href="luftschiffe/", icon="luftkrieg",
                    text="Die Zeppelinangriffe auf England von 1915 bis 1918 und die Afrika-Fahrt von L 59 im November 1917.",
                    hinweis="Mit zwei Karten und Lesarten",
                    bild=("geschichte/erster-weltkrieg/bilder/kacheln/luftschiffe.jpg", "50% 22%"))
 
-LUCKNER = dict(titel="Felix Graf von Luckner", href="luckner/", icon="erster-weltkrieg",
+LUCKNER = dict(titel="Felix Graf von Luckner", href="luckner/", icon="uebersee",
                text="Die Kaperfahrt der Seeadler 1916 und 1917 durch Atlantik und Pazifik und der Mythos vom "
                     "„Seeteufel“.",
                hinweis="Mit zwei Karten und Lesarten")
@@ -131,23 +131,24 @@ KI_HINWEIS_SEE = ("Bild der Kachel U-Boot-Krieg: KI-generierte Illustration, kei
 KI_HINWEIS = ("KI-generierte Illustrationen (erstellt mit Gemini und ChatGPT), keine historischen Fotos. Uniformen, "
               "Flaggen, Schriften, Flugzeug und Schiff sind nicht quellengeprüft und zeigen keine bestimmte Person.")
 
+# "icon": Bereichssymbol in icons/ (Logo, Favicon, Kacheln der Bereichsseiten); fehlt es, gilt erster-weltkrieg.
 WK_BEREICHE = [
     dict(ordner="landkrieg", bild=("landkrieg.jpg", "50% 14%"), titel="Landkrieg", rubrik="Bereich 1 von 5",
          einleitung="Zwei Seiten zum Krieg an Land: der Weg des Infanteristen Ernst Jünger an der Westfront und ein "
                     "Panzerangriff bei Bullecourt 1917.",
          kurz="Ernst Jünger an der Westfront · Bullecourt 1917", ki_hinweis=KI_HINWEIS_LAND,
          kacheln=[JUENGER, BULLECOURT]),
-    dict(ordner="luftkrieg", bild=("luftkrieg.jpg", "58% 24%"), titel="Luftkrieg", rubrik="Bereich 2 von 5",
+    dict(ordner="luftkrieg", icon="luftkrieg", bild=("luftkrieg.jpg", "58% 24%"), titel="Luftkrieg", rubrik="Bereich 2 von 5",
          einleitung="Der Krieg in der Luft: das Jagdgeschwader Richthofen an der Westfront und die Luftschiffe, die ab 1915 "
                     "Städte in England bombardierten.",
          kurz="Jagdgeschwader Richthofen · Luftschiffe", ki_hinweis=KI_HINWEIS_LUFT,
          kacheln=[RICHTHOFEN, LUFTSCHIFFE]),
-    dict(ordner="seekrieg", bild=("seekrieg.jpg", "50% 12%"), titel="Seekrieg", rubrik="Bereich 3 von 5",
+    dict(ordner="seekrieg", icon="seekrieg", bild=("seekrieg.jpg", "50% 12%"), titel="Seekrieg", rubrik="Bereich 3 von 5",
          einleitung="Der Krieg auf See: der deutsche U-Boot-Krieg gegen den Handel von 1914 bis 1918 und die großen "
                     "Seeschlachten von Coronel bis zum Skagerrak.",
          kurz="U-Boot-Krieg · Seeschlachten", ki_hinweis=KI_HINWEIS_SEE,
          kacheln=[UBOOT, SEESCHLACHTEN]),
-    dict(ordner="uebersee", bild=("uebersee.jpg", "55% 18%"), titel="Krieg in Übersee", rubrik="Bereich 4 von 5",
+    dict(ordner="uebersee", icon="uebersee", bild=("uebersee.jpg", "55% 18%"), titel="Krieg in Übersee", rubrik="Bereich 4 von 5",
          einleitung="Der Krieg außerhalb Europas: wie das Reich seine Kolonien verlor und wie Felix Graf von Luckner "
                     "mit dem Segelschiff Seeadler Handelskrieg führte.",
          kurz="Kolonien · Felix Graf von Luckner", ki_hinweis=KI_HINWEIS_UEBERSEE,
@@ -304,7 +305,7 @@ def bildwahl(bereiche, pre):
                     '<span class="ki">KI-Bild</span>')
             klasse = "bw mit-foto"
         else:
-            bild = (f'<span class="bw-muster"><img src="{pre}icons/erster-weltkrieg.svg" alt="" width="48" '
+            bild = (f'<span class="bw-muster"><img src="{pre}icons/{b.get("icon", "erster-weltkrieg")}.svg" alt="" width="48" '
                     'height="48"></span>')
             klasse = "bw ohne-foto"
         teile.append(f'      <a class="{klasse}" href="{e(b["ordner"])}/">{bild}<span class="bw-text">'
@@ -538,7 +539,7 @@ def main():
             pfad=f"geschichte/erster-weltkrieg/{b['ordner']}/", titel=f"{b['titel']} · Erster Weltkrieg",
             beschreibung=f"Erster Weltkrieg, Bereich {b['titel']}: {b['kurz']}.",
             kicker=f"Erster Weltkrieg · {b['rubrik']}", h1=b["titel"], einleitung=b["einleitung"],
-            name=b["titel"], unter="Erster Weltkrieg 1914–1918", icon="erster-weltkrieg", vorschau="erster-weltkrieg",
+            name=b["titel"], unter="Erster Weltkrieg 1914–1918", icon=b.get("icon", "erster-weltkrieg"), vorschau="erster-weltkrieg",
             pfadleiste=[("Geschichte", G), ("Erster Weltkrieg 1914–1918", WK)], inhalt=inhalt, noindex=not fertig))
 
     # 4. Kachelreihen in den vorhandenen Übersichten
