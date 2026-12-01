@@ -53,31 +53,12 @@
 
   <h2 class="gruppe" id="g-parteien">Parteien und Wahlen</h2>
 
-  <!-- Handy (Arbeitspaket 3, 22.11.2026): Kurzleiste zu allen sechs Monitoren, weil die Partei-Kacheln dort erst unter dem Koalitionsrechner stehen. Am Desktop ausgeblendet. -->
-  <nav class="sprung" aria-label="Direkt zum Partei-Monitor">
-    <span class="sprung-k">Direkt zum Monitor</span>
-    <a data-linie="union" href="https://kaffeeundkommiss.github.io/cducsu-monitor/">CDU/CSU</a>
-    <a data-linie="afd" href="https://kaffeeundkommiss.github.io/afd-monitor/">AfD</a>
-    <a data-linie="spd" href="https://kaffeeundkommiss.github.io/spd-monitor/">SPD</a>
-    <a data-linie="gruene" href="https://kaffeeundkommiss.github.io/gruene-monitor/">Grüne</a>
-    <a data-linie="linke" href="https://kaffeeundkommiss.github.io/linke-monitor/">Linke</a>
-    <a data-linie="fdp" href="https://kaffeeundkommiss.github.io/fdp-monitor/">FDP</a>
-  </nav>
-
-  <!-- Drei Spalten am Desktop (17.11.2026): Parteien links und rechts, Koalitionsrechner in der Mitte.
-       Der Rechner steht im Quelltext zuerst, damit er auf dem Handy oben steht und Tab-Reihenfolge und Anzeige übereinstimmen.
-       Reihenfolge der Parteien nach dem Zweitstimmenergebnis der Bundestagswahl 2025. -->
-  <div class="dreier">
-  <a class="rk" href="https://kaffeeundkommiss.github.io/politik/koalitionen/" aria-labelledby="koalitionen-titel">
-    <img class="rk-sym" src="../icons/koalitionen.svg" alt="" width="72" height="72">
-    <span class="kicker">Aus allen Monitoren · Wahlen</span>
-    <span class="rk-titel" id="koalitionen-titel">Mögliche Koalitionen</span>
-    <span class="text">Welche Bündnisse hätten nach aktuellen Umfragen eine Mehrheit? Für die nächste Bundestagswahl und alle anstehenden Landtagswahlen, mit 5-%-Hürde. Bisher nie gebildete Bündnisse sind als „rein rechnerisch“ gekennzeichnet.</span>
-    <span class="rk-wahlen" id="naechste-wahlen" hidden><span class="rk-wahlen-k">Nächste Wahlen</span><span class="rk-liste"></span></span>
-    <span class="hinweis">Umfragen live von dawum.de, wöchentlich gesichert</span>
-    <span class="rk-los">Zum Koalitionsrechner →</span>
-  </a>
-  <section class="sp sp-links" aria-label="Partei-Monitore, Teil 1">
+  <!-- Monitore links, Seitenleiste „Wahlen und Koalitionen“ rechts (01.12.2026, Muster sl-* wie Einigungskriege/Sicherheitspolitik).
+       Reihenfolge der Parteien nach dem Zweitstimmenergebnis der Bundestagswahl 2025.
+       Die Leiste füllt wahlen.js aus koalitionen/data.json mit derselben Rechnung wie der Koalitionsrechner (koalitionen.js).
+       Ohne JS oder ohne Daten bleiben Erklärung und Link zum Rechner stehen. Handy: Leiste direkt unter den Monitoren. -->
+  <div class="sl-oben">
+  <section class="mon-raster" aria-label="Partei-Monitore">
       <a class="pk" data-linie="union" href="https://kaffeeundkommiss.github.io/cducsu-monitor/">
         <img src="../icons/cducsu.svg" alt="" width="44" height="44">
         <span class="pk-t"><span class="pk-n">CDU/CSU-Monitor</span><span class="pk-s">Bund und Länder im Vergleich zur letzten Wahl, Wahlergebnisse seit 1998, CDU- und CSU-Vorsitz.</span><span class="hinweis">Wöchentlich aktualisiert</span></span>
@@ -90,8 +71,6 @@
         <img src="../icons/spd.svg" alt="" width="44" height="44">
         <span class="pk-t"><span class="pk-n">SPD-Monitor</span><span class="pk-s">Bund und Länder im Vergleich zur letzten Wahl, Wahlergebnisse seit 1998, Parteivorsitz seit 1946.</span><span class="hinweis">Wöchentlich aktualisiert</span></span>
       </a>
-  </section>
-  <section class="sp sp-rechts" aria-label="Partei-Monitore, Teil 2">
       <a class="pk" data-linie="gruene" href="https://kaffeeundkommiss.github.io/gruene-monitor/">
         <img src="../icons/gruene.svg" alt="" width="44" height="44">
         <span class="pk-t"><span class="pk-n">Grünen-Monitor</span><span class="pk-s">Bund und Länder im Vergleich zur letzten Wahl, Wahlergebnisse seit 1998, Bundesvorsitz seit 1996.</span><span class="hinweis">Wöchentlich aktualisiert</span></span>
@@ -104,6 +83,12 @@
         <img src="../icons/fdp.svg" alt="" width="44" height="44">
         <span class="pk-t"><span class="pk-n">FDP-Monitor</span><span class="pk-s">Bund und Länder im Vergleich zur 5-%-Hürde, Wahlergebnisse seit 1998, Bundesvorsitz seit 1948.</span><span class="hinweis">Wöchentlich aktualisiert</span></span>
       </a>
+  </section>
+  <section class="sl-leiste" aria-labelledby="h-wahlen">
+    <h2 id="h-wahlen">Wahlen und Koalitionen</h2>
+    <p class="sl-def">Welche Zweierbündnisse hätten nach aktuellen Umfragen eine Mehrheit der Sitze? Gerechnet mit 5‑%‑Hürde. „Rein rechnerisch“ heißt: In dieser Zusammensetzung gab es dort noch nie eine Regierung.<span id="wahlen-stand"></span></p>
+    <div id="naechste-wahlen" hidden><h3>Nächste Wahlen</h3><div class="sl-wahlen"></div></div>
+    <p class="sl-mehr"><a href="koalitionen/">Zum Koalitionsrechner, auch mit Dreierbündnissen →</a></p>
   </section>
   </div>
 
@@ -192,8 +177,15 @@
 <footer class="kk-fuss"><div class="kk-in">
   <p><a href="https://kaffeeundkommiss.github.io/">Kaffee und Kommiss</a>: Geschichte, Sicherheitspolitik und Politik mit Quellen. Private, nichtkommerzielle Zusammenstellung. Fehler gefunden? <a href="https://kaffeeundkommiss.github.io/kontakt/">Bitte mit Quelle melden</a>. <a href="https://kaffeeundkommiss.github.io/kontakt/#impressum">Impressum</a> · <a href="https://kaffeeundkommiss.github.io/kontakt/#datenschutz">Datenschutz</a></p>
 </div></footer>
+<script src="koalitionen/koalitionen.js"></script>
 <script src="wahlen.js"></script>
 <script src="umfragen.js"></script>
 <script src="plenarsaal.js" defer></script>
+<script>
+// Drucken: aufklappbare Punkte der Seitenleiste öffnen
+window.addEventListener('beforeprint', function () {
+  [].forEach.call(document.querySelectorAll('.sl-leiste details'), function (d) { d.open = true; });
+});
+</script>
 </body>
 </html>

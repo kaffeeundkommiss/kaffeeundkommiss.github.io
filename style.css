@@ -62,18 +62,14 @@ h1{margin:6px 0 0;font:700 clamp(30px,5vw,42px)/1.02 var(--kk-titel);text-transf
 :root[data-theme="light"] body.kk-b-poli{--kk-grund:#FFFFFF;--kk-papier:#FFFFFF;--kk-schild:rgba(255,255,255,.96);--kk-linie:#D6D6D6}
 :root[data-theme="light"] body.kk-b-gesch{--kk-grund:#F0F0EE;--kk-papier:#FFFFFF;--kk-schild:rgba(255,255,255,.96);--kk-linie:#D6D6D6}
 
-/* Politik-Übersicht in drei Spalten (17.11.2026): Parteien links und rechts, Koalitionsrechner in der Mitte.
+/* Politik-Übersicht (17.11.2026, Umbau 01.12.2026): Monitore 2×3 links, Seitenleiste „Wahlen und Koalitionen“ rechts (sl-*).
    Nur diese Seite ist breiter (Klasse kk-breit am body); Leiste, Kopf und Fuß laufen mit. Startwerte: 1200 px, Umbruch 1024/640 px. */
 body.kk-breit{--kk-max:1200px}
 [data-linie="fdp"]{--linie:#EFC41A} [data-linie="spd"]{--linie:#E3000F} [data-linie="union"]{--linie:#1F1F1F}
 [data-linie="afd"]{--linie:#009EE0} [data-linie="linke"]{--linie:#BE3075} [data-linie="gruene"]{--linie:#1F8A3B}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) [data-linie="union"]{--linie:#C9C9C9} }
 :root[data-theme="dark"] [data-linie="union"]{--linie:#C9C9C9}
-.dreier{display:grid;grid-template-columns:1fr 1.25fr 1fr;grid-template-areas:"links mitte rechts";gap:20px;align-items:stretch}
-.dreier .rk{grid-area:mitte}
-.dreier .sp-links{grid-area:links}
-.dreier .sp-rechts{grid-area:rechts}
-.sp{display:flex;flex-direction:column;gap:16px}
+.mon-raster{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .pk{flex:1;display:flex;flex-direction:column;gap:12px;padding:16px 18px;background:var(--kk-papier);border:1px solid var(--kk-linie);border-left:5px solid var(--linie);color:var(--kk-tinte);text-decoration:none}
 .pk img{flex:none;display:block;border-radius:9px}
 .pk-t{display:flex;flex-direction:column;gap:5px;min-width:0}
@@ -81,38 +77,12 @@ body.kk-breit{--kk-max:1200px}
 .pk-s{font-size:15px;line-height:1.45;color:var(--kk-grau)}
 .pk .hinweis{padding-top:2px;font-size:12px}
 .pk:hover{border-color:var(--linie)}
-.pk:hover .pk-n,.pk:focus-visible .pk-n,.rk:hover .rk-los,.rk:focus-visible .rk-los{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.pk:hover .pk-n,.pk:focus-visible .pk-n{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .pk:focus-visible{outline:3px solid var(--linie);outline-offset:2px}
-.rk{display:flex;flex-direction:column;gap:8px;padding:22px 24px;background:var(--kk-papier);border:2px solid var(--kk-akzent);color:var(--kk-tinte);text-decoration:none}
-.rk:focus-visible{outline:3px solid var(--kk-akzent);outline-offset:3px}
-.rk-sym{width:72px;height:72px}
-.rk .kicker{margin-top:4px;color:var(--kk-akzent-schrift,var(--kk-akzent))}
-.rk-titel{font:700 clamp(26px,3vw,34px)/1.05 var(--kk-titel);text-transform:uppercase;letter-spacing:.01em}
-.rk .hinweis{margin-top:0}
-.rk-wahlen{display:flex;flex-direction:column;margin-top:6px}
-.rk-wahlen[hidden]{display:none}
-.rk-wahlen-k{margin-bottom:4px;font:600 13px/1 var(--kk-titel);letter-spacing:.14em;text-transform:uppercase;color:var(--kk-akzent-schrift,var(--kk-akzent))}
-.rk-zeile{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--kk-linie);font-size:15px}
-.rk-zeile .wt{color:var(--kk-grau);text-align:right}
-.rk-los{margin-top:auto;padding-top:6px;font:700 19px/1 var(--kk-titel);text-transform:uppercase;color:var(--kk-akzent-schrift,var(--kk-akzent))}
-@media (max-width:1023px){
-  .dreier{grid-template-columns:1fr 1fr;grid-template-areas:"mitte mitte" "links rechts"}
-  .pk{flex-direction:row;gap:14px}
-}
-/* Politik, nur Handy: Kurzleiste zu den sechs Monitoren über dem Koalitionsrechner (Arbeitspaket 3) */
-.sprung{display:none}
-@media (max-width:640px){
-  .sprung{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
-  .sprung-k{grid-column:1/-1;font:600 13px/1 var(--kk-titel);letter-spacing:.14em;text-transform:uppercase;color:var(--kk-grau)}
-  .sprung a{display:flex;align-items:center;min-height:44px;padding:0 10px;background:var(--kk-papier);border:1px solid var(--kk-linie);border-left:5px solid var(--linie);color:var(--kk-tinte);font:700 17px/1 var(--kk-titel);text-transform:uppercase;letter-spacing:.02em;text-decoration:none}
-  .sprung a:focus-visible{outline:3px solid var(--linie);outline-offset:2px}
-}
-@media (max-width:640px){
-  .dreier{grid-template-columns:1fr;grid-template-areas:"mitte" "links" "rechts";gap:12px}
-  .sp{gap:12px}
-  .rk{padding:18px}
-  .rk-sym{width:56px;height:56px}
-}
+.pk{flex-direction:row;gap:14px}
+@media (max-width:640px){.mon-raster{grid-template-columns:1fr;gap:12px}}
+.sl-wahlen ol{margin:0 0 8px;padding-left:20px;font-size:14px;line-height:1.45}
+.sl-wahlen li{margin:0 0 4px}
 
 /* Geschichte-Übersicht breiter (17.11.2026): Überschrift mittig, Erster Weltkrieg als Viererreihe,
    darunter die Einigungskriege-Übersicht als breite Kachel, dann die drei Kriegsseiten und Luchmann. Breite 1200 px wie Politik (kk-breit).
