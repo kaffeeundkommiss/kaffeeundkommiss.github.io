@@ -1,0 +1,59 @@
+/* Seite Walter Flex an der Ostfront. Grundlayout aus ../../../einigungskriege/einigungskriege.css und kriege.css (Karte, Ablauf, Verlauf). */
+:root{--ka-meer:#D2DFE6;--ka-land:#E9E4D8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ka-meer:#1B252B;--ka-land:#34312A}}
+:root[data-theme="dark"]{--ka-meer:#1B252B;--ka-land:#34312A}
+
+/* Kennzahlen */
+.zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:16px 0}
+.zahl{background:var(--kk-papier);border:1px solid var(--kk-linie);border-top:4px solid var(--kk-akzent);padding:10px 12px}
+.zahl b{display:block;font:700 30px/1 var(--kk-titel);margin-bottom:4px}
+.zahl span{font-size:14px}
+
+/* Gefechte im Überblick */
+ol.ablauf{list-style:none;margin:12px 0;padding:0;display:flex;flex-direction:column;gap:8px}
+ol.ablauf li{padding:8px 12px;background:var(--kk-papier);border:1px solid var(--kk-linie)}
+ol.ablauf time{display:block;font:500 13px var(--kk-mono);color:var(--kk-grau)}
+.ka-tab{min-width:0;width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+.ka-tab th,.ka-tab td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--kk-linie);vertical-align:top}
+.ka-tab th{font:600 13px var(--kk-titel);letter-spacing:.08em;text-transform:uppercase}
+.ka-einl{max-width:72ch}
+
+/* Karten */
+.ka-karte{background:var(--ka-meer)}
+.ka-meer{fill:var(--ka-meer)}
+.ka-land{fill:var(--ka-land);stroke:#8A8272;stroke-width:.6}
+.ka-dr{fill:var(--r-gv);fill-opacity:.8}
+.ka-see{fill:var(--ka-meer);stroke:#8A8272;stroke-width:.5}
+.ka-grenzen{fill:none;stroke:#3A352B;stroke-width:.8;stroke-dasharray:4 3;opacity:.5}
+.kk-pfeile .tx-pr{fill:var(--r-pr)}
+.kk-pfeile .tx-ge{fill:var(--r-ge)}
+.kk-marke.gefecht circle{fill:var(--r-ge);stroke:var(--kk-papier)}
+.kk-marke.gefecht text{fill:#fff}
+.kk-legende .ka-f-dr{background:var(--r-gv)}
+.kk-legende .ka-f-de,.kk-legende .feld.pfeil.ka-f-de{background:var(--r-ge)}
+.kk-legende .ka-f-ex,.kk-legende .feld.pfeil.ka-f-ex{background:var(--r-pr)}
+.kk-chronik li.gefecht .nr{background:var(--r-ge);border-color:var(--r-ge);color:#fff}
+.hinweise{margin-top:6px}
+@media (max-width:600px){
+  .ek-orte text.klein{display:none}
+  /* Am Rand angeschnittene Ländernamen  und Ozeannamen auf dem Handy weglassen */
+  .ka-karte .ek-namen text.gross,.ka-karte .kk-landschaft text:not(.klein){display:none}
+}
+
+/* Weg von Walter Flex (eigene Ebene, bleibt beim Abspielen stehen) */
+.fl-weg path{fill:none;stroke:var(--kk-tinte);stroke-width:2.6;stroke-linecap:round;opacity:.85}
+.fl-weg path.gestr{stroke-dasharray:5 5}
+.fl-weg .fl-tx{fill:var(--kk-tinte);font-size:13px;font-style:italic}
+.mit-ablauf .fl-weg [data-s]:not(.an){display:none}
+.kk-marke.flex circle{fill:var(--kk-tinte);stroke:var(--kk-papier)}
+.kk-marke.flex text{fill:var(--kk-papier)}
+.kk-marke.gas circle{fill:#5F7A2E;stroke:var(--kk-papier)}
+.kk-marke.gas text{fill:#fff}
+.kk-legende .fl-f,.kk-legende .feld.pfeil.fl-f{background:var(--kk-tinte)}
+.kk-legende .fl-g{background:#5F7A2E}
+.kk-chronik li.flex .nr{background:var(--kk-tinte);border-color:var(--kk-tinte);color:var(--kk-papier)}
+.kk-chronik li.gas .nr{background:#5F7A2E;border-color:#5F7A2E;color:#fff}
+
+/* Begründung der Wahl */
+.wahl{border-left:4px solid var(--kk-akzent);padding:2px 0 2px 12px;margin:14px 0}
+.wahl ul{margin:6px 0 0;padding-left:20px}

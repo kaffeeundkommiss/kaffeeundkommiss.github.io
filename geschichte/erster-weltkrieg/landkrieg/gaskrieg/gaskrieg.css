@@ -1,0 +1,33 @@
+/* Seite Gaskrieg 1914–1918. Grundlayout aus ../../../einigungskriege/einigungskriege.css und kriege.css. */
+/* Kennzahlen */
+.zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:16px 0}
+.zahl{background:var(--kk-papier);border:1px solid var(--kk-linie);border-top:4px solid var(--kk-akzent);padding:10px 12px}
+.zahl b{display:block;font:700 30px/1 var(--kk-titel);margin-bottom:4px}
+.zahl span{font-size:14px}
+
+/* Gefechte im Überblick */
+ol.ablauf{list-style:none;margin:12px 0;padding:0;display:flex;flex-direction:column;gap:8px}
+ol.ablauf li{padding:8px 12px;background:var(--kk-papier);border:1px solid var(--kk-linie)}
+ol.ablauf time{display:block;font:500 13px var(--kk-mono);color:var(--kk-grau)}
+.ka-tab{min-width:0;width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+.ka-tab th,.ka-tab td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--kk-linie);vertical-align:top}
+.ka-tab th{font:600 13px var(--kk-titel);letter-spacing:.08em;text-transform:uppercase}
+.ka-einl{max-width:72ch}
+.ka-tab td:first-child{font-weight:600}
+.tab-rahmen{overflow-x:auto}
+
+/* Farbkreuze der Granaten */
+.kreuz{display:inline-block;white-space:nowrap;font:600 13px var(--kk-mono);padding:1px 6px 1px 4px;border:1px solid var(--kk-linie);background:var(--kk-papier)}
+.kreuz::before{content:"✚";margin-right:4px;font-size:14px}
+.kreuz.gruen::before{color:#3F7A2E}
+.kreuz.blau::before{color:#2F5A9A}
+.kreuz.gelb::before{color:#C9A000}
+.kreuz.weiss::before{color:#9A968C}
+.kreuz.ohne::before{content:"–";color:var(--kk-grau)}
+@media (max-width:640px){
+  .ka-tab{font-size:14px}
+  .ka-tab thead{display:none}
+  .ka-tab tr{display:block;border-bottom:1px solid var(--kk-linie);padding:6px 0}
+  .ka-tab td{display:block;border:0;padding:2px 0}
+  .ka-tab td[data-k]::before{content:attr(data-k) ": ";font:600 12px var(--kk-titel);letter-spacing:.06em;text-transform:uppercase;color:var(--kk-grau)}
+}

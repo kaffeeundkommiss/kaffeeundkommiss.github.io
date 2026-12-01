@@ -45,6 +45,14 @@ BULLECOURT = dict(titel="Bullecourt 1917: ein Panzerangriff in Nordfrankreich", 
                        "an. Beim ersten Angriff sollten zwölf Panzer die fehlende Artillerie ersetzen; er scheiterte.",
                   hinweis="Mit Karte und Kartenablauf",
                   bild=("geschichte/erster-weltkrieg/bilder/kacheln/bullecourt.jpg", "50% 45%"))
+OSTFRONT = dict(titel="Walter Flex an der Ostfront 1915–1917", href="ostfront/", icon="juenger",
+                text="Die Ostfront von Tannenberg 1914 bis Brest-Litowsk 1918, erzählt am Leutnant und Schriftsteller "
+                     "Walter Flex. Er führte einen Zug, zuletzt eine Kompanie, und fiel 1917 auf der Insel Ösel.",
+                hinweis="Mit Karte und Kartenablauf")
+GASKRIEG = dict(titel="Gaskrieg 1914–1918", href="gaskrieg/", icon="gasmaske",
+                text="Am 22. April 1915 setzte das deutsche Heer bei Ypern zum ersten Mal tödliches Gas ein. Die Seite "
+                     "zeigt die deutschen Kampfstoffe von Chlor bis Gelbkreuz, ihre Wirkung und die Folgen.",
+                hinweis="Mit Tabelle der Kampfstoffe und Lesarten")
 RICHTHOFEN = dict(titel="Der „Rote Baron“ und sein Jagdgeschwader 1916–1918", href=SITE + "erster-Weltkrieg/", icon="luftkrieg",
                   text="Manfred von Richthofen gilt als erfolgreichster Jagdflieger des Krieges. Eine Karte zeigt, wo seine "
                        "Einheit an der Westfront lag; dazu Seiten zu einzelnen Ereignissen bis zu seinem Tod 1918.",
@@ -137,10 +145,10 @@ KI_HINWEIS = ("KI-generierte Illustrationen (erstellt mit Gemini und ChatGPT), k
 # "icon": Bereichssymbol in icons/ (Logo, Favicon, Kacheln der Bereichsseiten); fehlt es, gilt erster-weltkrieg.
 WK_BEREICHE = [
     dict(ordner="landkrieg", bild=("landkrieg.jpg", "50% 14%"), titel="Landkrieg", rubrik="Bereich 1 von 5",
-         einleitung="Zwei Seiten zum Krieg an Land: der Weg des Infanteristen Ernst Jünger an der Westfront und ein "
-                    "Panzerangriff bei Bullecourt 1917.",
-         kurz="Ernst Jünger an der Westfront · Bullecourt 1917", ki_hinweis=KI_HINWEIS_LAND,
-         kacheln=[JUENGER, BULLECOURT]),
+         einleitung="Vier Seiten zum Krieg an Land: zwei Leutnants, Ernst Jünger an der Westfront und Walter Flex an der "
+                    "Ostfront, ein Panzerangriff bei Bullecourt 1917 und der Gaskrieg.",
+         kurz="Ernst Jünger an der Westfront · Walter Flex an der Ostfront · Bullecourt 1917 · Gaskrieg", ki_hinweis=KI_HINWEIS_LAND,
+         kacheln=[JUENGER, OSTFRONT, BULLECOURT, GASKRIEG]),
     dict(ordner="luftkrieg", icon="luftkrieg", bild=("luftkrieg.jpg", "58% 24%"), titel="Luftkrieg", rubrik="Bereich 2 von 5",
          einleitung="Der Krieg in der Luft: das Jagdgeschwader Richthofen an der Westfront und die Luftschiffe, die ab 1915 "
                     "Städte in England bombardierten.",
@@ -202,6 +210,8 @@ KR_KACHELN = [
 UEB = ("Übersicht Erster Weltkrieg", WK + "#verlauf")
 UEB_ENDE = ("Übersicht Erster Weltkrieg", WK + "#kriegsende")
 BULL = ("Bullecourt 1917", SITE + "bullecourt/")
+OF = ("Ostfront", WK + "landkrieg/ostfront/#verlauf")
+GK = ("Gaskrieg", WK + "landkrieg/gaskrieg/#verlauf")
 RH = ("Jagdgeschwader Richthofen", SITE + "erster-Weltkrieg/")
 LS = ("Luftschiffe", WK + "luftkrieg/luftschiffe/#verlauf")
 UB = ("U-Boot-Krieg", WK + "seekrieg/u-boot-krieg/#phasen")
@@ -214,7 +224,9 @@ REV = ("Revolution", WK + "kaiserreich/revolution/#verlauf")
 WK_LEISTEN = {
     "landkrieg": ("Krieg an Land", "Wendepunkte an West- und Ostfront.", [
         ("1914", "Marne", "Der deutsche Vormarsch durch Belgien nach Frankreich kommt an der Marne zum Stehen. Danach erstarrt die Front im Westen zum Stellungskrieg. LeMO datiert die Schlacht auf den 5. bzw. 6. bis 12. September 1914.", *UEB),
-        ("1914", "Tannenberg", "Deutsche Truppen unter Hindenburg und Ludendorff schlagen vom 26. bis 30. August 1914 eine russische Armee in Ostpreußen.", *UEB),
+        ("1914", "Tannenberg", "Deutsche Truppen unter Hindenburg und Ludendorff schlagen vom 26. bis 30. August 1914 eine russische Armee in Ostpreußen.", *OF),
+        ("1915", "Gas bei Ypern", "Am 22. April 1915 setzt das deutsche Heer bei Ypern zum ersten Mal tödliches Gas ein: Chlor, aus Stahlflaschen abgeblasen.", *GK),
+        ("1915", "Gorlice-Tarnów", "Ab dem 1. Mai 1915 durchbrechen deutsche und österreichisch-ungarische Truppen die russische Front in Galizien. Bis September räumt Russland Polen.", *OF),
         ("1916", "Verdun", "Materialschlacht um die Festung Verdun. Sie begann am 21. Februar 1916 mit deutschem Artilleriefeuer. Das Ende geben die Quellen unterschiedlich an: Mémorial de Verdun 18. Dezember, LeMO Dezember 1916.", *UEB),
         ("1916", "Somme", "Der britisch-französische Infanterieangriff begann am 1. Juli 1916 nach siebentägigem Artilleriefeuer. IWM und National Army Museum nennen als Ende den 18. November, LeMO den 26. November 1916.", *UEB),
         ("1917", "Bullecourt", "Im April und Mai 1917 griffen australische und britische Truppen bei Bullecourt die Hindenburglinie an. Im ersten Angriff am 11. April sollten Panzer die fehlende Artillerie ersetzen. Der Angriff scheiterte.", *BULL),
