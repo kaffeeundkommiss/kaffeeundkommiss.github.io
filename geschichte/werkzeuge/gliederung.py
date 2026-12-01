@@ -439,7 +439,8 @@ def einsetzen(rel, block):
 # Miniaturen sind die Vorschaubilder der Technikseite; neues Modell hier ergänzen.
 TECHNIK_MODELLE = [("graben.jpg", "Schützengraben"), ("dr1-dunkel.jpg", "Fokker Dr.I"),
                    ("mk2-dunkel.jpg", "Mark II"), ("g98-dunkel.jpg", "Gewehr 98"),
-                   ("luetzow-dunkel.jpg", "SMS Lützow")]
+                   ("luetzow-dunkel.jpg", "SMS Lützow"),
+                   ("l31-dunkel.jpg", "Zeppelin L 31")]
 TECHNIK_SYMBOL = ('<svg class="tm-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">'
                   '<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">'
                   '<path d="M24 9 37 16.5v15L24 39 11 31.5v-15Z"/><path d="M11 16.5 24 24l13-7.5M24 24v15"/></g>'
@@ -455,7 +456,7 @@ def technik_band():
     return ('    <a class="tm-band" href="technik/">' + TECHNIK_SYMBOL
             + f'<span class="tm-text"><span class="tm-rubrik">Zusatz · {n} Modelle</span>'
             '<span class="tm-titel">Technik im Modell</span>'
-            '<span class="tm-kurz">Drehbare 3D-Modelle: Schützengraben, Flugzeug, Panzer, Gewehr und Schiff</span></span>'
+            '<span class="tm-kurz">Drehbare 3D-Modelle: Schützengraben, Flugzeug, Panzer, Gewehr, Schiff und Luftschiff</span></span>'
             f'<span class="tm-daumen">{daumen}</span><span class="tm-pfeil" aria-hidden="true">→</span></a>')
 
 
