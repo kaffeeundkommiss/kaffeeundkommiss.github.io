@@ -46,3 +46,9 @@ ol.ablauf time{display:block;font:500 13px var(--kk-mono);color:var(--kk-grau)}
 .person h3{margin:3px 0 0;font-size:18px}
 .person .leben{font:500 12.5px var(--kk-mono);color:var(--kk-grau);margin:2px 0 0}
 .person p{margin:6px 0 0;font-size:14.5px}
+
+/* Historische Fotos */
+.ls-foto{margin:14px 0;max-width:620px}
+.ls-foto img{display:block;width:100%;height:auto;border:1px solid var(--kk-linie);filter:grayscale(1)}
+.ls-foto figcaption{margin-top:6px;font-size:13px;line-height:1.45;color:var(--kk-grau)}
+.ls-foto figcaption a{color:var(--kk-grau)}

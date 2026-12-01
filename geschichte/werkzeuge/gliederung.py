@@ -81,7 +81,8 @@ REVOLUTION = dict(titel="Revolution 1918/19", href="revolution/", icon="erster-w
                   hinweis="Mit Karte und Lesarten")
 
 LUFTSCHIFFE = dict(titel="Luftschiffe 1914–1918", href="luftschiffe/", icon="luftkrieg",
-                   text="Die Zeppelinangriffe auf England von 1915 bis 1918 und die Afrika-Fahrt von L 59 im November 1917.",
+                   text="Die Zeppelinangriffe auf England von 1915 bis 1918, die Afrika-Fahrt von L 59 im November 1917 "
+                        "und zwei Kommandanten: Peter Strasser und Heinrich Mathy.",
                    hinweis="Mit zwei Karten und Lesarten",
                    bild=("geschichte/erster-weltkrieg/bilder/kacheln/luftschiffe.jpg", "50% 22%"))
 
