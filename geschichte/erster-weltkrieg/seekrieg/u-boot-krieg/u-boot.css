@@ -69,3 +69,26 @@ ol.ablauf time{display:block;font:500 13px var(--kk-mono);color:var(--kk-grau)}
 .person h3{margin:3px 0 0;font-size:18px}
 .person .leben{font:500 12.5px var(--kk-mono);color:var(--kk-grau);margin:2px 0 0}
 .person p{margin:6px 0 0;font-size:14.5px}
+
+/* Lusitania 1915 */
+.lu-bild{margin:12px 0;background:var(--kk-papier);border:1px solid var(--kk-linie);padding:8px}
+.lu-bild img{display:block;width:100%;height:auto}
+.lu-breit{max-width:760px}
+.lu-zwei{max-width:900px}
+.lu-bild figcaption{font-size:13px;color:var(--kk-grau);margin-top:6px}
+.lu-ablauf li{overflow:hidden}
+.lu-schmal{float:right;width:150px;margin:4px 0 6px 14px}
+.lu-zwei{display:grid;grid-template-columns:3fr 2fr;gap:12px;align-items:start}
+.lu-zwei .lu-bild{margin:6px 0}
+.lu-liste{margin:6px 0 8px;padding-left:20px}
+.lu-liste li{margin:4px 0}
+.kk-pfeile .pf-lu{stroke:var(--kk-tinte);stroke-width:2.5}
+.kk-pfeile path.pf-lu.luft,.mit-ablauf .kk-pfeile .an path.pf-lu.luft{stroke-dasharray:.012 .018;stroke-width:2.5}
+.sp-lu{fill:var(--kk-tinte)}
+.kk-pfeile text.tx-lu{fill:var(--kk-tinte)}
+.kk-legende .ub-f-lu{background:var(--kk-tinte)}
+@media (max-width:600px){
+  .kk-pfeile .pf-lu{stroke-width:5}
+  .lu-schmal{width:110px}
+  .lu-zwei{grid-template-columns:1fr}
+}
