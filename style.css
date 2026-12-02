@@ -304,18 +304,20 @@ body.kk-breit{--kk-max:1200px}
 /* Band „Technik im Modell“ unter dem Bildband (30.11.2026, gliederung.py technik_band()). */
 .tm-band{display:flex;align-items:center;gap:16px;margin-top:14px;padding:14px 18px;background:#1d1b17;color:#fff;text-decoration:none;border-bottom:4px solid var(--kk-akzent)}
 .tm-icon{flex:none;width:44px;height:44px;color:#EA6A58}
-.tm-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+.tm-text{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 0 230px}
 .tm-rubrik{font:600 12px/1 var(--kk-titel);letter-spacing:.14em;text-transform:uppercase;color:#EA6A58}
 .tm-titel{font:700 22px/1.05 var(--kk-titel);text-transform:uppercase;letter-spacing:.02em}
 .tm-kurz{font-size:13px;line-height:1.4;color:rgba(255,255,255,.82)}
-.tm-daumen{display:flex;gap:6px;margin-left:auto}
-.tm-daumen img{width:72px;height:45px;object-fit:cover;border:1px solid rgba(255,255,255,.18)}
+.tm-daumen{display:flex;gap:6px;margin-left:auto;min-width:0;overflow:hidden}
+/* Ab sieben Modellen (02.12.2026) dürfen die Miniaturen schmaler werden, damit der Text nicht zusammengedrückt wird */
+.tm-daumen img{flex:0 1 72px;min-width:44px;width:72px;height:45px;object-fit:cover;border:1px solid rgba(255,255,255,.18)}
 .tm-pfeil{font:700 22px/1 var(--kk-titel);color:#EA6A58}
 .tm-band:hover .tm-titel,.tm-band:focus-visible .tm-titel{text-decoration:underline;text-decoration-color:var(--kk-akzent);text-decoration-thickness:2px;text-underline-offset:3px}
 .tm-band:focus-visible{outline:3px solid var(--kk-akzent);outline-offset:2px}
 /* Dunkelmodus: Band hebt sich sonst nicht vom Seitengrund ab. */
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tm-band{background:#2B2822;border:1px solid var(--kk-linie);border-bottom:4px solid var(--kk-akzent)}}
 :root[data-theme="dark"] .tm-band{background:#2B2822;border:1px solid var(--kk-linie);border-bottom:4px solid var(--kk-akzent)}
+@media (max-width:1100px){.tm-daumen img:nth-child(n+6){display:none}}
 @media (max-width:860px){.tm-daumen img:nth-child(n+4){display:none}}
 @media (max-width:640px){
   .tm-band{flex-wrap:wrap;gap:12px;padding:12px}
