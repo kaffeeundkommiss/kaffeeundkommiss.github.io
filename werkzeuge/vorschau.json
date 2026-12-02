@@ -113,6 +113,24 @@
       "alt": "Der Erste Weltkrieg 1914–1918: drei KI-generierte Illustrationen (Soldat im Schützengraben, Flieger vor einem roten Doppeldecker, Marineoffizier an Deck), keine historischen Fotos. Kaffee und Kommiss"
     },
     {
+      "datei": "geschichte/erster-weltkrieg/landkrieg/ostfront/index.html",
+      "bild": "wk-ostfront",
+      "kicker": "Kaffee und Kommiss · Erster Weltkrieg",
+      "titel": "Walter Flex an der Ostfront",
+      "unter": "Die Ostfront 1914–1918 am Beispiel eines Leutnants.",
+      "vorlage": "geschichte/erster-weltkrieg/landkrieg/werkzeuge/vorschau-ostfront.html",
+      "alt": "Walter Flex an der Ostfront: KI-generierte Illustration (Soldaten mit Pferdewagen im Schneetreiben), kein historisches Foto. Kaffee und Kommiss"
+    },
+    {
+      "datei": "geschichte/erster-weltkrieg/landkrieg/gaskrieg/index.html",
+      "bild": "wk-gaskrieg",
+      "kicker": "Kaffee und Kommiss · Erster Weltkrieg",
+      "titel": "Gaskrieg 1914–1918",
+      "unter": "Die deutschen Kampfstoffe, ihre Wirkung und die Folgen.",
+      "vorlage": "geschichte/erster-weltkrieg/landkrieg/werkzeuge/vorschau-gaskrieg.html",
+      "alt": "Gaskrieg 1914–1918: KI-generierte Illustration (Soldaten mit Gasmasken im Graben, gelbgrüne Gaswolke), kein historisches Foto. Kaffee und Kommiss"
+    },
+    {
       "datei": "geschichte/erster-weltkrieg/seekrieg/u-boot-krieg/index.html",
       "bild": "wk-u-boot-krieg",
       "kicker": "Kaffee und Kommiss · Erster Weltkrieg",
