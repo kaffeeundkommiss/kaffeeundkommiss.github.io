@@ -106,7 +106,8 @@ LUFTSCHIFFE = dict(titel="Luftschiffe 1914–1918", href="luftschiffe/", icon="l
 KAPERFAHRTEN = dict(titel="Kaperfahrten 1914–1918", href="kaperfahrten/", icon="seekrieg",
                     text="Emden, Karlsruhe, Königsberg, Möwe, Wolf und Seeadler: deutsche Kreuzer im Handelskrieg auf den "
                          "Weltmeeren, ihre Kommandanten und Gegenspieler und was das Seekriegsrecht erlaubte.",
-                    hinweis="Mit zwei Karten, Porträts und Lesarten")
+                    hinweis="Mit zwei Karten, Porträts und Lesarten",
+                    bild=("geschichte/erster-weltkrieg/bilder/kacheln/kaperfahrten.jpg", "50% 45%"))
 LUCKNER = dict(titel="Felix Graf von Luckner", href="luckner/", icon="seekrieg", rubrik="Vertiefung",
                text="Die Kaperfahrt der Seeadler 1916 und 1917 durch Atlantik und Pazifik und der Mythos vom "
                     "„Seeteufel“.",
@@ -149,7 +150,7 @@ KI_HINWEIS_LAND = ("Bilder der Kacheln Ernst Jünger, Walter Flex an der Ostfron
 KI_HINWEIS_UEBERSEE = ("Bild der Kachel Kolonien: KI-generierte Illustration, kein historisches Foto. Kleidung, Uniformen, "
                        "Waffen und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Das Bild zeigt "
                        "Träger und Askari sinnbildlich, keine bestimmten Personen und keinen bestimmten Ort.")
-KI_HINWEIS_SEE = ("Bilder der Kacheln U-Boot-Krieg und Seeschlachten: KI-generierte Illustrationen, keine historischen "
+KI_HINWEIS_SEE = ("Bilder der Kacheln U-Boot-Krieg, Seeschlachten und Kaperfahrten: KI-generierte Illustrationen, keine historischen "
                   "Fotos. U-Boot, Turm, Kleidung und Schiffe sind nicht quellengeprüft und entsprechen keinem bestimmten "
                   "Boot, Schiff oder Typ. Die Bilder zeigen keine bestimmten Personen, keine bestimmte Schlacht und keinen "
                   "bestimmten Ort.")
