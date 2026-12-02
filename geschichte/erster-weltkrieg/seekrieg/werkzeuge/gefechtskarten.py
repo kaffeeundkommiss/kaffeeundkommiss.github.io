@@ -5,7 +5,7 @@ Doggerbank 24.1.1915 und Skagerrak 31.5./1.6.1916.
 Das Skript zeichnet die Grundkarte (Küsten, Staaten 1914, Gradnetz, Orte, Maßstab) als SVG, rechnet Kurse,
 Untergangsorte und Gefechtsorte in Kartenkoordinaten um und setzt beides mit der Chronik (Fallback ohne
 JavaScript) zwischen die Marken <!-- gefecht-doggerbank:anfang/ende --> und <!-- gefecht-skagerrak:anfang/ende -->.
-Die Bewegung der Schiffe, Kokarden, Kreuze und Explosionen zeichnet ../seeschlachten/gefechtskarte.js.
+Die Bewegung der Schiffe, Kennzeichen (Eisernes Kreuz, Rundzeichen), Kreuze und Explosionen zeichnet ../seeschlachten/gefechtskarte.js.
 
 Grundlagen: Natural Earth ne_10m_land und ne_10m_minor_islands (gemeinfrei), aourednik/historical-basemaps
 world_1914.geojson (GPL-3.0) für die Grenzen von 1914.
