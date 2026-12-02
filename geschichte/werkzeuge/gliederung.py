@@ -48,11 +48,13 @@ BULLECOURT = dict(titel="Bullecourt 1917: ein Panzerangriff in Nordfrankreich", 
 OSTFRONT = dict(titel="Walter Flex an der Ostfront 1915–1917", href="ostfront/", icon="juenger",
                 text="Die Ostfront von Tannenberg 1914 bis Brest-Litowsk 1918, erzählt am Leutnant und Schriftsteller "
                      "Walter Flex. Er führte einen Zug, zuletzt eine Kompanie, und fiel 1917 auf der Insel Ösel.",
-                hinweis="Mit Karte und Kartenablauf")
+                hinweis="Mit Karte und Kartenablauf",
+                bild=("geschichte/erster-weltkrieg/bilder/kacheln/ostfront.jpg", "50% 40%"))
 GASKRIEG = dict(titel="Gaskrieg 1914–1918", href="gaskrieg/", icon="gasmaske",
                 text="Am 22. April 1915 setzte das deutsche Heer bei Ypern zum ersten Mal tödliches Gas ein. Die Seite "
                      "zeigt die deutschen Kampfstoffe von Chlor bis Gelbkreuz, ihre Wirkung und die Folgen.",
-                hinweis="Mit Tabelle der Kampfstoffe und Lesarten")
+                hinweis="Mit Tabelle der Kampfstoffe und Lesarten",
+                bild=("geschichte/erster-weltkrieg/bilder/kacheln/gaskrieg.jpg", "40% 35%"))
 RICHTHOFEN = dict(titel="Der „Rote Baron“ und sein Jagdgeschwader 1916–1918", href=SITE + "erster-Weltkrieg/", icon="luftkrieg",
                   text="Manfred von Richthofen gilt als erfolgreichster Jagdflieger des Krieges. Eine Karte zeigt, wo seine "
                        "Einheit an der Westfront lag; dazu Seiten zu einzelnen Ereignissen bis zu seinem Tod 1918.",
@@ -131,8 +133,10 @@ KI_HINWEIS_WK_KR = ("Bilder der drei Kacheln: KI-generierte Illustrationen, kein
                     "Das Kaiser-Bild stellt Wilhelm II. sinnbildlich dar, das Bild am Kartentisch Hindenburg und Ludendorff; "
                     "beide sind keine Porträts. Das Revolutions-Bild ist eine Zusammenstellung aus Matrosen, Arbeitern und "
                     "Werft, kein realer Moment und kein bestimmter Ort.")
-KI_HINWEIS_LAND = ("Bilder der Kacheln Ernst Jünger und Bullecourt: KI-generierte Illustrationen, keine historischen "
-                   "Aufnahmen. Uniformen, Panzer und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau.")
+KI_HINWEIS_LAND = ("Bilder der Kacheln Ernst Jünger, Walter Flex an der Ostfront, Bullecourt und Gaskrieg: KI-generierte "
+                   "Illustrationen, keine historischen Aufnahmen. Uniformen, Ausrüstung, Panzer und Gelände sind nicht "
+                   "quellengeprüft und in Einzelheiten nicht historisch genau. Die Bilder zeigen keine bestimmten Personen "
+                   "und keinen bestimmten Ort.")
 KI_HINWEIS_UEBERSEE = ("Bild der Kachel Kolonien: KI-generierte Illustration, kein historisches Foto. Kleidung, Uniformen, "
                        "Waffen und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Das Bild zeigt "
                        "Träger und Askari sinnbildlich, keine bestimmten Personen und keinen bestimmten Ort.")
