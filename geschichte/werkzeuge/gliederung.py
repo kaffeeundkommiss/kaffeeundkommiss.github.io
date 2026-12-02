@@ -79,7 +79,8 @@ KOLONIEN = dict(titel="Die Kolonien 1914–1918", href="kolonien/", icon="uebers
 TSINGTAU = dict(titel="Tsingtau 1914", href="tsingtau/", icon="uebersee",
                 text="Japan trat im August 1914 in den Krieg ein und eroberte das deutsche Pachtgebiet Kiautschou. "
                      "Die Gefangenen kamen bis 1920 in Lager wie Bandō, wo 1918 Beethovens Neunte erklang.",
-                hinweis="Mit abspielbarer Karte und Lesarten")
+                hinweis="Mit abspielbarer Karte und Lesarten",
+                bild=("geschichte/erster-weltkrieg/bilder/kacheln/tsingtau.jpg", "50% 45%"))
 KAISER = dict(titel="Der Kaiser im Krieg", href="kaiser/", icon="erster-weltkrieg",
               bild=("geschichte/erster-weltkrieg/bilder/kacheln/kaiser.jpg", "60% 22%"),
               text="Wilhelm II. von der Thronrede 1914 bis zur Abdankung 1918: wo er war und wie viel er noch zu sagen hatte.",
@@ -148,9 +149,10 @@ KI_HINWEIS_LAND = ("Bilder der Kacheln Ernst Jünger, Walter Flex an der Ostfron
                    "Illustrationen, keine historischen Aufnahmen. Uniformen, Ausrüstung, Panzer und Gelände sind nicht "
                    "quellengeprüft und in Einzelheiten nicht historisch genau. Die Bilder zeigen keine bestimmten Personen "
                    "und keinen bestimmten Ort.")
-KI_HINWEIS_UEBERSEE = ("Bild der Kachel Kolonien: KI-generierte Illustration, kein historisches Foto. Kleidung, Uniformen, "
-                       "Waffen und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Das Bild zeigt "
-                       "Träger und Askari sinnbildlich, keine bestimmten Personen und keinen bestimmten Ort.")
+KI_HINWEIS_UEBERSEE = ("Bilder der Kacheln Kolonien und Tsingtau 1914: KI-generierte Illustrationen, keine historischen Fotos. "
+                       "Kleidung, Uniformen, Waffen, Gebäude und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch "
+                       "genau. Die Bilder zeigen Träger und Askari, japanische Infanterie und Musiker im Gefangenenlager sinnbildlich, "
+                       "keine bestimmten Personen und keinen bestimmten Ort.")
 KI_HINWEIS_SEE = ("Bilder der Kacheln U-Boot-Krieg, Seeschlachten, Kaperfahrten und Luckner: KI-generierte Illustrationen, keine historischen "
                   "Fotos. U-Boot, Turm, Kleidung und Schiffe sind nicht quellengeprüft und entsprechen keinem bestimmten "
                   "Boot, Schiff oder Typ. Die Bilder zeigen keine bestimmten Personen, keine bestimmte Schlacht und keinen "
