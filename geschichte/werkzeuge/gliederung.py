@@ -107,7 +107,7 @@ KAPERFAHRTEN = dict(titel="Kaperfahrten 1914–1918", href="kaperfahrten/", icon
                     text="Emden, Karlsruhe, Königsberg, Möwe, Wolf und Seeadler: deutsche Kreuzer im Handelskrieg auf den "
                          "Weltmeeren, ihre Kommandanten und Gegenspieler und was das Seekriegsrecht erlaubte.",
                     hinweis="Mit zwei Karten, Porträts und Lesarten",
-                    bild=("geschichte/erster-weltkrieg/bilder/kacheln/kaperfahrten.jpg", "60% 45%"))
+                    bild=("geschichte/erster-weltkrieg/bilder/kacheln/kaperfahrten.jpg", "50% 45%"))
 LUCKNER = dict(titel="Felix Graf von Luckner", href="luckner/", icon="seekrieg", rubrik="Vertiefung",
                text="Die Kaperfahrt der Seeadler 1916 und 1917 durch Atlantik und Pazifik und der Mythos vom "
                     "„Seeteufel“.",
