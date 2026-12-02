@@ -357,6 +357,7 @@ body.kk-breit{--kk-max:1200px}
    Startwerte: Leiste 340 px, Abstand 28 px, Umbruch 1023 px (Leiste unter den Kacheln). */
 .sl-oben{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:28px;row-gap:24px;align-items:start}
 .sl-oben>*{grid-column:1;min-width:0}
+.sl-links>.themen+.themen{margin-top:32px} /* weitere Abschnitte links neben der Leiste (Seekrieg: Kaperfahrten) */
 .sl-oben>.sl-leiste{grid-column:2;grid-row:1/span var(--sl-zeilen,1);position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}
 .sl-oben:not(:has(> :not([hidden]))){display:none}
 .sl-leiste{background:var(--kk-papier);border:1px solid var(--kk-linie);border-top:4px solid var(--kk-akzent);padding:14px 16px}
