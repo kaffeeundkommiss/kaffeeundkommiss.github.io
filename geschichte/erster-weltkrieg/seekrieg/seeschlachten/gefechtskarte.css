@@ -1,0 +1,113 @@
+/* Detailkarten Doggerbank und Skagerrak (gefechtskarte.js), Aufbau nach der Richthofen-Karte:
+   Karte mit Steuerung und Zeitleiste, daneben der ausgewählte Schritt. */
+:root{--gk-de1:#B3261E;--gk-de2:#D9772B;--gk-de3:#6E1F14;--gk-gb1:#1F4E9A;--gk-gb2:#1F8A7E;--gk-gb3:#2F2F7A;--gk-gb4:#7A4FA0;--gk-gb5:#5B87B8;--gk-de4:#8C6A12;
+  --gk-netz:rgba(60,80,95,.22);--gk-knall:#E4533F;--gk-knall-kern:#F6C343;--gk-kreuz:#141414}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--gk-de1:#F0675B;--gk-de2:#F2A05E;--gk-de3:#D9A08F;--gk-gb1:#7FA6F0;--gk-gb2:#5CCABD;--gk-gb3:#A9A9F5;--gk-gb4:#C39BE6;--gk-gb5:#9CC0E6;--gk-de4:#D8B860;--gk-netz:rgba(200,215,225,.16);--gk-kreuz:#F2EDE3}}
+:root[data-theme="dark"]{--gk-de1:#F0675B;--gk-de2:#F2A05E;--gk-de3:#D9A08F;--gk-gb1:#7FA6F0;--gk-gb2:#5CCABD;--gk-gb3:#A9A9F5;--gk-gb4:#C39BE6;--gk-gb5:#9CC0E6;--gk-de4:#D8B860;--gk-netz:rgba(200,215,225,.16);--gk-kreuz:#F2EDE3}
+
+.gk-defs{position:absolute;width:0;height:0;overflow:hidden}
+.gk{margin:12px 0 6px}
+.gk-stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-areas:"karte panel" "steuer panel";gap:12px 18px;align-items:start}
+.gk:not(.aktiv) .gk-stage{display:block}
+.gk-karte{grid-area:karte;position:relative;background:var(--ss-meer);border:1px solid var(--kk-linie);overflow:hidden}
+.gk-svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.gk-netz{fill:none;stroke:var(--gk-netz);stroke-width:.8;vector-effect:non-scaling-stroke}
+.gk-svg .ss-land,.gk-svg .ss-grenzen{vector-effect:non-scaling-stroke}
+.gk-fix text{font:500 12px var(--kk-text);fill:var(--ek-schrift);paint-order:stroke;stroke:var(--ek-halo);stroke-width:3px}
+.gk-fix.gk-meer text{font:italic 500 15px var(--kk-text);letter-spacing:.14em;text-transform:uppercase;text-anchor:middle;fill:#3E6280;stroke-width:3px}
+.gk-fix.gk-meer.gk-klein text{font-size:12px}
+.gk-fix.gk-land text{font:600 13px var(--kk-titel);letter-spacing:.14em;text-transform:uppercase;text-anchor:middle;fill:#5A4E3A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .gk-fix.gk-meer text{fill:#9DB9CF}:root:not([data-theme="light"]) .gk-fix.gk-land text{fill:#CDBFA6}}
+:root[data-theme="dark"] .gk-fix.gk-meer text{fill:#9DB9CF}:root[data-theme="dark"] .gk-fix.gk-land text{fill:#CDBFA6}
+.gk-ort circle{fill:var(--ek-schrift)}
+.gk-ort .stuetz{fill:var(--kk-tinte);stroke:var(--ek-halo);stroke-width:1.5}
+.gk-ort .feuer{fill:#E0A526;stroke:var(--ek-schrift);stroke-width:1}
+.gk-grad{font:500 10.5px var(--kk-mono);fill:var(--kk-grau);paint-order:stroke;stroke:var(--ss-meer);stroke-width:3px}
+
+/* Kurse */
+.gk-spur{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;opacity:.9}
+.f-de1{--f:var(--gk-de1)}.f-de2{--f:var(--gk-de2)}.f-de3{--f:var(--gk-de3)}.f-de4{--f:var(--gk-de4)}
+.f-gb1{--f:var(--gk-gb1)}.f-gb2{--f:var(--gk-gb2)}.f-gb3{--f:var(--gk-gb3)}.f-gb4{--f:var(--gk-gb4)}.f-gb5{--f:var(--gk-gb5)}
+.gk-spur[class*="f-"]{stroke:var(--f)}
+/* Schiffe */
+.gk-schiff{cursor:pointer;outline:none}
+.gk-schiff .rumpf{fill:var(--f);stroke:var(--kk-papier);stroke-width:1.4}
+.gk-schiff .name{font:700 12px var(--kk-titel);letter-spacing:.06em;text-transform:uppercase;fill:var(--f);paint-order:stroke;stroke:var(--ek-halo);stroke-width:3.2px}
+.gk-schiff:focus-visible .rumpf,.gk-schiff:hover .rumpf{stroke:var(--kk-tinte);stroke-width:2}
+/* Gefechte */
+.gk-knall use{fill:var(--gk-knall);stroke:var(--gk-knall-kern);stroke-width:1.6}
+.gk-knall{animation:gk-knall 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes gk-knall{from{opacity:.75}to{opacity:1}}
+/* Untergänge */
+.gk-wrack{cursor:pointer;outline:none}
+.gk-wrack use{fill:var(--gk-kreuz);stroke:var(--kk-papier);stroke-width:1.2}
+.gk-wrack.gesch use{fill:var(--kk-papier);stroke:var(--gk-kreuz);stroke-width:1.6}
+.gk-wrack text{font:600 11px var(--kk-text);fill:var(--ek-schrift);paint-order:stroke;stroke:var(--ek-halo);stroke-width:3px}
+.gk-wrack.neu text{font-weight:700;fill:var(--kk-akzent-schrift,var(--kk-akzent))}
+.gk-wrack:focus-visible use,.gk-wrack:hover use{stroke:var(--kk-akzent);stroke-width:2.2}
+@media (prefers-reduced-motion: reduce){.gk-knall{animation:none}}
+
+/* Maßstab und Zoom-Knopf */
+.gk-massstab{position:absolute;left:10px;bottom:10px;background:var(--kk-papier);border:1px solid var(--kk-linie);padding:4px 8px 6px;font:500 11px var(--kk-mono)}
+.gk-ms-t{display:block;margin-bottom:3px}
+.gk-ms-b{display:block;height:5px;border:1.5px solid var(--kk-tinte);border-top:0}
+.gk-zoom{position:absolute;right:10px;top:10px;font:600 12px var(--kk-titel);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--kk-linie);background:var(--kk-papier);color:var(--kk-tinte);cursor:pointer;border-radius:2px}
+
+/* Steuerung */
+.gk-steuer{grid-area:steuer}
+.gk-knoepfe{display:flex;gap:6px;flex-wrap:wrap}
+.gk-knoepfe button{font:600 13px var(--kk-titel);letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border:1px solid var(--kk-linie);background:var(--kk-papier);color:var(--kk-tinte);cursor:pointer;border-radius:2px}
+.gk-knoepfe button.primary{background:var(--kk-akzent);border-color:var(--kk-akzent);color:#fff}
+.gk-knoepfe button:disabled{opacity:.4;cursor:default}
+.gk-uhr{margin:8px 0 2px;font:600 14px var(--kk-mono);color:var(--kk-akzent-schrift,var(--kk-akzent))}
+.gk-leiste{position:relative;height:28px;margin:6px 8px 0}
+.gk-leiste::before{content:"";position:absolute;left:0;right:0;top:13px;height:2px;background:var(--kk-linie)}
+.gk-prog{position:absolute;left:0;top:13px;height:2px;background:var(--kk-akzent)}
+.gk-tick{position:absolute;top:4px;width:14px;height:20px;margin-left:-7px;padding:0;border:0;background:transparent;cursor:pointer}
+.gk-tick::after{content:"";position:absolute;left:5px;top:3px;width:4px;height:14px;background:var(--kk-grau);border-radius:1px}
+.gk-tick[aria-current="step"]::after{background:var(--kk-akzent);left:4px;width:6px;top:1px;height:18px}
+
+/* Verbände */
+.gk-verbaende{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:5px;grid-area:steuer}
+.gk-karte + .gk-verbaende{grid-column:1;grid-row:2}
+.gk.aktiv .gk-stage{grid-template-areas:"karte panel" "verb panel" "steuer panel"}
+.gk.aktiv .gk-verbaende{grid-area:verb}
+.gk-verbaende button{display:flex;align-items:center;gap:5px;font:500 13px var(--kk-text);padding:3px 8px 3px 4px;border:1px solid var(--kk-linie);background:var(--kk-papier);color:var(--kk-tinte);cursor:pointer;border-radius:2px}
+.gk-verbaende svg{width:16px;height:16px}
+.gk-verbaende .strich{display:inline-block;width:16px;height:4px;background:var(--f);border-radius:2px}
+
+/* Panel */
+.gk-panel{grid-area:panel;background:var(--kk-papier);border:1px solid var(--kk-linie);border-top:4px solid var(--kk-akzent);padding:12px 16px;position:sticky;top:10px}
+.gk-count{font:500 12.5px var(--kk-mono);color:var(--kk-grau)}
+.gk-titel{margin:6px 0 4px;font:700 24px/1.1 var(--kk-titel);text-transform:uppercase}
+.gk-zeit{font:600 14px var(--kk-mono);color:var(--kk-akzent-schrift,var(--kk-akzent));margin-bottom:6px}
+.gk-text p{margin:0 0 8px;font-size:15.5px}
+.gk-info{margin:10px 0 0;padding:8px 10px;background:var(--kk-grund);border-left:3px solid var(--kk-tinte);font-size:14px}
+
+/* Liste und Legende */
+.gk-chronik{margin:12px 0 0}
+.gk-chronik summary{cursor:pointer;font:600 14px var(--kk-titel);letter-spacing:.06em;text-transform:uppercase}
+.gk:not(.aktiv) .gk-chronik{display:block}
+.gk:not(.aktiv) .gk-massstab,.gk:not(.aktiv) .gk-rand{display:none}
+.gk.aktiv .gk-chronik li{cursor:pointer}
+.gk-legende{list-style:none;margin:10px 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.gk-legende li{display:flex;align-items:center;gap:6px}
+.gk-legende svg{width:18px;height:18px;flex:none}
+.gk-legende svg use[href="#gk-schiff"]{fill:var(--kk-tinte)}
+.gk-legende svg use[href="#gk-knall"]{fill:var(--gk-knall);stroke:var(--gk-knall-kern);stroke-width:1.6}
+.gk-legende svg use[href="#gk-kreuz"]{fill:var(--gk-kreuz)}
+.gk-legende svg use.gk-geschaetzt{fill:var(--kk-papier);stroke:var(--gk-kreuz);stroke-width:1.6}
+.gk-l-spur{display:inline-block;width:22px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gk-de1) 50%,var(--gk-gb1) 50%)}
+.gk-l-rest{opacity:.35}
+
+@media (max-width:860px){
+  .gk.aktiv .gk-stage{grid-template-columns:1fr;grid-template-areas:"karte" "steuer" "panel" "verb"}
+  .gk-panel{position:static}
+  .gk-titel{font-size:21px}
+}
+@media (max-width:600px){
+  .gk-grad{display:none}
+  .gk-fix.gk-land text{font-size:11px}
+  .gk-massstab{left:6px;bottom:6px;padding:3px 6px 5px}
+  .gk-zoom{right:6px;top:6px;padding:5px 8px}
+}
