@@ -76,6 +76,10 @@ KOLONIEN = dict(titel="Die Kolonien 1914–1918", href="kolonien/", icon="uebers
                      "kämpfte Lettow-Vorbeck bis November 1918.",
                 hinweis="Mit zwei Karten und Lesarten",
                 bild=("geschichte/erster-weltkrieg/bilder/kacheln/kolonien.jpg", "50% 40%"))
+TSINGTAU = dict(titel="Tsingtau 1914", href="tsingtau/", icon="uebersee",
+                text="Japan trat im August 1914 in den Krieg ein und eroberte das deutsche Pachtgebiet Kiautschou. "
+                     "Die Gefangenen kamen bis 1920 in Lager wie Bandō, wo 1918 Beethovens Neunte erklang.",
+                hinweis="Mit abspielbarer Karte und Lesarten")
 KAISER = dict(titel="Der Kaiser im Krieg", href="kaiser/", icon="erster-weltkrieg",
               bild=("geschichte/erster-weltkrieg/bilder/kacheln/kaiser.jpg", "60% 22%"),
               text="Wilhelm II. von der Thronrede 1914 bis zur Abdankung 1918: wo er war und wie viel er noch zu sagen hatte.",
@@ -174,9 +178,9 @@ WK_BEREICHE = [
          abschnitte=[("g-kaperfahrten", "Kaperfahrten", [KAPERFAHRTEN, LUCKNER])]),
     dict(ordner="uebersee", icon="uebersee", bild=("uebersee.jpg", "55% 18%"), titel="Krieg in Übersee", rubrik="Bereich 4 von 5",
          einleitung="Der Krieg außerhalb Europas: wie das Reich seine Kolonien in Afrika, in der Südsee und in China "
-                    "verlor. Die Kaperfahrten der Kreuzer stehen im Bereich Seekrieg.",
-         kurz="Kolonien", ki_hinweis=KI_HINWEIS_UEBERSEE,
-         kacheln=[KOLONIEN]),
+                    "verlor, und wie Japan Tsingtau eroberte. Die Kaperfahrten der Kreuzer stehen im Bereich Seekrieg.",
+         kurz="Kolonien · Tsingtau 1914", ki_hinweis=KI_HINWEIS_UEBERSEE,
+         kacheln=[KOLONIEN, TSINGTAU]),
     dict(ordner="kaiserreich", bild=("kaiserreich.jpg", "36% 20%"), titel="Kaiserreich 1914–1918", rubrik="Bereich 5 von 5",
          einleitung="Das Deutsche Reich im Krieg: der Kaiser als Oberster Kriegsherr, die Generäle Hindenburg und "
                     "Ludendorff und die Revolution, die 1918/19 das Kaiserreich beendete.",
@@ -232,6 +236,7 @@ SS = ("Seeschlachten", WK + "seekrieg/seeschlachten/#schlachten")
 KOL = ("Kolonien", WK + "uebersee/kolonien/#verlauf")
 LU = ("Luckner", WK + "seekrieg/luckner/#leben")
 KF = ("Kaperfahrten", WK + "seekrieg/kaperfahrten/#emden")
+TS = ("Tsingtau 1914", WK + "uebersee/tsingtau/#verlauf")
 LH = ("Ludendorff und Hindenburg", WK + "kaiserreich/ludendorff-hindenburg/")
 REV = ("Revolution", WK + "kaiserreich/revolution/#verlauf")
 
@@ -268,10 +273,11 @@ WK_LEISTEN = {
     ]),
     "uebersee": ("Krieg in Übersee", "Wann und wie die deutschen Kolonien verloren gingen.", [
         ("1914", "Togo", "Britische und französische Truppen erobern die kleine Kolonie im ersten Kriegsmonat, August 1914.", *KOL),
-        ("1914", "Tsingtau", "Am 7. November 1914 erobern japanische Truppen mit britischer Hilfe den Hafen Tsingtau im Pachtgebiet Kiautschou.", *KOL),
+        ("1914", "Tsingtau", "Am 7. November 1914 erobern japanische Truppen mit britischer Hilfe den Hafen Tsingtau im Pachtgebiet Kiautschou.", *TS),
         ("1915", "Deutsch-Südwestafrika", "Am 9. Juli 1915 kapituliert die Schutztruppe bei Khorab vor südafrikanischen Truppen.", *KOL),
         ("1916", "Kamerun", "Im Februar 1916 weichen Verwaltung und Schutztruppe in die neutrale spanische Kolonie Rio Muni aus; die letzte Festung Mora ergibt sich.", *KOL, "abw"),
         ("1918", "Deutsch-Ostafrika", "Am 25. November 1918 ergibt sich die Schutztruppe unter Paul von Lettow-Vorbeck in Nordrhodesien, zwei Wochen nach dem Waffenstillstand in Europa.", *KOL, "abw"),
+        ("1918", "Beethoven in Bandō", "Am 1. Juni 1918 spielen deutsche Gefangene aus Tsingtau im japanischen Lager Bandō Beethovens Neunte, die erste Aufführung in Japan.", "Tsingtau 1914", WK + "uebersee/tsingtau/#neunte"),
         ("1919", "Versailler Vertrag", "Deutschland verzichtet auf alle Kolonien; sie werden Mandatsgebiete des Völkerbundes.", *KOL),
     ]),
     "kaiserreich": ("Vom Krieg zur Republik", "Wer im Reich entschied, und wie die Monarchie endete.", [
