@@ -7,7 +7,7 @@ Grundlage: Natural Earth ne_50m_land (gemeinfrei, GeoJSON aus nvkelso/natural-ea
 Aufruf:  pip install shapely && python3 luftschiffe_karte.py <geo-ordner>/   (mit land.json)
 
 Alle Fahrtwege sind schematisch: Die Quellen nennen Start, Ziele und Absturzorte, keine Kurse.
-Kartenklasse und SVG-Aufbau wie ../../uebersee/werkzeuge/luckner_karte.py.
+Kartenklasse und SVG-Aufbau wie ../../seekrieg/werkzeuge/luckner_karte.py.
 """
 import json, math, sys, re, pathlib, warnings
 warnings.filterwarnings("ignore")

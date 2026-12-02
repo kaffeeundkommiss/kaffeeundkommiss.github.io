@@ -97,11 +97,16 @@ LUFTSCHIFFE = dict(titel="Luftschiffe 1914–1918", href="luftschiffe/", icon="l
                    hinweis="Mit zwei Karten und Lesarten",
                    bild=("geschichte/erster-weltkrieg/bilder/kacheln/luftschiffe.jpg", "50% 22%"))
 
-# Kapitel Kaperfahrten (seit 01.12.2026); die Seite luckner/ ist dort als Vertiefung zur Seeadler verlinkt.
-KAPERFAHRTEN = dict(titel="Kaperfahrten 1914–1918", href="kaperfahrten/", icon="uebersee",
+# Kapitel Kaperfahrten (seit 01.12.2026, seit 02.12.2026 im Bereich Seekrieg als eigener Abschnitt „Kaperfahrten“
+# mit der Vertiefung Luckner).
+KAPERFAHRTEN = dict(titel="Kaperfahrten 1914–1918", href="kaperfahrten/", icon="seekrieg",
                     text="Emden, Karlsruhe, Königsberg, Möwe, Wolf und Seeadler: deutsche Kreuzer im Handelskrieg auf den "
                          "Weltmeeren, ihre Kommandanten und Gegenspieler und was das Seekriegsrecht erlaubte.",
                     hinweis="Mit zwei Karten, Porträts und Lesarten")
+LUCKNER = dict(titel="Felix Graf von Luckner", href="luckner/", icon="seekrieg", rubrik="Vertiefung",
+               text="Die Kaperfahrt der Seeadler 1916 und 1917 durch Atlantik und Pazifik und der Mythos vom "
+                    "„Seeteufel“.",
+               hinweis="Mit zwei Karten und Lesarten")
 
 # "bild": (Datei in geschichte/erster-weltkrieg/bilder/bereiche/, Bildausschnitt als object-position). Bereiche ohne
 # "bild" zeigen im Bildband das Muster; ein neues Bild dort ablegen, hier eintragen, Skripte neu ausführen.
@@ -160,15 +165,18 @@ WK_BEREICHE = [
          kurz="Jagdgeschwader Richthofen · Luftschiffe", ki_hinweis=KI_HINWEIS_LUFT,
          kacheln=[RICHTHOFEN, LUFTSCHIFFE]),
     dict(ordner="seekrieg", icon="seekrieg", bild=("seekrieg.jpg", "50% 12%"), titel="Seekrieg", rubrik="Bereich 3 von 5",
-         einleitung="Der Krieg auf See: der deutsche U-Boot-Krieg gegen den Handel von 1914 bis 1918 und die großen "
-                    "Seeschlachten von Coronel bis zum Skagerrak.",
-         kurz="U-Boot-Krieg · Seeschlachten", ki_hinweis=KI_HINWEIS_SEE,
-         kacheln=[UBOOT, SEESCHLACHTEN]),
+         einleitung="Der Krieg auf See: der deutsche U-Boot-Krieg gegen den Handel von 1914 bis 1918, die großen "
+                    "Seeschlachten von Coronel bis zum Skagerrak und die Kaperfahrten deutscher Kreuzer wie der Emden "
+                    "und Hilfskreuzer wie der Seeadler.",
+         kurz="U-Boot-Krieg · Seeschlachten · Kaperfahrten", ki_hinweis=KI_HINWEIS_SEE,
+         kacheln=[UBOOT, SEESCHLACHTEN],
+         # weitere Abschnitte unter den Kacheln: (id, Überschrift, Kacheln)
+         abschnitte=[("g-kaperfahrten", "Kaperfahrten", [KAPERFAHRTEN, LUCKNER])]),
     dict(ordner="uebersee", icon="uebersee", bild=("uebersee.jpg", "55% 18%"), titel="Krieg in Übersee", rubrik="Bereich 4 von 5",
-         einleitung="Der Krieg außerhalb Europas: wie das Reich seine Kolonien verlor und wie deutsche Kreuzer wie die "
-                    "Emden und Hilfskreuzer wie die Seeadler auf den Weltmeeren Handelskrieg führten.",
-         kurz="Kolonien · Kaperfahrten", ki_hinweis=KI_HINWEIS_UEBERSEE,
-         kacheln=[KOLONIEN, KAPERFAHRTEN]),
+         einleitung="Der Krieg außerhalb Europas: wie das Reich seine Kolonien in Afrika, in der Südsee und in China "
+                    "verlor. Die Kaperfahrten der Kreuzer stehen im Bereich Seekrieg.",
+         kurz="Kolonien", ki_hinweis=KI_HINWEIS_UEBERSEE,
+         kacheln=[KOLONIEN]),
     dict(ordner="kaiserreich", bild=("kaiserreich.jpg", "36% 20%"), titel="Kaiserreich 1914–1918", rubrik="Bereich 5 von 5",
          einleitung="Das Deutsche Reich im Krieg: der Kaiser als Oberster Kriegsherr, die Generäle Hindenburg und "
                     "Ludendorff und die Revolution, die 1918/19 das Kaiserreich beendete.",
@@ -222,8 +230,8 @@ LS = ("Luftschiffe", WK + "luftkrieg/luftschiffe/#verlauf")
 UB = ("U-Boot-Krieg", WK + "seekrieg/u-boot-krieg/#phasen")
 SS = ("Seeschlachten", WK + "seekrieg/seeschlachten/#schlachten")
 KOL = ("Kolonien", WK + "uebersee/kolonien/#verlauf")
-LU = ("Luckner", WK + "uebersee/luckner/#leben")
-KF = ("Kaperfahrten", WK + "uebersee/kaperfahrten/#emden")
+LU = ("Luckner", WK + "seekrieg/luckner/#leben")
+KF = ("Kaperfahrten", WK + "seekrieg/kaperfahrten/#emden")
 LH = ("Ludendorff und Hindenburg", WK + "kaiserreich/ludendorff-hindenburg/")
 REV = ("Revolution", WK + "kaiserreich/revolution/#verlauf")
 
@@ -248,21 +256,21 @@ WK_LEISTEN = {
         ("1918", "Richthofens Tod", "Manfred von Richthofen fiel am Vormittag des 21. April 1918 über den australischen Linien bei Vaux-sur-Somme. Wer schoss, ist bis heute offen.", "Der letzte Flug", SITE + "erster-Weltkrieg/tod.html"),
         ("1918", "Letzter Luftschiffangriff", "Am 5. August 1918 stirbt der Führer der Marineluftschiffe, Peter Strasser, beim Abschuss von L 70 vor Norfolk.", *LS),
     ]),
-    "seekrieg": ("Krieg auf See", "Seeschlachten und drei Feldzüge der U-Boote gegen den Handel.", [
+    "seekrieg": ("Krieg auf See", "Seeschlachten, Kaperfahrten und drei Feldzüge der U-Boote gegen den Handel.", [
         ("1914", "Coronel", "Am 1. November 1914 versenkt das deutsche Kreuzergeschwader unter Vizeadmiral Graf von Spee vor Chile die britischen Panzerkreuzer Good Hope und Monmouth.", *SS),
+        ("1914", "Emden", "Am 9. November 1914 zerstört der australische Kreuzer Sydney bei den Kokosinseln die Emden. Sie hatte im Indischen Ozean mehr als 20 Handelsschiffe aufgebracht.", *KF, "abw"),
         ("1914", "Falklandinseln", "Am 8. Dezember 1914 vernichtet ein überlegenes britisches Geschwader Spees Geschwader; nur der Kleine Kreuzer Dresden entkommt.", *SS),
         ("1915", "Doggerbank", "Am 24. Januar 1915 stellen britische Schlachtkreuzer in der Nordsee die deutschen Schlachtkreuzer; der Panzerkreuzer Blücher sinkt.", *SS),
         ("1915", "Kriegsgebiet um Großbritannien", "Am 4. Februar 1915 erklärte das Reich die Gewässer um Großbritannien und Irland zum Kriegsgebiet. Nach der Versenkung der Lusitania und der Arabic wurde der Feldzug eingeschränkt und im Herbst 1915 beendet.", *UB),
         ("1916", "Skagerrak", "Vom 31. Mai bis 1. Juni 1916 trifft die Hochseeflotte vor Jütland auf die Grand Fleet. Die Briten verlieren mehr Schiffe und Männer, an der Blockade ändert sich nichts.", *SS),
+        ("1916–17", "Kaperfahrt der Seeadler", "Felix Graf von Luckner führt die Seeadler auf Kaperfahrt durch Atlantik und Pazifik bis zum Schiffbruch vor Mopelia.", *LU),
         ("1917", "Uneingeschränkter U-Boot-Krieg", "Vom 1. Februar 1917 an sollte in Sperrgebieten jedes Schiff versenkt werden. Geleitzüge nahmen dem Feldzug ab Frühjahr 1917 die Wirkung; im Oktober 1918 wurde er eingestellt.", *UB),
     ]),
-    "uebersee": ("Krieg in Übersee", "Wann die deutschen Kolonien verloren gingen und wo deutsche Kreuzer Handelskrieg führten.", [
+    "uebersee": ("Krieg in Übersee", "Wann und wie die deutschen Kolonien verloren gingen.", [
         ("1914", "Togo", "Britische und französische Truppen erobern die kleine Kolonie im ersten Kriegsmonat, August 1914.", *KOL),
         ("1914", "Tsingtau", "Am 7. November 1914 erobern japanische Truppen mit britischer Hilfe den Hafen Tsingtau im Pachtgebiet Kiautschou.", *KOL),
-        ("1914", "Emden", "Am 9. November 1914 zerstört der australische Kreuzer Sydney bei den Kokosinseln die Emden. Sie hatte im Indischen Ozean mehr als 20 Handelsschiffe aufgebracht.", *KF, "abw"),
         ("1915", "Deutsch-Südwestafrika", "Am 9. Juli 1915 kapituliert die Schutztruppe bei Khorab vor südafrikanischen Truppen.", *KOL),
         ("1916", "Kamerun", "Im Februar 1916 weichen Verwaltung und Schutztruppe in die neutrale spanische Kolonie Rio Muni aus; die letzte Festung Mora ergibt sich.", *KOL, "abw"),
-        ("1916–17", "Kaperfahrt der Seeadler", "Felix Graf von Luckner führt die Seeadler auf Kaperfahrt durch Atlantik und Pazifik bis zum Schiffbruch vor Mopelia.", *LU),
         ("1918", "Deutsch-Ostafrika", "Am 25. November 1918 ergibt sich die Schutztruppe unter Paul von Lettow-Vorbeck in Nordrhodesien, zwei Wochen nach dem Waffenstillstand in Europa.", *KOL, "abw"),
         ("1919", "Versailler Vertrag", "Deutschland verzichtet auf alle Kolonien; sie werden Mandatsgebiete des Völkerbundes.", *KOL),
     ]),
@@ -545,7 +553,7 @@ def main():
 
     # 3. Fünf Bereiche des Ersten Weltkriegs
     for b in WK_BEREICHE:
-        fertig = any(k.get("href") for k in b["kacheln"])
+        fertig = any(k.get("href") for k in b["kacheln"] + [k for a in b.get("abschnitte", []) for k in a[2]])
         hinweis = ('    <p class="vorbereitung-hinweis">Seiten „in Vorbereitung“ erscheinen erst mit Inhalt, wenn jede '
                    'Aussage mit zwei voneinander unabhängigen Quellen belegt ist.</p>') \
             if any(not k.get("href") for k in b["kacheln"]) else ""
@@ -554,6 +562,10 @@ def main():
             koerper += f'\n    <p class="ki-hinweis"><span class="ki">KI-Bild</span> {e(b["ki_hinweis"])}</p>'
 
         inhalt = abschnitt("g-seiten", "Seiten in diesem Bereich", koerper)
+        for gid, titel, ks in b.get("abschnitte", []):
+            inhalt += abschnitt(gid, titel, raster(ks, "../../../"))
+        if b.get("abschnitte"):  # ein Block links neben der Leiste, auf dem Handy vor der Leiste
+            inhalt = '  <div class="sl-links">\n' + inhalt + '  </div>\n'
         if b["ordner"] in WK_LEISTEN:  # Kacheln links, Seitenleiste „Eckdaten“ rechts (ab 1024 px)
             inhalt = '  <div class="sl-oben">\n' + inhalt + wk_leiste(b["ordner"]) + '\n  </div>\n'
         andere = [(x["titel"], WK + x["ordner"] + "/", x["kurz"]) for x in WK_BEREICHE if x is not b]

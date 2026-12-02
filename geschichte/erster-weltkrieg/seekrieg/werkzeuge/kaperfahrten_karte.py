@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zwei Karten für geschichte/erster-weltkrieg/uebersee/kaperfahrten/index.html.
+"""Zwei Karten für geschichte/erster-weltkrieg/seekrieg/kaperfahrten/index.html.
 
 Karte „Überblick“ (sechs Kaperfahrten 1914 bis 1918, je Schiff ein Schritt) zwischen <!-- karte-uebersicht:anfang/ende -->,
 Karte „Emden“ (Fahrt der Emden und Weg des Landungszugs unter Mücke, August 1914 bis Mai 1915) zwischen <!-- karte-emden:anfang/ende -->.

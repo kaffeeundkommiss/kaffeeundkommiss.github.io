@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zwei Karten für geschichte/erster-weltkrieg/uebersee/luckner/index.html.
+"""Zwei Karten für geschichte/erster-weltkrieg/seekrieg/luckner/index.html.
 
 Karte „Kaperfahrt“ (Weser bis Mopelia, Dezember 1916 bis August 1917) zwischen <!-- karte-fahrt:anfang/ende -->,
 Karte „Südsee“ (nach dem Schiffbruch, August bis Dezember 1917) zwischen <!-- karte-suedsee:anfang/ende -->.
