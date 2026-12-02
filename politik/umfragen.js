@@ -1,5 +1,7 @@
 /* Politik-Übersicht: Umfragevergleich Bundestag aus koalitionen/data.json (neueste Umfrage je Institut).
-   Gleiche Datenquelle wie der Koalitionsrechner. Neutral: keine Parteifarben. */
+   Gleiche Datenquelle wie der Koalitionsrechner.
+   01.12.2026: zusätzlich Spannenbalken je Partei (#uv-spannen) in Parteifarben wie Plenarsaal und Monitore (data-linie);
+   BSW ohne eigene Farbe (kein Monitor), grau. Sonstige ohne Balken. Tabelle je Institut steht zugeklappt darunter. */
 (function () {
   'use strict';
   var feld = document.getElementById('umfragevergleich');
@@ -33,6 +35,23 @@
     var spanne = '<tr class="spanne"><th scope="row">Spanne</th>' + spalten.map(function (p) {
       return '<td>' + (mm[p][0] === mm[p][1] ? zahl(mm[p][0]) : zahl(mm[p][0]) + '–' + zahl(mm[p][1])) + '</td>';
     }).join('') + '</tr>';
+    // Spannenbalken: Achse 0 bis zum nächsten Fünfer über dem Höchstwert (Startwert), Strich bei der 5-%-Hürde
+    var sp = document.getElementById('uv-spannen');
+    var LINIE = { 'CDU/CSU': 'union', 'AfD': 'afd', 'SPD': 'spd', 'Grüne': 'gruene', 'Linke': 'linke', 'FDP': 'fdp', 'BSW': 'ohne' };
+    if (sp) {
+      var parteien = spalten.filter(function (p) { return LINIE[p]; });
+      var max = Math.ceil(Math.max.apply(null, parteien.map(function (p) { return mm[p][1]; })) / 5) * 5 + 5;
+      var pz = function (v) { return (v / max * 100).toFixed(2) + '%'; };
+      sp.innerHTML = '<ul class="uv-liste">' + parteien.map(function (p) {
+        var a = mm[p][0], e = mm[p][1];
+        var text = a === e ? zahl(a) : zahl(a) + '–' + zahl(e);
+        var lang = a === e ? zahl(a) + ' Prozent' : zahl(a) + ' bis ' + zahl(e) + ' Prozent';
+        return '<li data-linie="' + LINIE[p] + '"><span class="uv-sr">' + esc(p) + ': ' + lang + '</span><span class="uv-p" aria-hidden="true">' + esc(p) + '</span>' +
+          '<span class="uv-achse" aria-hidden="true"><i class="uv-huerde" style="left:' + pz(5) + '"></i>' +
+          '<b style="left:' + pz(a) + ';width:max(' + pz(e - a) + ',4px)"></b></span>' +
+          '<span class="uv-w" aria-hidden="true">' + text + '</span></li>';
+      }).join('') + '</ul>';
+    }
     feld.innerHTML = '<table><thead>' + kopf + '</thead><tbody>' + zeilen + '</tbody><tfoot>' + spanne + '</tfoot></table>';
     // Barrierefreiheit: Scrollbereich per Tastatur erreichbar; Hinweis nur, wenn die Tabelle breiter als ihr Rahmen ist
     feld.setAttribute('tabindex', '0');
@@ -42,6 +61,8 @@
     var pruefen = function () { if (hinweis) hinweis.hidden = feld.scrollWidth <= feld.clientWidth + 1; };
     pruefen();
     window.addEventListener('resize', pruefen);
+    var det = document.getElementById('uv-det');
+    if (det) det.addEventListener('toggle', pruefen);
     var st = document.getElementById('uv-stand');
     if (st && d.umfragen_stand) st.textContent = ', Stand ' + d.umfragen_stand.slice(8, 10) + '.' + d.umfragen_stand.slice(5, 7) + '.' + d.umfragen_stand.slice(0, 4);
   }).catch(function () {});
