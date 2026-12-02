@@ -36,7 +36,7 @@
     box.querySelector('.gk-chronik').open = false;
     box.classList.add('aktiv');
 
-    // ---------- Verbände: Spur, Schiff mit Kokarde, Name ----------
+    // ---------- Verbände: Spur, Schiff mit Kennzeichen (Eisernes Kreuz / Rundzeichen), Name ----------
     var V = D.verbaende.map(function (v) {
       var spur = el('path', { 'class': 'gk-spur f-' + v.farbe, 'vector-effect': 'non-scaling-stroke' }, gSpur);
       var g = el('g', { 'class': 'gk-schiff f-' + v.farbe, tabindex: '0', role: 'button' }, gSch);
@@ -67,7 +67,7 @@
       return { d: e, g: g };
     });
 
-    // Verbände als Legende mit Kokarde und Linienfarbe
+    // Verbände als Legende mit Kennzeichen und Linienfarbe
     var vl = document.createElement('ul'); vl.className = 'gk-verbaende'; vl.setAttribute('aria-label', 'Verbände auf der Karte');
     D.verbaende.forEach(function (v) {
       var li = document.createElement('li');
