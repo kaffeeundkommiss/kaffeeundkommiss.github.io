@@ -1,10 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 80 80">
-  <!-- Symbol Übersicht Erster Weltkrieg: Weltkugel mit Gradnetz auf Ring, Bereichsrot -->
+  <!-- Symbol Erster Weltkrieg 1914–1918: Maschinengewehr MG 08 in Seitenansicht auf Schlitten (schlicht, nicht maßgetreu), Bereichsrot -->
   <circle r="38" fill="#FFFFFF" stroke="#23211C" stroke-width="3"/>
   <circle r="32.5" fill="none" stroke="#23211C" stroke-width="1" opacity=".5"/>
-  <g fill="none" stroke="#AD281D" stroke-width="2.4">
-    <circle r="22"/>
-    <ellipse rx="9.5" ry="22"/>
-    <path d="M0,-22 V22 M-22,0 H22 M-19,-11 H19 M-19,11 H19"/>
-  </g>
+  <rect x="-14" y="-9" width="34" height="10" rx="2" fill="#AD281D"/>
+  <g fill="#FFFFFF"><rect x="-10" y="-7" width="3" height="2" rx="1"/><rect x="-3" y="-7" width="3" height="2" rx="1"/><rect x="4" y="-7" width="3" height="2" rx="1"/><rect x="11" y="-7" width="3" height="2" rx="1"/></g>
+  <rect x="20" y="-6.5" width="9" height="3" fill="#23211C"/>
+  <rect x="-27" y="-10" width="14" height="12" rx="1.5" fill="#23211C"/>
+  <rect x="-31" y="-7.5" width="4.5" height="7" rx="1" fill="#23211C"/>
+  <path d="M-21,2 L-24,9 L-19,9 L-16,2 Z" fill="#23211C"/>
+  <path d="M-8,1 L-4,1 L-2,12 L-6,12 Z" fill="#23211C"/>
+  <path d="M-26,12 H18 Q22,12 23,15 H-27 Z" fill="#23211C"/>
+  <path d="M-28,15 L-30,22 M20,15 L22,22" stroke="#23211C" stroke-width="2.6" stroke-linecap="round"/>
 </svg>
