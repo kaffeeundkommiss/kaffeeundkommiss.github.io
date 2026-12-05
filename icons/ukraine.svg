@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 80 80">
+  <!-- Symbol Ukraine / Zeitenwende: Flagge blau-gelb im runden Rahmen, eigene Zeichnung, kein Staatswappen -->
+  <circle r="38" fill="#FFFFFF" stroke="#23211C" stroke-width="3"/>
+  <circle r="32.5" fill="none" stroke="#23211C" stroke-width="1" opacity=".5"/>
+  <clipPath id="u"><circle r="28"/></clipPath>
+  <g clip-path="url(#u)"><rect x="-28" y="-28" width="56" height="28" fill="#0057B7"/><rect x="-28" y="0" width="56" height="28" fill="#FFD700"/></g>
+  <circle r="28" fill="none" stroke="#23211C" stroke-width="1"/>
+</svg>

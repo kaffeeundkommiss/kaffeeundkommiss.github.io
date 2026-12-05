@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 80 80">
+  <!-- Symbol Deutsch-Französischer Krieg 1870/71: Pickelhaube und Képi einander gegenüber, schlicht -->
+  <circle r="38" fill="#FFFFFF" stroke="#23211C" stroke-width="3"/>
+  <circle r="32.5" fill="none" stroke="#23211C" stroke-width="1" opacity=".5"/>
+  <g transform="translate(-12 4)">
+    <path d="M-12,4 Q-12,-12 0,-12 Q12,-12 12,4 Z" fill="#23211C"/>
+    <path d="M-1.6,-12 L0,-22 L1.6,-12 Z" fill="#23211C"/><rect x="-3" y="-13.5" width="6" height="2.5" rx="1" fill="#23211C"/>
+    <path d="M-15,4 H13 Q11,8 6,8 H-9 Q-14,7 -15,4 Z" fill="#23211C"/>
+    <path d="M-4,-6 L0,-9 L4,-6 L0,-1 Z" fill="#E3B23C"/>
+  </g>
+  <g transform="translate(13 5)">
+    <path d="M-9,-14 L9,-12 L8,4 L-9,4 Z" fill="#AD281D"/>
+    <path d="M-9,-2 L8,-1 L8,4 L-9,4 Z" fill="#2E4A7A"/>
+    <path d="M-10,4 H9 Q4,9 -10,7 Z" fill="#23211C"/>
+    <rect x="-9.5" y="-15.5" width="19" height="2.4" rx="1" fill="#23211C" transform="rotate(6)"/>
+  </g>
+</svg>

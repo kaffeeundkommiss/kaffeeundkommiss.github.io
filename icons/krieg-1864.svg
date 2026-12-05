@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 80 80">
+  <!-- Symbol Deutsch-Dänischer Krieg 1864: Windmühle von Düppel als Umriss (schlicht, nicht maßgetreu), Bereichsrot -->
+  <circle r="38" fill="#FFFFFF" stroke="#23211C" stroke-width="3"/>
+  <circle r="32.5" fill="none" stroke="#23211C" stroke-width="1" opacity=".5"/>
+  <path d="M-30,24 Q0,12 30,24 Z" fill="#23211C" opacity=".85"/>
+  <path d="M-8,20 L-5,-4 L5,-4 L8,20 Z" fill="#23211C"/>
+  <path d="M-6,-4 Q0,-11 6,-4 Z" fill="#23211C"/>
+  <rect x="-2" y="10" width="4" height="8" fill="#FFFFFF"/>
+  <g transform="translate(0 -6)" fill="#AD281D">
+    <g transform="rotate(35)"><rect x="-2" y="-26" width="4" height="52"/><rect x="2" y="-25" width="5" height="18"/><rect x="-7" y="7" width="5" height="18"/></g>
+    <g transform="rotate(-55)"><rect x="-2" y="-26" width="4" height="52"/><rect x="2" y="-25" width="5" height="18"/><rect x="-7" y="7" width="5" height="18"/></g>
+  </g>
+  <circle cy="-6" r="2.6" fill="#23211C"/>
+</svg>

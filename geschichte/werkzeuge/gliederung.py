@@ -81,16 +81,16 @@ TSINGTAU = dict(titel="Tsingtau 1914", href="tsingtau/", icon="uebersee",
                      "Die Gefangenen kamen bis 1920 in Lager wie Bandō, wo 1918 Beethovens Neunte erklang.",
                 hinweis="Mit abspielbarer Karte und Lesarten",
                 bild=("geschichte/erster-weltkrieg/bilder/kacheln/tsingtau.jpg", "50% 45%"))
-KAISER = dict(titel="Der Kaiser im Krieg", href="kaiser/", icon="erster-weltkrieg",
+KAISER = dict(titel="Der Kaiser im Krieg", href="kaiser/", icon="kaiserreich-wk",
               bild=("geschichte/erster-weltkrieg/bilder/kacheln/kaiser.jpg", "60% 22%"),
               text="Wilhelm II. von der Thronrede 1914 bis zur Abdankung 1918: wo er war und wie viel er noch zu sagen hatte.",
               hinweis="Mit Karte und Lesarten")
-LUDENDORFF = dict(titel="Hindenburg und Ludendorff", href="ludendorff-hindenburg/", icon="erster-weltkrieg",
+LUDENDORFF = dict(titel="Hindenburg und Ludendorff", href="ludendorff-hindenburg/", icon="kaiserreich-wk",
                   bild=("geschichte/erster-weltkrieg/bilder/kacheln/hindenburg-ludendorff.jpg", "50% 30%"),
                   text="Von Tannenberg 1914 über die Oberste Heeresleitung bis zum Eingeständnis der Niederlage 1918 "
                        "und zur Dolchstoßlegende.",
                   hinweis="Mit Karte und Lesarten")
-REVOLUTION = dict(titel="Revolution 1918/19", href="revolution/", icon="erster-weltkrieg",
+REVOLUTION = dict(titel="Revolution 1918/19", href="revolution/", icon="revolution",
                   bild=("geschichte/erster-weltkrieg/bilder/kacheln/revolution.jpg", "45% 30%"),
                   text="Vom Matrosenaufstand in Kiel über den 9. November bis zur Nationalversammlung in Weimar "
                        "und zu den Kämpfen im Frühjahr 1919.",
@@ -187,7 +187,7 @@ WK_BEREICHE = [
                     "verlor, und wie Japan Tsingtau eroberte. Die Kaperfahrten der Kreuzer stehen im Bereich Seekrieg.",
          kurz="Kolonien · Tsingtau 1914", ki_hinweis=KI_HINWEIS_UEBERSEE,
          kacheln=[KOLONIEN, TSINGTAU]),
-    dict(ordner="kaiserreich", bild=("kaiserreich.jpg", "36% 20%"), titel="Kaiserreich 1914–1918", rubrik="Bereich 5 von 5",
+    dict(ordner="kaiserreich", icon="kaiserreich-wk", bild=("kaiserreich.jpg", "36% 20%"), titel="Kaiserreich 1914–1918", rubrik="Bereich 5 von 5",
          einleitung="Das Deutsche Reich im Krieg: der Kaiser als Oberster Kriegsherr, die Generäle Hindenburg und "
                     "Ludendorff und die Revolution, die 1918/19 das Kaiserreich beendete.",
          kurz="Kaiser · Hindenburg und Ludendorff · Revolution", ki_hinweis=KI_HINWEIS_WK_KR,
@@ -195,13 +195,13 @@ WK_BEREICHE = [
 ]
 
 EK_KACHELN = [
-    dict(rubrik="Krieg 1 von 3", titel="Deutsch-Dänischer Krieg 1864", href="1864/", icon="einigungskriege", muster=True,
+    dict(rubrik="Krieg 1 von 3", titel="Deutsch-Dänischer Krieg 1864", href="1864/", icon="krieg-1864", muster=True,
          bild=("geschichte/einigungskriege/bilder/krieg-1864.jpg", "50% 45%"),
          text="Preußen und Österreich gegen Dänemark, im Streit um das Herzogtum Schleswig.", hinweis="Mit Reliefkarte und Personen"),
-    dict(rubrik="Krieg 2 von 3", titel="Deutscher Krieg 1866", href="1866/", icon="einigungskriege", muster=True,
+    dict(rubrik="Krieg 2 von 3", titel="Deutscher Krieg 1866", href="1866/", icon="krieg-1866", muster=True,
          bild=("geschichte/einigungskriege/bilder/krieg-1866.jpg", "45% 50%"),
          text="Preußen und Italien gegen Österreich und dessen Verbündete.", hinweis="Mit Reliefkarte und Personen"),
-    dict(rubrik="Krieg 3 von 3", titel="Deutsch-Französischer Krieg 1870/71", href="1870-71/", icon="einigungskriege", muster=True,
+    dict(rubrik="Krieg 3 von 3", titel="Deutsch-Französischer Krieg 1870/71", href="1870-71/", icon="krieg-1870-71", muster=True,
          bild=("geschichte/einigungskriege/bilder/krieg-1870-71.jpg", "50% 50%"),
          text="Frankreich gegen die deutschen Staaten unter preußischer Führung.", hinweis="Mit Reliefkarte und Personen"),
     dict(rubrik="Ein Soldat in zwei Kriegen", titel="Feldwebel Luchmann 1866 und 1870/71", href=SITE + "luchmann187071/",
@@ -540,7 +540,7 @@ def main():
     # 1. Geschichte
     oben = [
         dict(rubrik="Bereich 1 von 2 · 1864–1914", titel="Einigungskriege und Kaiserreich", href="einigungskriege-kaiserreich/",
-             icon="einigungskriege", muster=True,
+             icon="einigungskriege-kaiserreich", muster=True,
              bild=("geschichte/einigungskriege-kaiserreich/bilder/titelbild.jpg", "50% 30%"),
              text="Wie führten die drei Einigungskriege zur Reichsgründung 1871? Feldwebel Luchmann erlebte zwei dieser "
                   "Kriege als Soldat. Der zweite Abschnitt zeigt, wie Gesellschaft, Verfassung und Bündnispolitik das "
@@ -599,7 +599,7 @@ def main():
         kicker="Geschichte · 1864–1914", h1="Einigungskriege und Kaiserreich",
         einleitung="Zwei Bereiche: die Einigungskriege von 1864 bis 1871 und das Deutsche Kaiserreich von seiner Gründung "
                    "1871 bis zum Beginn des Ersten Weltkriegs 1914.",
-        name="Einigungskriege und Kaiserreich", unter="1864 bis 1914, mit Karten und Belegen", icon="einigungskriege",
+        name="Einigungskriege und Kaiserreich", unter="1864 bis 1914, mit Karten und Belegen", icon="einigungskriege-kaiserreich",
         vorschau="einigungskriege", pfadleiste=[("Geschichte", G)], inhalt=inhalt, muster=True))
 
     # 3. Fünf Bereiche des Ersten Weltkriegs
