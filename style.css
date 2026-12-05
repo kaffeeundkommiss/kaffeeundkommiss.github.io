@@ -51,6 +51,17 @@ h1{margin:6px 0 0;font:700 clamp(30px,5vw,42px)/1.02 var(--kk-titel);text-transf
 
 /* Bereich Geschichte: Stacheldraht und Explosionen statt Kartenraster, wie auf den Weltkriegsseiten (stacheldraht.svg aus erster-Weltkrieg). */
 .kk-b-gesch{--kk-muster:url("stacheldraht.svg")}
+/* Bereich Sicherheitspolitik (Dez. 2026): Flecktarn als Bereichsmuster, Multitarn für NATO, Zeitenwende und Litauen,
+   Tropentarn (tarn.svg) bleibt für Somalia, Afghanistan und Mali. flecktarn.svg und multitarn.svg sind eigene Nachzeichnungen.
+   basis.css (Kopie in 15 Repos) bleibt unverändert; deshalb wird --kk-kopf hier auch für den dunklen Modus überschrieben. */
+.kk-b-sipo{--tarn-kopf:#8C9467;--kk-muster:url("flecktarn.svg");--kk-kopf:var(--tarn-kopf)}
+.kk-b-sipo.kk-tarn-multi{--tarn-kopf:#B3A47C;--kk-muster:url("multitarn.svg")}
+.kk-b-sipo.kk-tarn-tropen{--tarn-kopf:#CBB18C;--kk-muster:url("tarn.svg")}
+@media (prefers-color-scheme: dark){
+  :root.kk-b-sipo:not([data-theme="light"]),:root:not([data-theme="light"]) .kk-b-sipo{--kk-kopf:var(--tarn-kopf)}
+}
+:root[data-theme="dark"].kk-b-sipo,:root[data-theme="dark"] .kk-b-sipo{--kk-kopf:var(--tarn-kopf)}
+.symbol-hinweis{margin:10px 0 0;font-size:13px;color:var(--kk-grau)}
 /* Einigungskriege 1864–1871 (Übersicht, Kriegsseiten, Kacheln): stilisierter preußischer Adler (adler.svg, eigene Zeichnung). */
 .kk-b-gesch.kk-einigung{--kk-muster:url("adler.svg")}
 
@@ -436,3 +447,5 @@ figure.zeitfoto.hoch{max-width:320px}
 figure.zeitfoto img{display:block;width:100%;height:auto;border:1px solid var(--kk-linie)}
 figure.zeitfoto figcaption{margin-top:6px;font-size:13px;line-height:1.45;color:var(--kk-grau)}
 figure.zeitfoto figcaption a{color:var(--kk-grau)}
+/* Sicherheitspolitik-Übersicht: Bildkachel neben Musterkacheln nicht höher als nötig */
+body.kk-b-sipo .themen .projekt .band.mit-bild{height:120px}
