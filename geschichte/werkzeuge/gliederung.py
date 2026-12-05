@@ -130,7 +130,9 @@ KI_HINWEIS_KRIEGE = ("Bilder der vier Kacheln: KI-generierte Illustrationen, kei
                      "Geschütze und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Die Bilder "
                      "zeigen keinen bestimmten Moment und keine bestimmte Person, auch nicht Wilhelm Luchmann. Das Wegschild "
                      "im Luchmann-Bild hat die KI erzeugt; Regiment Nr. 12 und III. Bataillon passen zu seiner Einheit.")
-KI_HINWEIS_G = ("Titelbilder beider Bereiche: KI-generierte Illustrationen, keine historischen Fotos. Uniformen, "
+# Geschichte-Übersicht: ein Satz über beide Karten, Einzelheiten aufklappbar (Überarbeitungsplan 12/2026, AP 1.2)
+KI_HINWEIS_G_KURZ = "Beide Titelbilder sind KI-generierte Symbolbilder und zeigen keine dokumentierte historische Szene."
+KI_HINWEIS_G = ("KI-generierte Illustrationen, keine historischen Fotos. Uniformen, "
                 "Fahnen, Gasmasken, Gebäude und Stellungen sind nicht quellengeprüft und in Einzelheiten nicht historisch "
                 "genau. Das Bild der Einigungskriege und des Kaiserreichs ist eine Zusammenstellung aus Schlachtfeld und "
                 "Festsaal, kein realer Moment; Saal und Stadtansicht im Fenster hat die KI erzeugt. Das Maschinengewehr "
@@ -335,6 +337,37 @@ def kachel(k, pre, gross=False):
             f'        <span class="hinweis">{e(k["hinweis"])}</span>\n      </a>')
 
 
+def karte(k, pre, themen):
+    """Große Karte mit eigenen Themenlinks (Überarbeitungsplan 12/2026, AP 1.1). Der Titel ist der Link zur
+    Bereichsseite; über CSS (.karte-link::after) ist die ganze Fläche klickbar. Die Themenlinks liegen darüber und sind
+    einzeln erreichbar. themen: [(Linktext, href)]. Keine Links in Links."""
+    klassen = "projekt kk-b-gesch mit-links" + (" kk-einigung" if k.get("muster") else "") + " gross"
+    icon = k.get("icon", "erster-weltkrieg")
+    datei, pos = k["bild"]
+    band = (f'<span class="band mit-bild"><img class="titelbild" src="{pre}{e(datei)}" alt="" '
+            f'style="object-position:{e(pos)}" loading="lazy"><span class="ki">KI-Bild</span>'
+            f'<img src="{pre}icons/{icon}.svg" alt="" width="40" height="40"></span>')
+    links = "".join(f'<li><a href="{e(h)}">{e(t)}</a></li>' for t, h in themen)
+    return (f'      <div class="{klassen}">\n        {band}\n'
+            f'        <span class="rubrik">{e(k["rubrik"])}</span>\n'
+            f'        <a class="titel karte-link" href="{e(k["href"])}">{e(k["titel"])}</a>\n'
+            f'        <span class="text">{e(k["text"])}</span>\n'
+            f'        <ul class="themen-links" aria-label="Themen: {e(k["titel"])}">{links}</ul>\n      </div>')
+
+
+def kurz_links(b):
+    """Themenzeile eines Weltkriegs-Bereichs als Links (AP 1.5): Einträge von „kurz“ der Reihe nach den Kacheln zugeordnet."""
+    namen = [x.strip() for x in b["kurz"].split("·")]
+    ziele = list(b["kacheln"]) + [k for _, _, ks in b.get("abschnitte", []) for k in ks]
+    if len(ziele) < len(namen):
+        raise SystemExit(f'{b["ordner"]}: „kurz“ hat mehr Einträge als Kacheln')
+    aus = []
+    for n, k in zip(namen, ziele):
+        h = k["href"] if k["href"].startswith("http") else b["ordner"] + "/" + k["href"]
+        aus.append((n, h))
+    return aus
+
+
 def bildwahl(bereiche, pre):
     """Bildband der fünf Weltkriegs-Bereiche (Vorschlag B, 28.11.2026). pre: relativer Weg zum Repo-Wurzelordner."""
     teile = []
@@ -348,9 +381,11 @@ def bildwahl(bereiche, pre):
             bild = (f'<span class="bw-muster"><img src="{pre}icons/{b.get("icon", "erster-weltkrieg")}.svg" alt="" width="48" '
                     'height="48"></span>')
             klasse = "bw ohne-foto"
-        teile.append(f'      <a class="{klasse}" href="{e(b["ordner"])}/">{bild}<span class="bw-text">'
-                     f'<span class="bw-rubrik">{e(b["rubrik"])}</span><span class="bw-titel">{e(b["titel"])}</span>'
-                     f'<span class="bw-kurz">{e(b["kurz"])}</span></span></a>')
+        # Titel = Link zum Bereich (ganze Fläche per CSS), Themenzeile = einzelne Links (AP 1.5)
+        kurz = '<span aria-hidden="true"> · </span>'.join(f'<a href="{e(h)}">{e(t)}</a>' for t, h in kurz_links(b))
+        teile.append(f'      <div class="{klasse}">{bild}<span class="bw-text">'
+                     f'<span class="bw-rubrik">{e(b["rubrik"])}</span><a class="bw-titel bw-link" href="{e(b["ordner"])}/">{e(b["titel"])}</a>'
+                     f'<span class="bw-kurz">{kurz}</span></span></div>')
     hinweis = f'    <p class="ki-hinweis"><span class="ki">KI-Bild</span> {e(KI_HINWEIS)}'
     if any(not b.get("bild") for b in bereiche):
         hinweis += " Bereiche ohne Bild erhalten ihres später."
@@ -507,21 +542,27 @@ def main():
         dict(rubrik="Bereich 1 von 2 · 1864–1914", titel="Einigungskriege und Kaiserreich", href="einigungskriege-kaiserreich/",
              icon="einigungskriege", muster=True,
              bild=("geschichte/einigungskriege-kaiserreich/bilder/titelbild.jpg", "50% 30%"),
-             text="Die drei Kriege von 1864 bis 1871, an deren Ende das Deutsche Kaiserreich stand, die Erlebnisse des "
-                  "Feldwebels Luchmann und das Kaiserreich bis 1914.",
-             hinweis="Einigungskriege · Kaiserreich 1871–1914"),
+             text="Wie führten die drei Einigungskriege zur Reichsgründung 1871? Feldwebel Luchmann erlebte zwei dieser "
+                  "Kriege als Soldat. Der zweite Abschnitt zeigt, wie Gesellschaft, Verfassung und Bündnispolitik das "
+                  "Kaiserreich bis 1914 prägten.",
+             themen=[("Einigungskriege", "einigungskriege/"), ("Kaiserreich 1871–1914", "kaiserreich/")]),
         dict(rubrik="Bereich 2 von 2 · 1914–1918", titel="Erster Weltkrieg", href="erster-weltkrieg/", icon="erster-weltkrieg",
              bild=("geschichte/erster-weltkrieg/bilder/titelbild.jpg", "40% 35%"),
-             text="Wie es zum Krieg kam und welche Staaten wann beteiligt waren, dazu Seiten zum Krieg an Land, in der Luft, "
-                  "auf See, in Übersee und zum Kaiserreich im Krieg.",
-             hinweis="Landkrieg · Luftkrieg · Seekrieg · Übersee · Kaiserreich 1914–1918"),
+             text="Warum es 1914 zum Krieg kam, wie er an fünf Fronten vier Jahre lang verlief und wie er 1918 mit dem "
+                  "Waffenstillstand und dem Ende der Monarchie ausging.",
+             themen=[(b["titel"] if b["ordner"] != "uebersee" else "Übersee", "erster-weltkrieg/" + b["ordner"] + "/")
+                     for b in WK_BEREICHE]),
     ]
-    inhalt = abschnitt("g-bereiche", "Zwei Bereiche", raster(oben, "../", "bereiche-raster zwei", gross=True)
-                       + f'\n    <p class="ki-hinweis"><span class="ki">KI-Bild</span> {e(KI_HINWEIS_G)}</p>', sichtbar=False)
-    inhalt += bezuege("g-bezug", "Bezüge zu den anderen Bereichen", [
-        ("Sicherheitspolitik: Die Bundeswehr seit 1955", SITE + "sicherheitspolitik/bundeswehr/",
+    karten = "\n".join(karte(k, "../", k["themen"]) for k in oben)
+    ki_block = (f'\n    <div class="ki-block"><p class="ki-hinweis"><span class="ki">KI-Bild</span> {e(KI_HINWEIS_G_KURZ)}</p>'
+                f'<details class="ki-details"><summary>Details zu den Titelbildern</summary><p class="ki-hinweis">{e(KI_HINWEIS_G)}</p>'
+                '</details></div>')
+    inhalt = abschnitt("g-bereiche", "Zwei Bereiche", '    <div class="bereiche-raster zwei">\n' + karten + "\n    </div>"
+                       + ki_block, sichtbar=False)
+    inhalt += bezuege("g-bezug", "Militär und Politik nach 1945", [
+        ("Die Bundeswehr seit 1955", SITE + "sicherheitspolitik/bundeswehr/",
          "Die Streitkräfte der Bundesrepublik: Gründung 1955, Auftrag im Bündnis und Auslandseinsätze bis heute."),
-        ("Sicherheitspolitik und Politik: Parlament und Armee", SITE + "sicherheitspolitik/bundeswehr/#parlament",
+        ("Wie der Bundestag über Auslandseinsätze entscheidet", SITE + "sicherheitspolitik/bundeswehr/#parlament",
          "Heute entscheidet der Bundestag über bewaffnete Auslandseinsätze. Wie es dazu kam und wie ein Mandat entsteht, "
          "zeigt der Abschnitt „Parlamentsarmee“."),
     ])

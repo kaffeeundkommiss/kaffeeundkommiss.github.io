@@ -151,7 +151,7 @@ ol.quellen li:target{background:var(--kk-akzent-hell);outline:6px solid var(--kk
 .fb-alle summary{cursor:pointer;font:600 13px var(--kk-text);color:var(--kk-tinte)}
 .fb-alle ol{margin:6px 0 0;padding-left:1.3em}
 .fb-alle li{margin:0 0 6px}
-.fb-fuss{margin:8px 0 0;font:500 11.5px/1.45 var(--kk-mono);color:var(--kk-grau);max-width:none}
+.fb-anleitung{margin:0 0 10px;font-size:14px;line-height:1.45;color:var(--kk-grau);max-width:none}
 /* Staatentabelle zum Aufklappen (23.11.2026); Kapitel-Sprungleiste am 29.11.2026 entfernt (Reiter ersetzen sie) */
 details.nachschlagen>summary{cursor:pointer;margin:0 0 10px;padding:9px 12px;border:1px solid var(--kk-linie);background:var(--kk-papier);font-weight:600;width:max-content;max-width:100%;box-sizing:border-box}
 details.nachschlagen>summary:focus-visible{outline:2px solid var(--kk-akzent);outline-offset:2px}
