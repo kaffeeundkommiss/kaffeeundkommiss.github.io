@@ -429,3 +429,10 @@ body.kk-breit{--kk-max:1200px}
 .bw-kurz a:hover{color:#fff;text-decoration-color:var(--kk-akzent)}
 .bw-kurz a:focus-visible{outline:2px solid #fff;outline-offset:1px}
 .bw .ki{z-index:3}
+
+/* Historische Fotos in Themenseiten (Überarbeitungsplan 12/2026, Phase 2). Nachweis über „Bildnachweis Gn“ auf der Quellenseite. */
+figure.zeitfoto{margin:16px 0;max-width:640px}
+figure.zeitfoto.hoch{max-width:320px}
+figure.zeitfoto img{display:block;width:100%;height:auto;border:1px solid var(--kk-linie)}
+figure.zeitfoto figcaption{margin-top:6px;font-size:13px;line-height:1.45;color:var(--kk-grau)}
+figure.zeitfoto figcaption a{color:var(--kk-grau)}
