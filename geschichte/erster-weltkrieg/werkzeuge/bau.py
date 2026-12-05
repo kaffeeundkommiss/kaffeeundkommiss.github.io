@@ -387,10 +387,12 @@ def fronten_html():
     vor = next(l for l in liste if f'data-k="{FRONT_VORAUSWAHL}"' in l)
     return (f'<figure class="fronten">\n'
             f'  <figcaption><span class="fb-kopf">Kriegsverlauf</span><span class="fb-titel">Fünf Fronten, vier Jahre</span></figcaption>\n'
+            # Leseanleitung vor der Grafik (Überarbeitungsplan 12/2026, AP 1.4), damit man sie vor der Auswahl liest
+            f'  <p class="fb-anleitung">Jede Zeile zeigt eine Front. Der Balken markiert die Dauer der Kämpfe bis zu Waffenstillstand '
+            f'oder Frieden, monatsgenau. Eine Markierung antippen oder anklicken zeigt das Ereignis darunter.</p>\n'
             f'  <div class="fb-flaeche">{"".join(o)}{"".join(knoepfe)}<span class="fb-et" style="left:{xe/W*100:.2f}%">11.11.1918</span></div>\n'
             f'  <div class="fb-info" aria-live="polite">{vor[vor.index(">")+1:-5]}</div>\n'
             f'  <details class="fb-alle"><summary>Alle Ereignisse als Liste</summary><ol>{"".join(liste)}</ol></details>\n'
-            f'  <p class="fb-fuss">Balken: Zeitraum der Kämpfe je Front, bis zu Waffenstillstand oder Frieden; Lage im Band monatsgenau. Marke antippen zeigt das Ereignis.</p>\n'
             f'</figure>')
 
 
