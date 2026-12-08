@@ -290,7 +290,7 @@ FRONTEN = [
     'Der deutsche Vormarsch durch Belgien nach Frankreich kommt an der Marne zum Stehen. Danach erstarrt die Front im Westen zum Stellungskrieg: Beide Seiten liegen sich in ausgebauten Grabensystemen gegenüber, die Front bewegt sich kaum noch. LeMO datiert die Schlacht auf den 5. bzw. 6. bis 12. September.',
     ['LKV', 'WEW', 'BWW', 'LSTK', 'LPBW'], False),
    ('w2', 'Verdun', '1916', '1916-02-21',
-    'Materialschlacht um die Festung Verdun. Sie begann am 21. Februar 1916 mit deutschem Artilleriefeuer, die ersten Sturmangriffe folgten am Abend. Das Ende geben die Quellen unterschiedlich an: Mémorial de Verdun 18. Dezember, LeMO Dezember 1916.',
+    'Materialschlacht um die Festung Verdun. Sie begann am 21. Februar 1916 mit deutschem Artilleriefeuer, die ersten Sturmangriffe folgten am Abend. Das Mémorial de Verdun datiert die Schlacht auf den 21. Februar bis 18. Dezember 1916. LeMO nennt für das Ende der französischen Angriffe den Dezember 1916.',
     ['MVD', 'VBV', 'LKV'], False),
    ('w3', 'Somme', '1916', '1916-07-01',
     'Schlacht an der Somme. Der britisch-französische Infanterieangriff begann am 1. Juli 1916 nach siebentägigem Artilleriefeuer ab dem 24. Juni; IWM und National Army Museum nennen als Ende den 18. November. LeMO rechnet die Schlacht vom 24. Juni bis 26. November 1916.',
