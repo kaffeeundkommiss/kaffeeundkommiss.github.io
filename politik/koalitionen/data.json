@@ -1,6 +1,6 @@
 {
- "erstellt": "2026-12-07T09:09+0100",
- "umfragen_stand": "2026-12-06T16:43:47+01:00",
+ "erstellt": "2026-12-14T09:07+0100",
+ "umfragen_stand": "2026-12-13T14:58:00+01:00",
  "regeln": {
   "sperrklausel": 5,
   "fenster_tage": 90,
@@ -22,7 +22,7 @@
    "url": "https://www.wahlrecht.de/termine.htm"
   }
  ],
- "historie_stand": "2026-12-07",
+ "historie_stand": "2026-12-14",
  "parlamente": [
   {
    "id": "bund",
@@ -69,17 +69,76 @@
    "umfragen": [
     {
      "institut": "INSA",
-     "datum": "2026-12-05",
-     "befragte": 1199,
+     "datum": "2026-12-13",
+     "befragte": 1204,
      "werte": {
-      "AfD": 28.0,
-      "CDU/CSU": 20.0,
+      "AfD": 29.0,
+      "CDU/CSU": 19.0,
       "SPD": 15.0,
-      "Grüne": 15.0,
+      "Grüne": 14.0,
       "Linke": 10.0,
+      "Sonstige": 7.0,
+      "FDP": 3.0,
+      "BSW": 3.0
+     }
+    },
+    {
+     "institut": "Ipsos",
+     "datum": "2026-12-10",
+     "befragte": 2007,
+     "werte": {
+      "AfD": 27.0,
+      "CDU/CSU": 21.0,
+      "Grüne": 16.0,
+      "SPD": 13.0,
+      "Linke": 11.0,
       "Sonstige": 5.0,
       "FDP": 4.0,
       "BSW": 3.0
+     }
+    },
+    {
+     "institut": "Forschungsgruppe Wahlen",
+     "datum": "2026-12-10",
+     "befragte": 1285,
+     "werte": {
+      "AfD": 28.0,
+      "CDU/CSU": 20.0,
+      "Grüne": 16.0,
+      "SPD": 13.0,
+      "Sonstige": 10.0,
+      "Linke": 10.0,
+      "FDP": 3.0
+     }
+    },
+    {
+     "institut": "Forsa",
+     "datum": "2026-12-08",
+     "befragte": 2506,
+     "werte": {
+      "AfD": 26.0,
+      "CDU/CSU": 21.0,
+      "Grüne": 16.0,
+      "SPD": 14.0,
+      "Linke": 10.0,
+      "Sonstige": 9.0,
+      "FDP": 4.0
+     }
+    },
+    {
+     "institut": "GMS",
+     "datum": "2026-12-07",
+     "befragte": 1016,
+     "werte": {
+      "AfD": 28.0,
+      "CDU/CSU": 21.0,
+      "Grüne": 16.0,
+      "SPD": 13.0,
+      "Linke": 10.0,
+      "Sonstige": 6.0,
+      "FDP": 3.0,
+      "BSW": 2.0,
+      "Freie Wähler": 1.0
      }
     },
     {
@@ -112,20 +171,6 @@
      }
     },
     {
-     "institut": "Forsa",
-     "datum": "2026-12-01",
-     "befragte": 2502,
-     "werte": {
-      "AfD": 26.0,
-      "CDU/CSU": 21.0,
-      "Grüne": 16.0,
-      "SPD": 13.0,
-      "Linke": 11.0,
-      "Sonstige": 9.0,
-      "FDP": 4.0
-     }
-    },
-    {
      "institut": "Allensbach",
      "datum": "2026-11-28",
      "befragte": 1057,
@@ -137,20 +182,6 @@
       "Linke": 10.0,
       "Sonstige": 8.0,
       "FDP": 3.5
-     }
-    },
-    {
-     "institut": "Forschungsgruppe Wahlen",
-     "datum": "2026-11-27",
-     "befragte": 1245,
-     "werte": {
-      "AfD": 28.0,
-      "CDU/CSU": 21.0,
-      "Grüne": 15.0,
-      "SPD": 14.0,
-      "Linke": 10.0,
-      "Sonstige": 9.0,
-      "FDP": 3.0
      }
     },
     {
@@ -180,37 +211,6 @@
       "Linke": 10.0,
       "Sonstige": 7.0,
       "FDP": 5.0
-     }
-    },
-    {
-     "institut": "Ipsos",
-     "datum": "2026-11-11",
-     "befragte": 2019,
-     "werte": {
-      "AfD": 27.0,
-      "CDU/CSU": 20.0,
-      "Grüne": 16.0,
-      "SPD": 14.0,
-      "Linke": 10.0,
-      "Sonstige": 5.0,
-      "FDP": 5.0,
-      "BSW": 3.0
-     }
-    },
-    {
-     "institut": "GMS",
-     "datum": "2026-10-19",
-     "befragte": 1012,
-     "werte": {
-      "AfD": 30.0,
-      "CDU/CSU": 19.0,
-      "Grüne": 15.0,
-      "SPD": 12.0,
-      "Linke": 10.0,
-      "Sonstige": 7.0,
-      "FDP": 3.0,
-      "BSW": 3.0,
-      "Freie Wähler": 1.0
      }
     },
     {
@@ -931,6 +931,20 @@
    "historie_geprueft": true,
    "umfragen": [
     {
+     "institut": "Infratest dimap",
+     "datum": "2026-12-09",
+     "befragte": 1168,
+     "werte": {
+      "AfD": 38.0,
+      "SPD": 23.0,
+      "CDU": 11.0,
+      "Linke": 10.0,
+      "Sonstige": 7.0,
+      "Grüne": 7.0,
+      "BSW": 4.0
+     }
+    },
+    {
      "institut": "INSA",
      "datum": "2026-10-09",
      "befragte": 1000,
@@ -942,20 +956,6 @@
       "Sonstige": 8.0,
       "Grüne": 7.0,
       "BSW": 7.0
-     }
-    },
-    {
-     "institut": "Infratest dimap",
-     "datum": "2026-06-24",
-     "befragte": 1159,
-     "werte": {
-      "AfD": 37.0,
-      "SPD": 22.0,
-      "Linke": 12.0,
-      "CDU": 12.0,
-      "Sonstige": 7.0,
-      "Grüne": 6.0,
-      "BSW": 4.0
      }
     }
    ],
@@ -1469,15 +1469,33 @@
      "CDU",
      "SPD",
      "FDP"
+    ],
+    [
+     "AfD"
     ]
    ],
    "historie_quelle": {
     "name": "Wikipedia: Ministerpräsident des Landes Sachsen-Anhalt (abgerufen 15.11.2026)",
     "url": "https://de.wikipedia.org/wiki/Ministerpräsident_des_Landes_Sachsen-Anhalt"
    },
-   "umfragen": [],
+   "umfragen": [
+    {
+     "institut": "INSA",
+     "datum": "2026-12-07",
+     "befragte": 1000,
+     "werte": {
+      "AfD": 48.0,
+      "CDU": 13.0,
+      "Linke": 10.0,
+      "SPD": 9.0,
+      "Sonstige": 8.0,
+      "Grüne": 8.0,
+      "BSW": 4.0
+     }
+    }
+   ],
    "ebene": "Land",
-   "historie_abgleich": "15.11.2026: Tabelle der Wikipedia-Seite „Landesregierung von Sachsen-Anhalt“ eingesehen (inkl. Kabinett Schulze, CDU+SPD+FDP seit 2026), alle Kombinationen stimmen."
+   "historie_abgleich": "15.11.2026: Tabelle der Wikipedia-Seite „Landesregierung von Sachsen-Anhalt“ eingesehen (inkl. Kabinett Schulze, CDU+SPD+FDP seit 2026), alle Kombinationen stimmen. AfD (Alleinregierung ohne eigene Mehrheit, Finanzminister Kurth parteilos) am 14.12.2026 ergänzt: Wahl Siegmunds zum Ministerpräsidenten am 08.12.2026, Vereidigung und Amtseid des Kabinetts (tagesschau.de, „Fachwissen? Eher in der zweiten Reihe“, Stand 09.12.2026 16:50; MDR, „Diese Männer sollen für die AfD Sachsen-Anhalt regieren“, Stand 09.12.2026 17:02; ZEIT, „Sie haben jetzt die Macht – das ist das Kabinett von Ulrich Siegmund“, 09.12.2026)."
   }
  ]
 }
