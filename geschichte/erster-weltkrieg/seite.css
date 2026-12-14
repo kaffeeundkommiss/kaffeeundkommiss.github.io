@@ -180,3 +180,19 @@ details.nachschlagen[open]>summary{margin-bottom:12px}
 #kriegsende .tabelle-rahmen{margin-top:10px}
 .legende[hidden]{display:none}
 @media (max-width:699px){#grenz-karte text.klein{display:none}}
+
+/* Informationshierarchie (14.12.2026): Einstieg → zentrale Eckdaten → Vertiefung.
+   Überblick: Einstiegssatz, „Auf einen Blick“, fünf Bereiche, Seitenleiste, Vertiefung, Belegsatz am Ende.
+   Kapitel: der Lead ist der Einstieg und hebt sich vom Fließtext ab; lange Einzelheiten stehen in details.nachschlagen. */
+.einleitung p.einstieg{margin:0 0 20px;font-size:18px;line-height:1.55;color:var(--kk-tinte);max-width:40em}
+.einleitung .gruppe{margin:0 0 12px}
+.einleitung .eckdaten{margin-top:0}
+.abschnitt>p.lead{font-size:17px;line-height:1.55;color:var(--kk-tinte);max-width:44em;padding-left:12px;border-left:3px solid var(--kk-akzent)}
+#weiter p.beleg-hinweis{margin:18px 0 0;padding:2px 0 2px 12px;border-left:2px solid var(--kk-linie);font:400 13px/1.5 var(--kk-text);color:var(--kk-grau);max-width:44em}
+details.vertiefung{margin-top:12px}
+details.vertiefung>summary::marker{color:var(--kk-akzent)}
+/* schmal: Einstieg, dann die fünf Bereiche, dann „Warum Krieg?“ */
+@media (max-width:1023px){
+  .sl-oben>.bereiche{order:1}
+  .sl-oben>.sl-leiste{order:2}
+}
