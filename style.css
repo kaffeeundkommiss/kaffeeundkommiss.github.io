@@ -65,6 +65,14 @@ h1{margin:6px 0 0;font:700 clamp(30px,5vw,42px)/1.02 var(--kk-titel);text-transf
 /* Einigungskriege 1864–1871 (Übersicht, Kriegsseiten, Kacheln): stilisierter preußischer Adler (adler.svg, eigene Zeichnung). */
 .kk-b-gesch.kk-einigung{--kk-muster:url("adler.svg")}
 
+/* Bereich Wirtschaft (13.12.2026, in Vorbereitung bis zur ersten Auswertung 11.01.2027). Eigene Regeln hier statt in basis.css,
+   weil basis.css in 15 Repos kopiert ist. Farben und Muster (Kurve über Rasterlinien) sind Startwerte zum Anpassen. */
+.kk-b-wirt{--kk-akzent:#1B7F5A;--kk-akzent-hell:#E2F1EA;--kk-kopf:#EAF1ED;--kk-markierung:#6FC2A0;--kk-muster:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 39.5H120M0 19.5H120' stroke='%23787060' stroke-opacity='.18'/%3E%3Cpolyline points='0,26 30,16 60,24 90,12 120,26' fill='none' stroke='%231B7F5A' stroke-opacity='.35' stroke-width='3'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme: dark){
+  :root.kk-b-wirt:not([data-theme="light"]),:root:not([data-theme="light"]) .kk-b-wirt{--kk-akzent:#6FC2A0;--kk-akzent-hell:#1D2B25;--kk-kopf:#212824;--kk-markierung:#6FC2A0}
+}
+:root[data-theme="dark"].kk-b-wirt,:root[data-theme="dark"] .kk-b-wirt{--kk-akzent:#6FC2A0;--kk-akzent-hell:#1D2B25;--kk-kopf:#212824;--kk-markierung:#6FC2A0}
+
 /* Bereichsübersichten im hellen Modus (10.11.2026): Politik weiß wie die Startseite, Geschichte dezentes Grau. */
 @media (prefers-color-scheme: light){
   body.kk-b-poli{--kk-grund:#FFFFFF;--kk-papier:#FFFFFF;--kk-schild:rgba(255,255,255,.96);--kk-linie:#D6D6D6}
@@ -449,3 +457,11 @@ figure.zeitfoto figcaption{margin-top:6px;font-size:13px;line-height:1.45;color:
 figure.zeitfoto figcaption a{color:var(--kk-grau)}
 /* Sicherheitspolitik-Übersicht: Bildkachel neben Musterkacheln nicht höher als nötig */
 body.kk-b-sipo .themen .projekt .band.mit-bild{height:120px}
+
+/* Startseite Variante B (14.12.2026): Gruppen „Aktuell“, „Hintergrund“, „Kommentar“. Der Abstand vor „Hintergrund“ trennt
+   Gegenwart und Geschichte. Wirtschaft ohne Bild: Band so hoch wie die Bildkacheln. Werte sind Startwerte zum Anpassen. */
+.startgruppe{display:flex;flex-direction:column;gap:14px}
+.startgruppe.hintergrund{margin-top:24px}
+.projekt .band.hoch{height:220px}
+@media (max-width:760px){.projekt .band.hoch{height:120px}}
+.projekt.kommentar{--kk-akzent:var(--kk-tinte)}
