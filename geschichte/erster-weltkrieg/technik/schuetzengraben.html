@@ -92,6 +92,13 @@ html,body{margin:0;height:100%;background:#1a1816;color:var(--ink);font-family:-
  .hs .ring{width:22px;height:22px;border-width:2px}.hs .ring:after{inset:4px}
  .hs .lbl{font-size:12px;padding:3px 7px}
 }
+/* Schmale Handys: Modusleiste zweizeilig statt abgeschnitten */
+@media (max-width:480px){
+ #modes{left:8px;right:8px;transform:none;display:grid;grid-template-columns:1fr 1fr}
+ #modes button{justify-content:center;padding:9px 6px;font-size:13.5px}
+ #panel{bottom:104px}
+ #legend{bottom:104px}
+}
 </style>
 </head>
 <body>
@@ -931,6 +938,12 @@ function resize(){
  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
 }
 window.addEventListener('resize',resize);resize();
+/* Handy: Infopunkt-Leiste unter den Titel setzen, damit sie ihn nicht überdeckt */
+function listeSetzen(){
+ const l=$('list'),t=$('title');
+ l.style.top=window.innerWidth<=760?Math.round(t.getBoundingClientRect().bottom+6)+'px':'';
+}
+window.addEventListener('resize',listeSetzen);listeSetzen();
 
 camera.position.set(...OVERVIEW.pos);controls.target.set(...OVERVIEW.tgt);controls.update();
 fill('ueb');listEl.querySelector('button').classList.add('on');

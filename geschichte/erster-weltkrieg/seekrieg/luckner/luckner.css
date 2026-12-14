@@ -36,3 +36,5 @@ ol.ablauf time{display:block;font:500 13px var(--kk-mono);color:var(--kk-grau)}
   /* Große Namen am Kartenrand auf dem Handy weglassen */
   .lu-karte .ek-namen text.gross,.lu-karte .kk-landschaft text:not(.klein){display:none}
 }
+/* Schmale Handys: Tabelle darf lange Wörter trennen, sonst ragt die Quellenspalte über den Rand (Prüfung 14.12.2026) */
+@media (max-width:600px){.lu-tab th,.lu-tab td{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;padding-right:6px}.lu-tab th{letter-spacing:.04em}}

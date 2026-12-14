@@ -146,3 +146,8 @@ th{font-weight:600}
 .sl-oben .bereiche-raster{grid-template-columns:1fr 1fr}
 .reiter-teil[data-reiter="karte"] .karte{max-width:960px}
 @media (max-width:640px){.sl-oben .bereiche-raster{grid-template-columns:1fr}}
+/* Schmale Handys: lange Kennzeichnungen und Chronik-Zeitangaben dürfen umbrechen, sonst ragen sie über den Rand (Prüfung 14.12.2026) */
+@media (max-width:600px){
+ .eine{white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+ .kk-chronik .datum{white-space:normal}
+}

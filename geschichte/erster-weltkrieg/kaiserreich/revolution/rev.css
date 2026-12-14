@@ -42,3 +42,5 @@ ol.ablauf time{display:block;font:500 13px var(--kk-mono);color:var(--kk-grau)}
 
 /* Hinweisnamen auf der Karte */
 .ka-karte .ek-namen text.ob{font-style:italic;font-size:13px;fill:var(--r-ge)}
+/* Schmale Handys: Tabelle darf lange Wörter trennen, sonst ragt die Quellenspalte über den Rand (Prüfung 14.12.2026) */
+@media (max-width:600px){.ka-tab th,.ka-tab td{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;padding-right:6px}.ka-tab th{letter-spacing:.04em}}
