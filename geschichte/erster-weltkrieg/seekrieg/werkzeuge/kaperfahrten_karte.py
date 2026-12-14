@@ -134,10 +134,11 @@ pfeile1 = [  # (Schritt, Seite, Punkte, Text, Textort, gestrichelt)
     ("6", "de", [WESER, (-8.0, 61.0), (-26.0, 40.0), (-29.0, 8.0), (-28.0, -18.0), (-50.0, -50.0), (-68.0, -59.0), (-82.0, -42.0),
                  (-100.0, -8.0), (-130.0, 1.0), (-150.0, -6.0), (MOPELIA[0] + 0.3, MOPELIA[1] + 0.8)], "Seeadler", (-118.0, 8.0), False),
 ]
-beschr1 = [("Atlantischer Ozean", -40.0, 30.0, "meer"), ("Indischer Ozean", 76.0, -24.0, "meer"), ("Pazifischer Ozean", -138.0, -32.0, "meer"),
-           ("Europa", 22.0, 50.0, "gross"), ("Afrika", 22.0, 6.0, "gross"), ("Asien", 95.0, 48.0, "gross"),
+# Beschriftungen Atlantik/Europa sowie Kokosinseln/Rufiji 14.12.2026 versetzt: lagen auf Kiel bzw. den Ereignismarken 4, 1, 3.
+beschr1 = [("Atlantischer Ozean", -40.0, 24.0, "meer"), ("Indischer Ozean", 76.0, -24.0, "meer"), ("Pazifischer Ozean", -138.0, -32.0, "meer"),
+           ("Europa", 24.0, 46.0, "gross"), ("Afrika", 22.0, 6.0, "gross"), ("Asien", 95.0, 48.0, "gross"),
            ("Australien", 133.0, -25.0, "gross"), ("Südamerika", -60.0, -14.0, "gross"), ("Nordamerika", -100.0, 44.0, "gross")]
-orte1 = [("Tsingtau", *TSINGTAU, "start"), ("Kokosinseln", *COCOS, "end"), ("Rufiji", *RUFIJI, "end"), ("Kiel", *KIEL, "start"),
+orte1 = [("Tsingtau", *TSINGTAU, "start"), ("Kokosinseln", *COCOS, "start"), ("Rufiji", *RUFIJI, "start"), ("Kiel", *KIEL, "start"),
          ("Kapstadt", *KAPSTADT, "start"), ("Mopelia", *MOPELIA, "end")]
 ereig1 = [(1, "s-emden", 92.0, -14.0, "1", "gefecht"), (2, "s-karlsruhe", -58.5, 8.0, "2", "gefecht"),
           (3, "s-koenigsberg", 34.0, -10.5, "3", "gefecht"), (4, "s-moewe", -38.0, 33.0, "4", "gefecht"),

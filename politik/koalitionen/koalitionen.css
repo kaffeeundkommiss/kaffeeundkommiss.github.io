@@ -73,6 +73,8 @@ main{gap:20px}
 .kuchen-legende{margin:0;font-size:13px;color:var(--kk-grau);max-width:none}
 
 /* Spätere Landtagswahlen als ausklappbarer Bereich */
+/* style.css nutzt .gruppe für Bereichsetiketten (flex, Großschrift); hier zurücksetzen, sonst stehen Titel und Länder nebeneinander */
+details.gruppe{display:block;font:inherit;letter-spacing:normal;text-transform:none;color:inherit}
 .gruppe > summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px}
 .gruppe > summary::-webkit-details-marker{display:none}
 .gruppe > summary .gruppe-titel::before{content:"▸";display:inline-block;width:1em;color:var(--kk-akzent-schrift,var(--kk-akzent));transition:transform .15s ease}

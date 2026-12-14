@@ -79,7 +79,7 @@ td.jahr{font:500 13px var(--kk-mono);white-space:nowrap}
 .mz-jahre span::before{content:"";position:absolute;left:50%;top:-6px;height:5px;border-left:1px solid var(--kk-grau)}
 .mz-liste{list-style:none;padding:0;margin:14px 0 0;position:relative}
 .mz-liste::before{content:"";position:absolute;left:59px;top:0;bottom:0;border-left:3px solid var(--kk-akzent)}
-.mz-karte{display:grid;grid-template-columns:120px 1fr;gap:16px;margin:0 0 14px;position:relative}
+.mz-karte{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;margin:0 0 14px;position:relative}
 .mz-foto{width:120px;height:150px;background:var(--kk-akzent-hell);border:3px solid var(--kk-papier);outline:1px solid var(--kk-linie);
   display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
 .mz-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
@@ -97,7 +97,8 @@ td.jahr{font:500 13px var(--kk-mono);white-space:nowrap}
 @media (max-width:560px){
   .mz-band{display:none}
   .mz-liste::before{left:35px}
-  .mz-karte{grid-template-columns:72px 1fr;gap:10px}
+  .mz-karte{grid-template-columns:72px minmax(0,1fr);gap:10px}
+  .mz-txt{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word} /* lange Wörter (z. B. Bundesverfassungsgerichts) sprengen sonst bei 320 px die Karte */
   .mz-foto{width:72px;height:90px}
   .mz-foto .leer{font-size:24px}
 }
