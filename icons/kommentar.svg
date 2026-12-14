@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Kommentar">
+  <title>Kommentar</title>
+  <rect width="120" height="120" rx="27" fill="#23211C"/>
+  <path d="M24 30h72a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H56L38 98V82H24a8 8 0 0 1-8-8V38a8 8 0 0 1 8-8z" fill="#FFFFFF"/>
+  <rect x="30" y="44" width="56" height="6" rx="3" fill="#23211C"/>
+  <rect x="30" y="60" width="40" height="6" rx="3" fill="#23211C"/>
+</svg>

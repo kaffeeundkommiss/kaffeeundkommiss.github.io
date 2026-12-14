@@ -457,3 +457,11 @@ figure.zeitfoto figcaption{margin-top:6px;font-size:13px;line-height:1.45;color:
 figure.zeitfoto figcaption a{color:var(--kk-grau)}
 /* Sicherheitspolitik-Übersicht: Bildkachel neben Musterkacheln nicht höher als nötig */
 body.kk-b-sipo .themen .projekt .band.mit-bild{height:120px}
+
+/* Startseite Variante B (14.12.2026): Gruppen „Aktuell“, „Hintergrund“, „Kommentar“. Der Abstand vor „Hintergrund“ trennt
+   Gegenwart und Geschichte. Wirtschaft ohne Bild: Band so hoch wie die Bildkacheln. Werte sind Startwerte zum Anpassen. */
+.startgruppe{display:flex;flex-direction:column;gap:14px}
+.startgruppe.hintergrund{margin-top:24px}
+.projekt .band.hoch{height:220px}
+@media (max-width:760px){.projekt .band.hoch{height:120px}}
+.projekt.kommentar{--kk-akzent:var(--kk-tinte)}
