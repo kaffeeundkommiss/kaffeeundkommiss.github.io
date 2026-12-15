@@ -1,0 +1,296 @@
+#!/usr/bin/env python3
+"""Baut den Teil „Lage der Woche“ der Seite sicherheitspolitik/ukraine-lage/ aus den CSV-Dateien in daten/.
+
+Ergebnis: Kopfzeile, Kennzahlen, Tabellen und Inline-SVG-Säulendiagramme zwischen
+<!-- LAGE-START --> und <!-- LAGE-ENDE --> in index.html. Alles ist ohne JavaScript lesbar;
+lage.js ergänzt nur die Anzeige „überfällig“ beim Datenstand.
+
+Aufruf im Repo-Wurzelverzeichnis:  python3 sicherheitspolitik/ukraine-lage/werkzeuge/lage.py
+
+Wochenlauf: neue CSVs nach daten/ kopieren, lage.json (Berichtswoche, Stand, nächste Ausgabe, Hinweise)
+anpassen, Skript ausführen, Pull Request öffnen. Jede Zahl auf der Seite muss so in einer CSV stehen.
+"""
+import csv
+import datetime as dt
+import html
+import json
+import pathlib
+import re
+
+HIER = pathlib.Path(__file__).resolve().parent
+SEITE = HIER.parent
+DATEN = SEITE / "daten"
+MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August",
+          "September", "Oktober", "November", "Dezember"]
+MK = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"]
+ANKER = {"zivil": "zivil", "kyjiw": "kyjiw", "luftkrieg": "drohnen", "raketen": "raketen",
+         "front": "gebiet", "militaer": "soldaten", "diplomatie": "meldungen", "taktik": "meldungen"}
+
+
+def lies(name):
+    with open(DATEN / name, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def e(t):
+    return html.escape(str(t), quote=True)
+
+
+def zahl(v, nk=0):
+    s = f"{float(v):,.{nk}f}"
+    return s.replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def datum(iso):
+    d = dt.date.fromisoformat(iso)
+    return f"{d.day:02d}.{d.month:02d}.{d.year}"
+
+
+def monat(ym, kurz=False):
+    j, m = ym.split("-")[:2]
+    return f"{MK[int(m)-1]} {j[2:]}" if kurz else f"{MONATE[int(m)-1]} {j}"
+
+
+def stand_datum(t):
+    """Datum für Spalte datum: JJJJ-MM-TT oder JJJJ-MM."""
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", t):
+        return datum(t)
+    if re.fullmatch(r"\d{4}-\d{2}", t):
+        return monat(t)
+    return e(t)
+
+
+def link(text, url):
+    return f'<a href="{e(url)}">{e(text)}</a>' if url else e(text)
+
+
+def saeulen(id_, titel, werte, *, zweite=None, einheit="", plusminus=False, h=260):
+    """Säulendiagramm als Inline-SVG. werte: Liste (Monat, Wert). zweite: Liste gleicher Länge, als Punkt."""
+    W, L, R, T, B = 720, 58, 10, 18, 34
+    n = len(werte)
+    vals = [v for _, v in werte] + ([v for _, v in zweite] if zweite else [])
+    vmax = max(max(vals), 0)
+    vmin = min(min(vals), 0) if plusminus else 0
+    # runde Achsenschritte
+    spanne = vmax - vmin or 1
+    roh = spanne / 4
+    mag = 10 ** (len(str(int(roh))) - 1)
+    schritt = next(s * mag for s in (1, 2, 2.5, 5, 10) if s * mag >= roh)
+    oben = schritt * -(-vmax // schritt)
+    unten = -schritt * -(-(-vmin) // schritt) if vmin < 0 else 0
+    def y(v):
+        return T + (oben - v) / (oben - unten) * (h - T - B)
+    bw = (W - L - R) / n
+    s = [f'<svg class="lg-svg" viewBox="0 0 {W} {h}" role="img" aria-labelledby="{id_}-t {id_}-d">',
+         f'<title id="{id_}-t">{e(titel)}</title>',
+         f'<desc id="{id_}-d">{e(monat(werte[0][0]))} bis {e(monat(werte[-1][0]))}. Höchstwert {zahl(max(v for _, v in werte))}{e(einheit)}, letzter Wert {zahl(werte[-1][1])}{e(einheit)}. Alle Werte in der Tabelle darunter.</desc>']
+    v = unten
+    while v <= oben + 1e-9:
+        s.append(f'<line class="lg-gitter{" lg-null" if v == 0 else ""}" x1="{L}" x2="{W-R}" y1="{y(v):.1f}" y2="{y(v):.1f}"/>')
+        s.append(f'<text class="lg-ach" x="{L-6}" y="{y(v)+4:.1f}" text-anchor="end">{zahl(v)}</text>')
+        v += schritt
+    for i, (m, val) in enumerate(werte):
+        x = L + i * bw
+        y0, y1 = sorted((y(0), y(val)))
+        kl = "lg-saeule" + (" lg-neg" if val < 0 else "")
+        tip = f"{monat(m)}: {zahl(val)}{einheit}"
+        if zweite:
+            tip += f", davon neutralisiert {zahl(zweite[i][1])}"
+        s.append(f'<rect class="{kl}" x="{x+bw*0.14:.1f}" y="{y0:.1f}" width="{bw*0.72:.1f}" height="{max(y1-y0, 0.5):.1f}"><title>{e(tip)}</title></rect>')
+        if zweite:
+            s.append(f'<line class="lg-zweit" x1="{x+bw*0.14:.1f}" x2="{x+bw*0.86:.1f}" y1="{y(zweite[i][1]):.1f}" y2="{y(zweite[i][1]):.1f}"/>')
+        if m[5:] in ("01", "07") or (i == 0 and not any(w[0][5:] in ("01", "07") for w in werte[1:3])):
+            s.append(f'<text class="lg-ach" x="{x+bw/2:.1f}" y="{h-B+16}" text-anchor="middle">{e(monat(m, True))}</text>')
+    s.append("</svg>")
+    return "\n".join(s)
+
+
+def so_lesen(zeigt, wichtig, nicht):
+    return (f'<details class="so-lesen"><summary>So lesen: was die Zahl zeigt und was nicht</summary><dl>'
+            f'<dt>Zeigt</dt><dd>{zeigt}</dd><dt>Wichtig, weil</dt><dd>{wichtig}</dd>'
+            f'<dt>Belegt nicht</dt><dd>{nicht}</dd></dl></details>')
+
+
+def stand_zeile(reihe, ds, bis):
+    r = ds[reihe]
+    return (f'<p class="datenstand" data-naechste="{e(r["naechste_pruefung"])}">Daten bis {bis} · Abruf {datum(r["abruf"])} · '
+            f'nächste Prüfung {datum(r["naechste_pruefung"])} ({e(r["rhythmus"])})<span class="ueberfaellig" hidden> · überfällig</span></p>')
+
+
+def tabelle(kopf, zeilen, kl=""):
+    th = "".join(f"<th>{k}</th>" for k in kopf)
+    tr = "\n".join("<tr>" + "".join(f"<td>{z}</td>" for z in zeile) + "</tr>" for zeile in zeilen)
+    return f'<div class="tab"><table class="{kl}"><thead><tr>{th}</tr></thead><tbody>\n{tr}\n</tbody></table></div>'
+
+
+def baue():
+    cfg = json.loads((DATEN / "lage.json").read_text(encoding="utf-8"))
+    ds = {r["reihe"]: r for r in lies("datenstand_abruf.csv")}
+    zivil = lies("zivile_opfer_monat.csv")
+    kyjiw = lies("kyjiw_woche.csv")
+    militaer = lies("militaer_offiziell.csv")
+    neu = lies("neu_seit_letzter_woche.csv")
+    punkte = lies("wochenpunkte.csv")
+    dro = lies("visua_drohnen_monat.csv")[-24:]
+    rak = lies("visua_raketen_monat.csv")[-24:]
+    geb = lies("visua_gebiet_monat.csv")[-24:]
+    o = []
+
+    # Kopfzeile
+    o.append(f'<p class="lg-kopfzeile">Berichtswoche {e(cfg["berichtswoche"])} · Stand {datum(cfg["stand"])} · '
+             f'neu jeden Dienstag, nächste Ausgabe {datum(cfg["naechste_ausgabe"])}</p>')
+
+    # Kennzahlen
+    z1, z0 = zivil[-1], zivil[-2]
+    diff = round((int(z1["getoetet"]) - int(z0["getoetet"])) / int(z0["getoetet"]) * 100)
+    tote_k = sum(int(r["getoetet"]) for r in kyjiw)
+    tage_k = len({r["datum"] for r in kyjiw if int(r["getoetet"] or 0) > 0})
+    m_last = militaer[-1]
+    o.append('<div class="zahlen">')
+    o.append(f'<div class="zahl"><b>{zahl(z1["getoetet"])}</b><span>getötete Zivilisten im {monat(z1["monat"])}, von der UN verifiziert ({"+" if diff >= 0 else "−"}{abs(diff)} % zum Vormonat). <a href="#zivil">Mehr</a></span></div>')
+    o.append(f'<div class="zahl"><b>{zahl(dro[-1]["Launched"])}</b><span>gestartete Angriffsdrohnen im {monat(dro[-1]["month"])}, laut ukrainischer Luftwaffe. <a href="#drohnen">Mehr</a></span></div>')
+    o.append(f'<div class="zahl"><b>{zahl(float(geb[-1]["monthly_change_km2"]))} km²</b><span>Netto-Geländegewinn Russlands im {monat(geb[-1]["month"])}, laut DeepState. <a href="#gebiet">Mehr</a></span></div>')
+    o.append(f'<div class="zahl"><b>{tote_k}</b><span>Tote in Kyjiw an {tage_k} Tag{"en" if tage_k != 1 else ""} der Berichtswoche, gemeldet von Behörden. <a href="#kyjiw">Mehr</a></span></div>')
+    o.append('</div>')
+
+    # Neu seit letzter Woche
+    o.append('<h2 id="neu">Neu seit letzter Woche</h2>')
+    o.append('<p>Was sich gegenüber der Vorwoche geändert hat, mit Verweis auf den Abschnitt.</p><ul class="lg-neu">')
+    for r in neu:
+        ziel = ANKER.get(r["anker"], "")
+        weiter = f' <a class="lg-abschnitt" href="#{ziel}">zum Abschnitt</a>' if ziel else ""
+        o.append(f'<li><b>{e(r["bereich"])}:</b> {e(r["text"])} <span class="lg-quelle">Quelle: {link(r["quelle"], r["quelle_url"])}</span>{weiter}</li>')
+    o.append('</ul>')
+
+    # Zivile Opfer
+    o.append('<h2 id="zivil">Zivile Opfer</h2>')
+    o.append(f'<p>Von der UN-Menschenrechtsmission in der Ukraine (HRMMU) verifizierte getötete Zivilisten pro Monat, {z1["monat"][:4]}. '
+             f'Alle Monate stehen so, wie sie der neueste Bericht angibt ({e(cfg["zivil_bericht"])}); frühere Monate werden dort meist nach oben korrigiert. '
+             'Ein neuer Monatswert erscheint meist um den 15. des Folgemonats.</p>')
+    o.append('<figure class="lg-fig">')
+    o.append(saeulen("zv", "Von der UN verifizierte getötete Zivilisten pro Monat", [(r["monat"], int(r["getoetet"])) for r in zivil]))
+    o.append(f'<figcaption>Quelle: UN Human Rights Monitoring Mission in Ukraine (HRMMU), <a href="{e(z1["quelle_url"])}">Monatsbericht</a>, Tabelle nach Monaten. '
+             'Gegencheck: <a href="https://visua.no/en/charts/ohchr-civilian-casualties/">visua.no</a>. Mindestwerte: Nur einzeln verifizierte Fälle zählen.</figcaption>')
+    o.append('<details class="belege"><summary>Werte als Tabelle</summary>')
+    o.append(tabelle(["Monat", "Getötet", "Verletzt", "Stand laut"],
+                     [[monat(r["monat"]), zahl(r["getoetet"]), zahl(r["verletzt"]), link(r["stand_laut"], r["quelle_url"])] for r in zivil]))
+    o.append('</details></figure>')
+    o.append(stand_zeile("zivil", ds, monat(z1["monat"])))
+    o.append(so_lesen("Getötete Zivilisten je Monat, die die UN-Menschenrechtsmission einzeln verifiziert hat.",
+                      "Es ist die einzige unabhängig geprüfte Monatsreihe zu zivilen Opfern.",
+                      "Die tatsächliche Gesamtzahl. Nicht verifizierte Fälle fehlen, besonders aus den von Russland besetzten Gebieten. Ein niedriger letzter Monat kann auch an noch fehlenden Verifizierungen liegen."))
+
+    # Kyjiw
+    o.append('<h2 id="kyjiw">Kyjiw: Angriffe mit Toten in der Berichtswoche</h2>')
+    o.append(f'<p>Behörden und Medien meldeten an {tage_k} Tag{"en" if tage_k != 1 else ""} der Berichtswoche Tote in Kyjiw, insgesamt mindestens {tote_k}. '
+             'Näherung: Eine amtliche Tageszahl nur für Kyjiw gibt es nicht. Tote sind Mindestwerte aus Medienberichten, die sich auf Behörden berufen.</p>')
+    o.append(tabelle(["Datum", "Ereignis", "Tote", "Verletzte", "Quelle"],
+                     [[datum(r["datum"]), e(r["ereignis"]), e(r["getoetet"]), e(r["verletzt"]),
+                       f'{link(r["quelle"], r["quelle_url"])}' + ("" if int(r["belege"] or 0) >= 2 else ' <span class="eine">eine Quelle</span>')]
+                      for r in kyjiw], "lg-kyjiw"))
+    if cfg.get("kyjiw_hinweis"):
+        o.append(f'<p class="hinweis">{e(cfg["kyjiw_hinweis"])}</p>')
+    o.append(stand_zeile("kyjiw", ds, datum(max(r["datum"] for r in kyjiw))))
+    o.append(so_lesen("An wie vielen Tagen der Berichtswoche Medien unter Berufung auf Behörden Tote in Kyjiw meldeten, und die Summe dieser Toten.",
+                      "Eine amtliche Tageszahl nur für Kyjiw gibt es nicht. Diese Zählung ist die nachvollziehbarste Näherung.",
+                      "Die Zahl aller Angriffe auf Kyjiw, denn Angriffe ohne Tote fehlen. Auch keine endgültigen Opferzahlen, denn spätere Korrekturen der Behörden werden nicht nachgetragen."))
+
+    # Drohnen und Raketen
+    luft = ('Grundlage sind die Meldungen der ukrainischen Luftwaffe, zusammengestellt von Petro Ivaniuk '
+            '(<a href="https://www.kaggle.com/datasets/piterfm/massive-missile-attacks-on-ukraine">Datensatz</a>, Lizenz CC BY-NC-SA 4.0), '
+            'aufbereitet von visua.no (Pavlo Krasnomovets, Norwegisches Institut für Verteidigungsstudien, Lizenz CC BY 4.0). '
+            'Quellenzeile: Luftwaffe via Petro Ivaniuk, aufbereitet von visua.no. Dieses Diagramm steht unter '
+            '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de">CC BY-NC-SA 4.0</a>.')
+    o.append('<h2 id="drohnen">Angriffsdrohnen pro Monat</h2>')
+    o.append('<p>Von Russland gestartete Langstrecken-Angriffsdrohnen gegen die ganze Ukraine, letzte 24 Monate. Gemeint sind Drohnen vom Typ Shahed einschließlich Düsenvarianten und Attrappen; Aufklärungsdrohnen und Lancet sind nicht enthalten. Säule: gestartet, Strich: nach Angabe der Luftwaffe neutralisiert.</p>')
+    o.append('<figure class="lg-fig">')
+    o.append(saeulen("dr", "Von Russland gestartete Angriffsdrohnen pro Monat", [(r["month"], int(r["Launched"])) for r in dro], zweite=[(r["month"], int(r["Neutralised"])) for r in dro]))
+    o.append(f'<figcaption>{luft} <a href="https://visua.no/en/charts/attacks-ua-drones/">Quelle und Methodik bei visua.no</a>.</figcaption>')
+    o.append('<details class="belege"><summary>Werte als Tabelle</summary>')
+    o.append(tabelle(["Monat", "Gestartet", "Neutralisiert"], [[monat(r["month"]), zahl(r["Launched"]), zahl(r["Neutralised"])] for r in dro]))
+    o.append('</details></figure>')
+    o.append(stand_zeile("drohnen", ds, monat(dro[-1]["month"])))
+    o.append(so_lesen("Von der Luftwaffe gemeldete gestartete Langstrecken-Angriffsdrohnen gegen die ganze Ukraine pro Monat, Attrappen eingeschlossen.",
+                      "Die Reihe zeigt Umfang und Trend der Fernangriffe über zwei Jahre.",
+                      "Treffer, Schäden oder Angriffe auf einzelne Städte. Die Zahl der neutralisierten Drohnen ist eine Angabe der Luftwaffe und nicht unabhängig geprüft. Die Werte sind Untergrenzen: Einzelstarts außerhalb großer Angriffe fehlen."))
+
+    o.append('<h2 id="raketen">Raketen pro Monat</h2>')
+    o.append('<p>Von Russland gestartete Raketen aller Typen gegen die ganze Ukraine laut Luftwaffenmeldungen, letzte 24 Monate. Säule: gestartet, Strich: neutralisiert.</p>')
+    o.append('<p class="kasten"><span class="marke">Bruch in der Reihe</span>Seit August 2026 nennt die Luftwaffe meist nicht mehr die Zahl gestarteter ballistischer Raketen, nur noch die abgefangenen. Der Rückgang ab August ist deshalb vor allem eine Folge der Meldepraxis.</p>')
+    o.append('<figure class="lg-fig">')
+    o.append(saeulen("rk", "Von Russland gestartete Raketen pro Monat", [(r["month"], int(r["Launched"])) for r in rak], zweite=[(r["month"], int(r["Neutralised"])) for r in rak]))
+    o.append(f'<figcaption>{luft} <a href="https://visua.no/en/charts/attacks-ua-missiles/">Quelle und Methodik bei visua.no</a>.</figcaption>')
+    o.append('<details class="belege"><summary>Werte als Tabelle</summary>')
+    o.append(tabelle(["Monat", "Gestartet", "Neutralisiert"], [[monat(r["month"]), zahl(r["Launched"]), zahl(r["Neutralised"])] for r in rak]))
+    o.append('</details></figure>')
+    o.append(stand_zeile("raketen", ds, monat(rak[-1]["month"])))
+    o.append(so_lesen("Von der Luftwaffe gemeldete gestartete Raketen aller Typen gegen die ganze Ukraine pro Monat.",
+                      "Zusammen mit der Drohnenreihe ergibt sich das Bild der Fernangriffe.",
+                      "Einen echten Rückgang ab August 2026 (siehe Bruch in der Reihe). Auch keine Treffer oder Schäden."))
+
+    # Gebiet
+    o.append('<h2 id="gebiet">Gebietsveränderung an der Front</h2>')
+    o.append('<p>Netto-Veränderung der von Russland kontrollierten Fläche pro Monat in km², letzte 24 Monate. Über null: Russland hat Gelände gewonnen; unter null: die Ukraine. Krim und die vor 2022 besetzten Gebiete sind ausgenommen.</p>')
+    o.append('<figure class="lg-fig">')
+    o.append(saeulen("gb", "Netto-Gebietsveränderung pro Monat in Quadratkilometern", [(r["month"], float(r["monthly_change_km2"])) for r in geb], einheit=" km²", plusminus=True))
+    o.append('<figcaption>Grundlage ist die Karte von <a href="https://deepstatemap.live">DeepStateMap.live</a> (ukrainisches OSINT-Projekt, also Auswertung offener Quellen; eigene Einschätzung, teils mit Angaben ukrainischer Einheiten), '
+             'aufbereitet von visua.no (Pavlo Krasnomovets), Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>. '
+             'Quellenzeile: DeepState, aufbereitet von visua.no. DeepState verzögert nach eigener Aussage Aktualisierungen bei ukrainischen Vorstößen. '
+             '<a href="https://visua.no/en/charts/deepstate-monthly-change/">Quelle und Methodik bei visua.no</a>.</figcaption>')
+    o.append('<details class="belege"><summary>Werte als Tabelle</summary>')
+    o.append(tabelle(["Monat", "Veränderung (km²)"], [[monat(r["month"]), zahl(float(r["monthly_change_km2"]), 2)] for r in geb]))
+    o.append('</details></figure>')
+    o.append(stand_zeile("gebiet", ds, monat(geb[-1]["month"])))
+    o.append(so_lesen("Die monatliche Netto-Veränderung der von Russland kontrollierten Fläche laut DeepState-Karte.",
+                      "Sie zeigt Tempo und Richtung der Frontbewegung in einer Zahl.",
+                      "Verluste, Kampfintensität oder die militärische Bedeutung eines Geländes. Wenig Fläche kann um wichtige Orte gehen. Andere Lagekarten ziehen die Front teils anders."))
+
+    # Meldungen
+    o.append('<h2 id="meldungen">Meldungen und Fachanalysen</h2>')
+    o.append('<p>Kennzeichnung: „Zitat“ ist wörtlich, „eigene Zusammenfassung“ ist eine Kurzfassung der Redaktion (mit KI-Unterstützung erstellt), „Hinweis“ heißt: nur Auszug gelesen, Inhalt nicht geprüft. Zitate des ISW stehen mit der vom ISW verlangten Quellenzeile.</p>')
+    bereiche = []
+    for r in punkte:
+        if r["bereich"] not in bereiche:
+            bereiche.append(r["bereich"])
+    for b in bereiche:
+        o.append(f'<h3>{e(b)}</h3><ul class="lg-punkte">')
+        for r in (p for p in punkte if p["bereich"] == b):
+            q = link(r["quelle"], r["quelle_url"])
+            text = e(r["text"])
+            if r["typ"].strip().lower() == "zitat":
+                text = f'<q class="lg-zitat">{text.strip("„“\"")}</q>'
+            o.append(f'<li><time>{stand_datum(r["datum"])}</time> <span class="marke">{e(r["typ"])}</span> {text} <span class="lg-quelle">{q}</span></li>')
+        o.append('</ul>')
+    o.append(stand_zeile("wochenpunkte", ds, datum(max(r["datum"] for r in punkte))))
+
+    # Soldaten
+    o.append('<h2 id="soldaten">Getötete ukrainische Soldaten: einzelne offizielle Angaben</h2>')
+    o.append('<p>Es gibt keine laufende amtliche Statistik, nur einzelne Angaben des Präsidenten. Sie gelten als zu niedrig. Aktualisierung jeweils zum 15. des Monats. '
+             f'{e(cfg.get("militaer_hinweis", ""))}</p>')
+    o.append(tabelle(["Stand", "Getötete Soldaten", "Angabe von", "Berichtet von"],
+                     [[stand_datum(r["datum"]), zahl(r["getoetete_soldaten"]), e(r["wer"]), link(r["berichtet_von"], r["quelle_url"])] for r in militaer]))
+    o.append(stand_zeile("militaer", ds, stand_datum(m_last["datum"])))
+    o.append(so_lesen("Einzelne öffentliche Angaben des ukrainischen Präsidenten zu getöteten Soldaten, mit Datum.",
+                      "Eine laufende amtliche Statistik gibt es nicht. Diese Angaben sind die einzigen offiziellen Werte.",
+                      "Einen Verlauf zwischen den Angaben oder die tatsächliche Zahl."))
+
+    # Datenstand
+    o.append('<h2 id="datenstand">Datenstand</h2>')
+    o.append(tabelle(["Reihe", "Abruf", "Nächste Prüfung", "Rhythmus"],
+                     [[e(r["titel"]), datum(r["abruf"]), f'<span class="ds-naechste" data-naechste="{e(r["naechste_pruefung"])}">{datum(r["naechste_pruefung"])}</span>', e(r["rhythmus"])] for r in ds.values()], "lg-ds"))
+    o.append('<p class="hinweis">„Überfällig“ erscheint, wenn die geplante Prüfung verstrichen ist, ohne dass das Datum fortgeschrieben wurde (Anzeige nur mit JavaScript).</p>')
+    return "\n".join(o)
+
+
+def main():
+    p = SEITE / "index.html"
+    t = p.read_text(encoding="utf-8")
+    neu, n = re.subn(r"(<!-- LAGE-START -->\n).*?(<!-- LAGE-ENDE -->)", lambda m: m.group(1) + baue() + "\n" + m.group(2), t, flags=re.S)
+    if n != 1:
+        raise SystemExit("Marker LAGE-START/LAGE-ENDE nicht genau einmal gefunden")
+    p.write_text(neu, encoding="utf-8")
+    print("index.html aktualisiert")
+
+
+if __name__ == "__main__":
+    main()

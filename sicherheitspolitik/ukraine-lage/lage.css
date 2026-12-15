@@ -1,0 +1,36 @@
+/* Seite Ukraine-Lage. Grundlayout aus ../bundeswehr/bundeswehr.css. */
+.lg-kopfzeile{font:500 14px/1.4 var(--kk-mono);color:var(--kk-grau);margin:18px 0 0}
+.lg-neu,.lg-punkte,.lg-karten,.lg-methodik,.stichworte{padding-left:20px}
+.lg-neu li,.lg-punkte li,.stichworte li{margin:0 0 10px;max-width:48em}
+.lg-quelle{font-size:13px;color:var(--kk-grau)}
+.lg-quelle::before{content:" · "}
+.lg-neu .lg-quelle::before{content:" "}
+.lg-abschnitt{font-size:13px;white-space:nowrap}
+.lg-punkte time{font:500 13px var(--kk-mono);color:var(--kk-grau);margin-right:4px}
+.lg-zitat{font-style:italic}
+.lg-fig{margin:14px 0}
+.lg-fig figcaption{font-size:13px;color:var(--kk-grau);margin-top:6px;max-width:56em}
+.lg-svg{display:block;width:100%;height:auto;max-width:760px}
+.lg-gitter{stroke:var(--kk-linie);stroke-width:1}
+.lg-null{stroke:var(--kk-tinte);stroke-width:1.2}
+.lg-ach{font:500 15px var(--kk-mono);fill:var(--kk-grau)}
+.lg-saeule{fill:var(--kk-akzent)}
+.lg-saeule.lg-neg{fill:#2E5E8C}
+.lg-saeule:hover{fill:var(--kk-tinte)}
+.lg-zweit{stroke:var(--kk-tinte);stroke-width:2}
+.datenstand{font:500 12px/1.4 var(--kk-mono);color:var(--kk-grau);margin:6px 0}
+.datenstand.ist-ueberfaellig,.ds-naechste.ist-ueberfaellig{color:#A3261B;font-weight:700}
+details.so-lesen{margin:6px 0 18px;font-size:14px}
+details.so-lesen summary{cursor:pointer;color:var(--kk-akzent-schrift,var(--kk-akzent));font-weight:600}
+details.so-lesen dl{display:grid;grid-template-columns:9em 1fr;gap:4px 12px;margin:8px 0 0}
+details.so-lesen dt{font-weight:600}
+details.so-lesen dd{margin:0}
+.lg-kyjiw td:nth-child(2){min-width:18em}
+.stichworte li.deutung{list-style:none;margin-left:-20px;padding:8px 12px;background:var(--kk-papier);border-left:4px solid var(--kk-akzent)}
+#geschichte h4{margin:18px 0 6px;font:700 15px/1.2 var(--kk-titel);text-transform:uppercase;letter-spacing:.06em}
+.lg-lizenz td:first-child{font-weight:600}
+@media (max-width:560px){
+  details.so-lesen dl{grid-template-columns:1fr}
+  details.so-lesen dd{margin-bottom:6px}
+  .lg-kyjiw td:nth-child(2){min-width:14em}
+}
