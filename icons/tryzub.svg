@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120">
+  <!-- Dreizack (Tryzub) der Ukraine: eigene, vereinfachte Zeichnung, kein offizielles Wappen -->
+  <path d="M12 8H88V70C88 92 70 105 50 113C30 105 12 92 12 70Z" fill="#0057B7" stroke="#FFD700" stroke-width="4"/>
+  <g fill="none" stroke="#FFD700" stroke-width="6" stroke-linecap="butt" stroke-linejoin="round">
+    <path d="M29 32V76Q29 88 42 88H58Q71 88 71 76V32"/>
+    <path d="M50 26V98"/>
+    <path d="M50 76Q38 74 38 54"/>
+    <path d="M50 76Q62 74 62 54"/>
+  </g>
+  <g fill="#FFD700">
+    <path d="M50 14L57 30H43Z"/>
+    <path d="M29 20L35 34H23Z"/>
+    <path d="M71 20L77 34H65Z"/>
+    <path d="M38 44L42 56H34Z"/>
+    <path d="M62 44L66 56H58Z"/>
+    <path d="M50 92L56 100L50 108L44 100Z"/>
+  </g>
+</svg>

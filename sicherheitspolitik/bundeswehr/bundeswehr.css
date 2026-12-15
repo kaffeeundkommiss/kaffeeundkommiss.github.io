@@ -192,3 +192,10 @@ ol.ablauf.daten time{display:block;font:500 13px var(--kk-mono);color:var(--kk-g
 .pz-tabnotiz{font-size:13px;color:var(--kk-grau)}
 .pz-schmal{display:none}
 @media (max-width:560px){.pz-breit{display:none}.pz-schmal{display:block}.pz-schmal .pz-ach{font-size:14px}.pz-schmal .pz-wert{font-size:14px}.pz-schmal .pz-phasen-name{font-size:14px}}
+
+/* Bereiche als Kacheln oben im Überblick (15.12.2026, vorher auf der Sicherheitspolitik-Übersicht) */
+.bw-bereiche{display:flex;flex-direction:column;gap:28px;margin:22px 0 28px}
+.bw-bereiche h2.gruppe{margin:0;padding:0;border:0}
+.bw-bereiche .projekte.zwei{grid-template-columns:1fr 1fr}
+.bw-bereiche .symbol-hinweis{margin-top:-14px}
+@media (max-width:640px){.bw-bereiche .projekte.zwei{grid-template-columns:1fr}}
