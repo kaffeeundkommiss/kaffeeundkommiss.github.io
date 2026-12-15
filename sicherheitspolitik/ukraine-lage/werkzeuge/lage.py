@@ -123,6 +123,9 @@ def tabelle(kopf, zeilen, kl=""):
     return f'<div class="tab"><table class="{kl}"><thead><tr>{th}</tr></thead><tbody>\n{tr}\n</tbody></table></div>'
 
 
+FRONTKARTE = "@@FRONTKARTE@@"
+
+
 def baue():
     cfg = json.loads((DATEN / "lage.json").read_text(encoding="utf-8"))
     ds = {r["reihe"]: r for r in lies("datenstand_abruf.csv")}
@@ -152,6 +155,13 @@ def baue():
     o.append(f'<div class="zahl"><b>{zahl(float(geb[-1]["monthly_change_km2"]))} km²</b><span>Netto-Geländegewinn Russlands im {monat(geb[-1]["month"])}, laut DeepState. <a href="#gebiet">Mehr</a></span></div>')
     o.append(f'<div class="zahl"><b>{tote_k}</b><span>Tote in Kyjiw an {tage_k} Tag{"en" if tage_k != 1 else ""} der Berichtswoche, gemeldet von Behörden. <a href="#kyjiw">Mehr</a></span></div>')
     o.append('</div>')
+
+    # Frontkarte (Inhalt setzt werkzeuge/front_karte.py zwischen die Marken; hier nur Platz und Überschrift)
+    o.append('<h2 id="frontverlauf">Frontverlauf seit 2014</h2>')
+    o.append('<p>Wie hat sich die Front seit der Annexion der Krim und dem Angriff vom 24. Februar 2022 verschoben? '
+             'Die Karte zeigt acht Zeitpunkte. Sie ersetzt die <a href="#karten">Lagekarten</a> unten nicht, sondern gibt '
+             'einen groben Überblick.</p>')
+    o.append(FRONTKARTE)
 
     # Neu seit letzter Woche
     o.append('<h2 id="neu">Neu seit letzter Woche</h2>')
@@ -285,7 +295,10 @@ def baue():
 def main():
     p = SEITE / "index.html"
     t = p.read_text(encoding="utf-8")
-    neu, n = re.subn(r"(<!-- LAGE-START -->\n).*?(<!-- LAGE-ENDE -->)", lambda m: m.group(1) + baue() + "\n" + m.group(2), t, flags=re.S)
+    # bestehende Frontkarte übernehmen, damit lage.py sie beim Neubau nicht löscht
+    fk = re.search(r"<!-- frontkarte:anfang -->.*?<!-- frontkarte:ende -->", t, flags=re.S)
+    inhalt = baue().replace(FRONTKARTE, fk.group(0) if fk else "<!-- frontkarte:anfang -->\n<!-- frontkarte:ende -->")
+    neu, n = re.subn(r"(<!-- LAGE-START -->\n).*?(<!-- LAGE-ENDE -->)", lambda m: m.group(1) + inhalt + "\n" + m.group(2), t, flags=re.S)
     if n != 1:
         raise SystemExit("Marker LAGE-START/LAGE-ENDE nicht genau einmal gefunden")
     p.write_text(neu, encoding="utf-8")
