@@ -1,0 +1,119 @@
+/* Karte „Frontverlauf seit 2014“ (werkzeuge/front_karte.py). Ablauf-, Legenden- und Chronikmuster wie
+   geschichte/einigungskriege/kriege.css, hier eigenständig, weil die Seite auf bundeswehr.css aufbaut. */
+:root{--uf-meer:#D2DFE6;--uf-ukr:#F3EFE4;--uf-nachbar:#DAD5C8;--uf-rot:#B0412E;--uf-bes:rgba(176,65,46,.42);--uf-2014:rgba(120,36,24,.38);
+  --uf-blau:#2E5E8C;--uf-schrift:#23211C;--uf-halo:rgba(255,255,255,.85)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--uf-meer:#1B252B;--uf-ukr:#3A3730;--uf-nachbar:#2A2822;--uf-rot:#E0775F;
+  --uf-bes:rgba(224,119,95,.40);--uf-2014:rgba(240,150,120,.32);--uf-blau:#79A6D6;--uf-schrift:#ECE5D6;--uf-halo:rgba(29,27,22,.85)}}
+:root[data-theme="dark"]{--uf-meer:#1B252B;--uf-ukr:#3A3730;--uf-nachbar:#2A2822;--uf-rot:#E0775F;--uf-bes:rgba(224,119,95,.40);
+  --uf-2014:rgba(240,150,120,.32);--uf-blau:#79A6D6;--uf-schrift:#ECE5D6;--uf-halo:rgba(29,27,22,.85)}
+
+/* Ablauf */
+.kk-ablauf{margin:14px 0 4px}
+.kk-ablauf[hidden]{display:none}
+.kk-ablauf-titel{margin:0 0 8px;font:700 20px/1.1 var(--kk-titel);text-transform:uppercase;letter-spacing:.03em}
+.kk-schritte{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+.kk-schritte button{display:block;text-align:left;padding:8px 11px;border:1px solid var(--kk-linie);border-radius:3px;background:var(--kk-papier);color:var(--kk-tinte);cursor:pointer;font:600 15px/1.2 var(--kk-mono)}
+.kk-schritte button .d{display:block;font:500 12.5px/1.2 var(--kk-mono);color:var(--kk-grau);margin-bottom:3px}
+.kk-schritte button .t{display:block}
+.kk-schritte button[aria-pressed="true"]{background:var(--kk-tinte);border-color:var(--kk-tinte);color:var(--kk-papier)}
+.kk-schritte button[aria-pressed="true"] .d{color:var(--kk-papier)}
+.kk-schritte button:hover{border-color:var(--kk-akzent)}
+.kk-abspiel{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:8px 0 0;font-size:14px;color:var(--kk-grau)}
+.kk-play{font:700 14px/1 var(--kk-titel);letter-spacing:.08em;text-transform:uppercase;padding:9px 14px 9px 30px;border:1px solid var(--kk-akzent);border-radius:3px;background:var(--kk-akzent);color:#fff;cursor:pointer;position:relative}
+.kk-play::before{content:"";position:absolute;left:12px;top:50%;margin-top:-6px;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff}
+.kk-play[aria-pressed="true"]::before{width:3px;height:12px;border-width:0 3px;border-color:#fff;margin-top:-6px}
+
+/* Block aus Karte und Verlauf */
+.kk-kartenblock{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:12px}
+.kk-kartenbild{background:var(--kk-papier);border:1px solid var(--kk-linie);padding:10px;position:sticky;top:10px}
+.kk-karte{display:block;width:100%;height:auto;max-height:calc(100vh - 40px)}
+
+/* Karte */
+.uf-meer{fill:var(--uf-meer)}
+.uf-nachbar{fill:var(--uf-nachbar);stroke:#8A8272;stroke-width:.6}
+.uf-ukr{fill:var(--uf-ukr);stroke:#6F6757;stroke-width:1.2}
+.uf-bes{fill:var(--uf-bes)}
+.uf-2014{fill:var(--uf-2014);stroke:none;pointer-events:none}
+.uf-vorstoss{fill:url(#uf-schraffur)}
+.uf-schr-grund{fill:var(--uf-bes);opacity:.35}
+.uf-schr-strich{stroke:var(--uf-rot);stroke-width:2.2;opacity:.7}
+.uf-kursk{fill:var(--uf-blau);fill-opacity:.45;stroke:var(--uf-blau);stroke-width:1.5}
+.uf-linie{fill:none;stroke:var(--uf-rot);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.mit-ablauf .uf-flaechen [data-s]:not(.an),.mit-ablauf .uf-linien [data-s]:not(.an),.mit-ablauf .uf-stand [data-s]:not(.an){display:none}
+.mit-ablauf .uf-flaechen .an{animation:uf-ein .7s ease-out}
+.mit-ablauf .uf-linien .an{stroke-dasharray:4000;stroke-dashoffset:4000;animation:uf-zeichnen 1.4s ease-out forwards}
+.mit-ablauf .kk-ereignisse [data-s]:not(.an){display:none}
+.mit-ablauf .kk-ereignisse .an .kk-marke{animation:uf-ein .5s ease-out}
+@keyframes uf-zeichnen{to{stroke-dashoffset:0}}
+@keyframes uf-ein{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.mit-ablauf .uf-flaechen .an,.mit-ablauf .uf-linien .an,.mit-ablauf .kk-ereignisse .an .kk-marke{animation:none;stroke-dashoffset:0;opacity:1}}
+.uf-karte text{font-family:var(--kk-text);paint-order:stroke;stroke:var(--uf-halo);stroke-width:3.5px;stroke-linejoin:round}
+.uf-karte .kk-landschaft text{font-style:italic;font-size:22px;text-anchor:middle;fill:#5A4E3A;letter-spacing:.08em}
+.uf-karte .kk-landschaft text.meer{fill:#3D6A8C;font-style:normal;text-transform:uppercase;letter-spacing:.2em;font-size:22px}
+.uf-karte .kk-landschaft text.meer.klein{font-size:18px;letter-spacing:.12em}
+.uf-karte .kk-landschaft text.land{font-style:normal;text-transform:uppercase;letter-spacing:.25em;font-size:24px;fill:#6F6757}
+.uf-karte .kk-landschaft text.ukr{font-size:32px;fill:#4A4436}
+.uf-karte .kk-landschaft text.gebiet{font-size:21px}
+.uf-karte .ek-orte circle{fill:var(--uf-schrift);stroke:var(--uf-halo);stroke-width:1.5}
+.uf-karte .ek-orte text{font-size:22px;fill:var(--uf-schrift)}
+.uf-karte .ek-orte text.haupt{font-weight:700;font-size:26px}
+.uf-karte .ek-orte text.klein{font-size:19px}
+.uf-stand text{text-anchor:end;fill:var(--uf-schrift)}
+.uf-stand .uf-stand-d{font:700 42px var(--kk-titel);text-transform:uppercase;letter-spacing:.03em}
+.uf-stand .uf-stand-t{font:500 24px var(--kk-mono);fill:var(--uf-rot)}
+.kk-ereignisse line{stroke:var(--uf-schrift);stroke-width:1.5}
+.kk-marke circle{fill:var(--kk-papier);stroke:var(--uf-schrift);stroke-width:2}
+.kk-marke text{font:700 17px var(--kk-mono);text-anchor:middle;fill:var(--uf-schrift);stroke:none}
+.kk-marke.fall circle{fill:var(--uf-rot);stroke:var(--kk-papier)}
+.kk-marke.fall text{fill:#fff}
+.kk-marke.befreit circle{fill:var(--uf-blau);stroke:var(--kk-papier)}
+.kk-marke.befreit text{fill:#fff}
+.kk-marke.umk circle{fill:var(--kk-papier);stroke:var(--uf-rot);stroke-width:3;stroke-dasharray:4 3}
+.kk-ereignisse a:hover circle,.kk-ereignisse a:focus-visible circle{stroke:var(--kk-akzent);stroke-width:3.5}
+.kk-massstab path{fill:none;stroke:var(--uf-schrift);stroke-width:2}
+.kk-massstab text{font:500 18px var(--kk-mono);fill:var(--uf-schrift)}
+
+/* Legende und Hinweise */
+.kk-legende{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.kk-legende li{display:flex;align-items:flex-start;gap:6px;max-width:100%}
+.kk-legende .feld{flex:none;width:16px;height:16px;margin-top:2px;border:1px solid var(--kk-linie)}
+.kk-legende .uf-f-bes{background:var(--uf-bes)}
+.kk-legende .uf-f-2014{background:linear-gradient(var(--uf-2014),var(--uf-2014)),var(--uf-bes)}
+.kk-legende .uf-f-vorstoss{background:repeating-linear-gradient(45deg,var(--uf-rot) 0 2px,transparent 2px 6px)}
+.kk-legende .uf-f-kursk{background:var(--uf-blau);opacity:.6}
+.kk-legende .sym{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--uf-schrift);background:var(--kk-papier);font:700 11px/16px var(--kk-mono);text-align:center}
+.kk-legende .sym.fall{background:var(--uf-rot);border-color:var(--uf-rot);color:#fff}
+.kk-legende .sym.befreit{background:var(--uf-blau);border-color:var(--uf-blau);color:#fff}
+.kk-legende .sym.umk{border:2px dashed var(--uf-rot)}
+.kk-kartenbild .hinweise p{font-size:13px;color:var(--kk-grau);margin:8px 0 0}
+
+/* Verlauf */
+.kk-verlauf h3{margin-top:0}
+.kk-chronik{list-style:none;margin:0;padding:0}
+.kk-chronik li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--kk-linie);scroll-margin-top:12px}
+.kk-chronik li[hidden]{display:none}
+.kk-chronik li:target{background:var(--kk-akzent-hell);outline:2px solid var(--kk-akzent);outline-offset:2px}
+.kk-chronik .nr{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--kk-tinte);font:700 13px/24px var(--kk-mono);text-align:center;background:var(--kk-papier)}
+.kk-chronik li.fall .nr{background:var(--uf-rot);border-color:var(--uf-rot);color:#fff}
+.kk-chronik li.befreit .nr{background:var(--uf-blau);border-color:var(--uf-blau);color:#fff}
+.kk-chronik li.umk .nr{border:2px dashed var(--uf-rot)}
+.kk-chronik li.ohne .nr{border-style:dotted;color:var(--kk-grau)}
+.kk-chronik .datum{display:block;color:var(--kk-grau);font-size:14px}
+.kk-chronik strong{display:block;font:700 18px/1.15 var(--kk-titel);text-transform:uppercase;letter-spacing:.03em;margin:2px 0 4px}
+.kk-chronik p{margin:0;font-size:15px}
+.kk-chronik li.uf-bilanz strong{font-size:16px}
+
+@media (max-width:900px){.kk-kartenblock{grid-template-columns:1fr}.kk-kartenbild{position:static}.kk-karte{max-height:none}}
+@media (max-width:600px){
+  .kk-schritte{grid-template-columns:1fr 1fr}.kk-schritte button{font-size:14px}
+  .kk-kartenbild{padding:6px;margin:0 -8px}
+  .uf-karte .ek-orte text{font-size:32px;stroke-width:6px}
+  .uf-karte .ek-orte text.haupt{font-size:38px}
+  .uf-karte .ek-orte text.klein,.uf-karte .kk-landschaft text.klein,.uf-karte .kk-landschaft text.gebiet{display:none}
+  .uf-karte .kk-landschaft text{font-size:30px;stroke-width:6px}
+  .uf-karte .kk-landschaft text.ukr{font-size:40px}
+  .uf-stand .uf-stand-d{font-size:50px}.uf-stand .uf-stand-t{font-size:30px}
+  .uf-linie{stroke-width:5}
+  .kk-ereignisse .kk-inhalt{transform:scale(1.4)}
+  .kk-massstab text{font-size:28px}
+}
