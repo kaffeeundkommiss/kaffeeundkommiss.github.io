@@ -34,3 +34,12 @@ details.so-lesen dd{margin:0}
   details.so-lesen dd{margin-bottom:6px}
   .lg-kyjiw td:nth-child(2){min-width:14em}
 }
+
+/* Porträts im historischen Überblick (15.12.2026). Startwerte: Bild 120 × 160 px, Bildunterschrift 13 px. */
+.personen{display:flex;flex-wrap:wrap;gap:12px 20px;margin:8px 0 14px}
+figure.person{display:flex;gap:10px;align-items:flex-start;margin:0;max-width:330px}
+figure.person img{flex:none;width:96px;height:128px;object-fit:cover;object-position:50% 20%;border:1px solid var(--kk-linie);background:var(--kk-papier)}
+figure.person figcaption{font-size:13px;line-height:1.45;color:var(--kk-grau)}
+figure.person figcaption b{display:block;color:var(--kk-tinte);font-size:14px}
+figure.person .bildnachweis{display:block;margin-top:4px;font-size:11px}
+figure.person .bildnachweis a,figure.person figcaption .q a{color:var(--kk-grau)}
