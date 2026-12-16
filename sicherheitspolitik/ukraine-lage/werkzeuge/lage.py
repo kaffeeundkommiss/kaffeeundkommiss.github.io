@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Baut den Teil „Lage der Woche“ der Seite sicherheitspolitik/ukraine-lage/ aus den CSV-Dateien in daten/.
 
-Ergebnis: Kopfzeile, Kennzahlen, Tabellen und Inline-SVG-Säulendiagramme zwischen
-<!-- LAGE-START --> und <!-- LAGE-ENDE --> in index.html. Alles ist ohne JavaScript lesbar;
-lage.js ergänzt nur die Anzeige „überfällig“ beim Datenstand.
+Ergebnis: Kopfzeile, Kennzahlen, Tabellen und Inline-SVG-Säulendiagramme in index.html, verteilt auf die
+Reiter der Seite (Gliederung nach Vorschlag D, 16.12.2026). Jeder Reiter hat einen eigenen Block zwischen
+<!-- LAGE-START name --> und <!-- LAGE-ENDE name -->, name = ueberblick, front, luftkrieg, opfer, meldungen,
+datenstand (siehe BLOECKE). Alles außerhalb der Blöcke (Reiterleiste, Wegweiser, Lagekarten, Methodik,
+Geschichte, Quellen) ist von Hand gepflegt und bleibt beim Neubau unverändert. Alles ist ohne JavaScript
+lesbar; lage.js ergänzt nur die Anzeige „überfällig“ beim Datenstand.
 
 Aufruf im Repo-Wurzelverzeichnis:  python3 sicherheitspolitik/ukraine-lage/werkzeuge/lage.py
 
@@ -125,6 +128,29 @@ def tabelle(kopf, zeilen, kl=""):
 
 FRONTKARTE = "@@FRONTKARTE@@"
 
+# Reiter-Blöcke in der Reihenfolge der Seite. Die Frontkarte steht laut Jan (15.12. und 16.12.2026) im Überblick.
+BLOECKE = ["ueberblick", "front", "luftkrieg", "opfer", "meldungen", "datenstand"]
+# Kapitelliste am Anfang eines Reiters (nav.inhalt): (Anker, Text). Von Hand gepflegte Abschnitte nach dem Block
+# stehen hier mit, damit die Liste vollständig ist. Der Überblick hat keine Kapitelliste.
+KAPITEL = {
+    "front": [("gebiet", "Gebietsveränderung pro Monat"), ("karten", "Lagekarten")],
+    "luftkrieg": [("kyjiw", "Kyjiw in der Berichtswoche"), ("drohnen", "Angriffsdrohnen pro Monat"), ("raketen", "Raketen pro Monat")],
+    "opfer": [("zivil", "Zivile Opfer"), ("soldaten", "Getötete ukrainische Soldaten")],
+    "datenstand": [("datenstand", "Datenstand"), ("methodik", "Methodik und Grenzen")],
+}
+
+
+def kapitelliste(eintraege):
+    a = "".join(f'<a href="#{e(i)}">{e(t)}</a>' for i, t in eintraege)
+    return f'<nav class="inhalt" aria-label="Kapitel in diesem Reiter">{a}</nav>'
+
+
+def anker(text):
+    s = text.lower()
+    for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
+        s = s.replace(a, b)
+    return "m-" + (re.sub(r"[^a-z0-9]+", "-", s).strip("-") or "bereich")
+
 
 def baue():
     cfg = json.loads((DATEN / "lage.json").read_text(encoding="utf-8"))
@@ -137,7 +163,10 @@ def baue():
     dro = lies("visua_drohnen_monat.csv")[-24:]
     rak = lies("visua_raketen_monat.csv")[-24:]
     geb = lies("visua_gebiet_monat.csv")[-24:]
-    o = []
+    bl = {b: [] for b in BLOECKE}
+    for b, k in KAPITEL.items():
+        bl[b].append(kapitelliste(k))
+    o = bl["ueberblick"]
 
     # Kopfzeile
     o.append(f'<p class="lg-kopfzeile">Berichtswoche {e(cfg["berichtswoche"])} · Stand {datum(cfg["stand"])} · '
@@ -159,7 +188,7 @@ def baue():
     # Frontkarte (Inhalt setzt werkzeuge/front_karte.py zwischen die Marken; hier nur Platz und Überschrift)
     o.append('<h2 id="frontverlauf">Frontverlauf seit 2014</h2>')
     o.append('<p>Wie hat sich die Front seit der Annexion der Krim und dem Angriff vom 24. Februar 2022 verschoben? '
-             'Die Karte zeigt acht Zeitpunkte. Sie ersetzt die <a href="#karten">Lagekarten</a> unten nicht, sondern gibt '
+             'Die Karte zeigt acht Zeitpunkte. Sie ersetzt die <a href="#karten">Lagekarten</a> im Reiter Front nicht, sondern gibt '
              'einen groben Überblick.</p>')
     o.append(FRONTKARTE)
 
@@ -173,6 +202,7 @@ def baue():
     o.append('</ul>')
 
     # Zivile Opfer
+    o = bl["opfer"]
     o.append('<h2 id="zivil">Zivile Opfer</h2>')
     o.append(f'<p>Von der UN-Menschenrechtsmission in der Ukraine (HRMMU) verifizierte getötete Zivilisten pro Monat, {z1["monat"][:4]}. '
              f'Alle Monate stehen so, wie sie der neueste Bericht angibt ({e(cfg["zivil_bericht"])}); frühere Monate werden dort meist nach oben korrigiert. '
@@ -191,6 +221,7 @@ def baue():
                       "Die tatsächliche Gesamtzahl. Nicht verifizierte Fälle fehlen, besonders aus den von Russland besetzten Gebieten. Ein niedriger letzter Monat kann auch an noch fehlenden Verifizierungen liegen."))
 
     # Kyjiw
+    o = bl["luftkrieg"]
     o.append('<h2 id="kyjiw">Kyjiw: Angriffe mit Toten in der Berichtswoche</h2>')
     o.append(f'<p>Behörden und Medien meldeten an {tage_k} Tag{"en" if tage_k != 1 else ""} der Berichtswoche Tote in Kyjiw, insgesamt mindestens {tote_k}. '
              'Näherung: Eine amtliche Tageszahl nur für Kyjiw gibt es nicht. Tote sind Mindestwerte aus Medienberichten, die sich auf Behörden berufen.</p>')
@@ -239,6 +270,7 @@ def baue():
                       "Einen echten Rückgang ab August 2026 (siehe Bruch in der Reihe). Auch keine Treffer oder Schäden."))
 
     # Gebiet
+    o = bl["front"]
     o.append('<h2 id="gebiet">Gebietsveränderung an der Front</h2>')
     o.append('<p>Netto-Veränderung der von Russland kontrollierten Fläche pro Monat in km², letzte 24 Monate. Über null: Russland hat Gelände gewonnen; unter null: die Ukraine. Krim und die vor 2022 besetzten Gebiete sind ausgenommen.</p>')
     o.append('<figure class="lg-fig">')
@@ -256,14 +288,16 @@ def baue():
                       "Verluste, Kampfintensität oder die militärische Bedeutung eines Geländes. Wenig Fläche kann um wichtige Orte gehen. Andere Lagekarten ziehen die Front teils anders."))
 
     # Meldungen
+    o = bl["meldungen"]
     o.append('<h2 id="meldungen">Meldungen und Fachanalysen</h2>')
     o.append('<p>Kennzeichnung: „Zitat“ ist wörtlich, „eigene Zusammenfassung“ ist eine Kurzfassung der Redaktion (mit KI-Unterstützung erstellt), „Hinweis“ heißt: nur Auszug gelesen, Inhalt nicht geprüft. Zitate des ISW stehen mit der vom ISW verlangten Quellenzeile.</p>')
     bereiche = []
     for r in punkte:
         if r["bereich"] not in bereiche:
             bereiche.append(r["bereich"])
+    o.insert(0, kapitelliste([(anker(b), b) for b in bereiche]))
     for b in bereiche:
-        o.append(f'<h3>{e(b)}</h3><ul class="lg-punkte">')
+        o.append(f'<h3 id="{anker(b)}">{e(b)}</h3><ul class="lg-punkte">')
         for r in (p for p in punkte if p["bereich"] == b):
             q = link(r["quelle"], r["quelle_url"])
             text = e(r["text"])
@@ -274,6 +308,7 @@ def baue():
     o.append(stand_zeile("wochenpunkte", ds, datum(max(r["datum"] for r in punkte))))
 
     # Soldaten
+    o = bl["opfer"]
     o.append('<h2 id="soldaten">Getötete ukrainische Soldaten: einzelne offizielle Angaben</h2>')
     o.append('<p>Es gibt keine laufende amtliche Statistik, nur einzelne Angaben des Präsidenten. Sie gelten als zu niedrig. Aktualisierung jeweils zum 15. des Monats. '
              f'{e(cfg.get("militaer_hinweis", ""))}</p>')
@@ -285,11 +320,12 @@ def baue():
                       "Einen Verlauf zwischen den Angaben oder die tatsächliche Zahl."))
 
     # Datenstand
+    o = bl["datenstand"]
     o.append('<h2 id="datenstand">Datenstand</h2>')
     o.append(tabelle(["Reihe", "Abruf", "Nächste Prüfung", "Rhythmus"],
                      [[e(r["titel"]), datum(r["abruf"]), f'<span class="ds-naechste" data-naechste="{e(r["naechste_pruefung"])}">{datum(r["naechste_pruefung"])}</span>', e(r["rhythmus"])] for r in ds.values()], "lg-ds"))
     o.append('<p class="hinweis">„Überfällig“ erscheint, wenn die geplante Prüfung verstrichen ist, ohne dass das Datum fortgeschrieben wurde (Anzeige nur mit JavaScript).</p>')
-    return "\n".join(o)
+    return {b: "\n".join(v) for b, v in bl.items()}
 
 
 def main():
@@ -297,11 +333,16 @@ def main():
     t = p.read_text(encoding="utf-8")
     # bestehende Frontkarte übernehmen, damit lage.py sie beim Neubau nicht löscht
     fk = re.search(r"<!-- frontkarte:anfang -->.*?<!-- frontkarte:ende -->", t, flags=re.S)
-    inhalt = baue().replace(FRONTKARTE, fk.group(0) if fk else "<!-- frontkarte:anfang -->\n<!-- frontkarte:ende -->")
-    neu, n = re.subn(r"(<!-- LAGE-START -->\n).*?(<!-- LAGE-ENDE -->)", lambda m: m.group(1) + inhalt + "\n" + m.group(2), t, flags=re.S)
-    if n != 1:
-        raise SystemExit("Marker LAGE-START/LAGE-ENDE nicht genau einmal gefunden")
-    p.write_text(neu, encoding="utf-8")
+    fk = fk.group(0) if fk else "<!-- frontkarte:anfang -->\n<!-- frontkarte:ende -->"
+    for name, inhalt in baue().items():
+        inhalt = inhalt.replace(FRONTKARTE, fk)
+        t, n = re.subn(rf"(<!-- LAGE-START {name} -->\n).*?(<!-- LAGE-ENDE {name} -->)",
+                       lambda m: m.group(1) + inhalt + "\n" + m.group(2), t, flags=re.S)
+        if n != 1:
+            raise SystemExit(f"Marken LAGE-START/LAGE-ENDE {name} nicht genau einmal gefunden")
+    if t.count("<!-- frontkarte:anfang -->") != 1:
+        raise SystemExit("Frontkarte nicht genau einmal auf der Seite")
+    p.write_text(t, encoding="utf-8")
     print("index.html aktualisiert")
 
 
