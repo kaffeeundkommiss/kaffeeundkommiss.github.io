@@ -4,7 +4,7 @@
 Ergebnis: Kopfzeile, Kennzahlen, Tabellen und Inline-SVG-Säulendiagramme in index.html, verteilt auf die
 Reiter der Seite (Gliederung nach Vorschlag D, 16.12.2026). Jeder Reiter hat einen eigenen Block zwischen
 <!-- LAGE-START name --> und <!-- LAGE-ENDE name -->, name = ueberblick, front, luftkrieg, opfer, meldungen,
-datenstand (siehe BLOECKE). Alles außerhalb der Blöcke (Reiterleiste, Wegweiser, Lagekarten, Methodik,
+datenstand, dazu neu und kopf im Überblick (siehe BLOECKE). Alles außerhalb der Blöcke (Reiterleiste, Wegweiser, Lagekarten, Methodik,
 Geschichte, Quellen) ist von Hand gepflegt und bleibt beim Neubau unverändert. Alles ist ohne JavaScript
 lesbar; lage.js ergänzt nur die Anzeige „überfällig“ beim Datenstand.
 
@@ -129,7 +129,9 @@ def tabelle(kopf, zeilen, kl=""):
 FRONTKARTE = "@@FRONTKARTE@@"
 
 # Reiter-Blöcke in der Reihenfolge der Seite. Die Frontkarte steht laut Jan (15.12. und 16.12.2026) im Überblick.
-BLOECKE = ["ueberblick", "front", "luftkrieg", "opfer", "meldungen", "datenstand"]
+# „neu“ ist der Kasten „Neu seit letzter Woche“ rechts neben der Einleitung (Vorschlag A, Jan 16.12.2026),
+# „kopf“ die Kopfzeile unter der Einleitung.
+BLOECKE = ["neu", "kopf", "ueberblick", "front", "luftkrieg", "opfer", "meldungen", "datenstand"]
 # Kapitelliste am Anfang eines Reiters (nav.inhalt): (Anker, Text). Von Hand gepflegte Abschnitte nach dem Block
 # stehen hier mit, damit die Liste vollständig ist. Der Überblick hat keine Kapitelliste.
 KAPITEL = {
@@ -166,13 +168,14 @@ def baue():
     bl = {b: [] for b in BLOECKE}
     for b, k in KAPITEL.items():
         bl[b].append(kapitelliste(k))
-    o = bl["ueberblick"]
+    o = bl["kopf"]
 
     # Kopfzeile
     o.append(f'<p class="lg-kopfzeile">Berichtswoche {e(cfg["berichtswoche"])} · Stand {datum(cfg["stand"])} · '
              f'neu jeden Dienstag, nächste Ausgabe {datum(cfg["naechste_ausgabe"])}</p>')
 
     # Kennzahlen
+    o = bl["ueberblick"]
     z1, z0 = zivil[-1], zivil[-2]
     diff = round((int(z1["getoetet"]) - int(z0["getoetet"])) / int(z0["getoetet"]) * 100)
     tote_k = sum(int(r["getoetet"]) for r in kyjiw)
@@ -192,9 +195,12 @@ def baue():
              'einen groben Überblick.</p>')
     o.append(FRONTKARTE)
 
-    # Neu seit letzter Woche
-    o.append('<h2 id="neu">Neu seit letzter Woche</h2>')
-    o.append('<p>Was sich gegenüber der Vorwoche geändert hat, mit Verweis auf den Abschnitt.</p><ul class="lg-neu">')
+    # Neu seit letzter Woche: Kasten rechts neben der Einleitung, auf dem Handy direkt unter den Reitern.
+    # Ohne „Link kopieren“ (data-lt="aus"), Anker #neu bleibt.
+    o = bl["neu"]
+    o.append(f'<h2 id="neu" class="neu-kopf" data-lt="aus">Neu seit letzter Woche'
+             f'<small>Berichtswoche {e(cfg["berichtswoche"])} · Stand {datum(cfg["stand"])}</small></h2>')
+    o.append('<ul class="lg-neu">')
     for r in neu:
         ziel = ANKER.get(r["anker"], "")
         weiter = f' <a class="lg-abschnitt" href="#{ziel}">zum Abschnitt</a>' if ziel else ""
