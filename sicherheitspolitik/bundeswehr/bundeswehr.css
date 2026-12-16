@@ -199,3 +199,6 @@ ol.ablauf.daten time{display:block;font:500 13px var(--kk-mono);color:var(--kk-g
 .bw-bereiche .projekte.zwei{grid-template-columns:1fr 1fr}
 .bw-bereiche .symbol-hinweis{margin-top:-14px}
 @media (max-width:640px){.bw-bereiche .projekte.zwei{grid-template-columns:1fr}}
+/* Wegweiser in die Reiter Geschichte, Geld und Personal, Parlament (16.12.2026) */
+.weiterliste.drei{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.reiter-teil > nav.inhalt:first-child{margin-top:4px}
