@@ -43,3 +43,6 @@ figure.person figcaption{font-size:13px;line-height:1.45;color:var(--kk-grau)}
 figure.person figcaption b{display:block;color:var(--kk-tinte);font-size:14px}
 figure.person .bildnachweis{display:block;margin-top:4px;font-size:11px}
 figure.person .bildnachweis a,figure.person figcaption .q a{color:var(--kk-grau)}
+
+/* Wegweiser-Karten im Überblick (Reiter nach Vorschlag D, 16.12.2026): ohne Symbol, Titel oben bündig. */
+#lage .weiter{align-items:flex-start}
