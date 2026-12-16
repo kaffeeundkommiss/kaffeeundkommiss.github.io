@@ -46,3 +46,22 @@ figure.person .bildnachweis a,figure.person figcaption .q a{color:var(--kk-grau)
 
 /* Wegweiser-Karten im Überblick (Reiter nach Vorschlag D, 16.12.2026): ohne Symbol, Titel oben bündig. */
 #lage .weiter{align-items:flex-start}
+
+/* Kasten „Neu seit letzter Woche“ rechts neben der Einleitung (Vorschlag A, 16.12.2026).
+   Farben wie die Ukraine-Kachel der Sipo-Übersicht (style.css .kk-ukraine). Startwerte: Spalte 380 px, Umbruch bei 900 px. */
+.neu-raster{display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:28px;align-items:start;margin-top:8px}
+.neu-raster>.neu-kasten{grid-column:2;grid-row:1}
+.neu-raster>.neu-links{grid-column:1;grid-row:1}
+.neu-raster .lead{margin-top:0}
+.neu-kasten{background:var(--kk-papier);border:2px solid #0057B7;font-size:15px}
+.neu-kasten .neu-kopf{margin:0;padding:10px 14px 9px;background:#0057B7;color:#fff;border:0;border-bottom:5px solid #FFD700;font:700 20px/1.1 var(--kk-titel);text-transform:uppercase;letter-spacing:.04em}
+.neu-kasten .neu-kopf::before,.neu-kasten .neu-kopf::after{display:none}
+.neu-kasten .neu-kopf small{display:block;margin-top:3px;font:500 12px/1.3 var(--kk-mono);letter-spacing:.04em;text-transform:none;color:#FFE866}
+.neu-kasten .lg-neu{margin:0;padding:12px 14px 4px 30px}
+.neu-kasten .lg-neu li{margin:0 0 10px}
+.neu-kasten .lg-quelle,.neu-kasten .lg-abschnitt{font-size:12px}
+@media (max-width:900px){
+  .neu-raster{grid-template-columns:1fr}
+  .neu-raster>.neu-kasten,.neu-raster>.neu-links{grid-column:1;grid-row:auto}
+  .neu-kasten{margin-bottom:20px}
+}
