@@ -60,7 +60,9 @@ GASKRIEG = dict(titel="Gaskrieg 1914–1918", href="gaskrieg/", icon="gasmaske",
                 text="Am 22. April 1915 setzte das deutsche Heer bei Ypern zum ersten Mal tödliches Gas ein. Die Seite "
                      "zeigt die deutschen Kampfstoffe von Chlor bis Gelbkreuz, ihre Wirkung und die Folgen.",
                 hinweis="Mit Tabelle der Kampfstoffe und Lesarten",
-                bild=("geschichte/erster-weltkrieg/bilder/kacheln/gaskrieg.jpg", "40% 35%"))
+                bild=("geschichte/erster-weltkrieg/bilder/kacheln/gaskrieg.jpg", "40% 35%"),
+                # KI-Clip (Jan, 17.12.2026), Ziel: Kopfbild landkrieg/gaskrieg/index.html (gleicher Name)
+                video=("geschichte/erster-weltkrieg/bilder/kacheln/gaskrieg", "kachel-gaskrieg"))
 RICHTHOFEN = dict(titel="Der „Rote Baron“ und sein Jagdgeschwader 1916–1918", href=SITE + "erster-Weltkrieg/", icon="luftkrieg",
                   text="Manfred von Richthofen gilt als erfolgreichster Jagdflieger des Krieges. Eine Karte zeigt, wo seine "
                        "Einheit an der Westfront lag; dazu Seiten zu einzelnen Ereignissen bis zu seinem Tod 1918.",
@@ -166,7 +168,7 @@ KI_HINWEIS_WK_KR = ("Bilder der drei Kacheln: KI-generierte Illustrationen, kein
 KI_HINWEIS_LAND = ("Bilder der Kacheln Ernst Jünger, Walter Flex an der Ostfront, Bullecourt und Gaskrieg: KI-generierte "
                    "Illustrationen, keine historischen Aufnahmen. Uniformen, Ausrüstung, Panzer und Gelände sind nicht "
                    "quellengeprüft und in Einzelheiten nicht historisch genau. Die Bilder zeigen keine bestimmten Personen "
-                   "und keinen bestimmten Ort. Die Kacheln Ernst Jünger, Walter Flex und Bullecourt spielen beim Antippen kurz einen "
+                   "und keinen bestimmten Ort. Alle vier Kacheln spielen beim Antippen kurz einen "
                    "KI-generierten Clip ohne Ton ab, der aus ihrem Bild entstanden ist.")
 KI_HINWEIS_UEBERSEE = ("Bilder der Kacheln Kolonien und Tsingtau 1914: KI-generierte Illustrationen, keine historischen Fotos. "
                        "Kleidung, Uniformen, Waffen, Gebäude und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch "

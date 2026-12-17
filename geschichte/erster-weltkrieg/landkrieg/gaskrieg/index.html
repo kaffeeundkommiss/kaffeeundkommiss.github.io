@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="../../../einigungskriege/kriege.css">
 <link rel="stylesheet" href="../../../reiter.css">
 <link rel="stylesheet" href="gaskrieg.css">
+<style>/* Ziel der Überblendung von einer Kachel mit Clip (geschichte/kachel-video.js), Startwerte .6 s / .35 s */@view-transition{navigation:auto}::view-transition-group(kachel-gaskrieg){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(kachel-gaskrieg),::view-transition-new(kachel-gaskrieg){height:100%;object-fit:cover;overflow:clip}::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}@media (prefers-reduced-motion: reduce){@view-transition{navigation:none}}</style>
 </head>
 <body class="kk-b-gesch kk-breit">
 <!-- Seite von Hand gepflegt, ohne Karte. -->
@@ -52,7 +53,7 @@
 
 <main>
 <header class="seitenkopf">
-<figure class="kopfbild"><div class="kopfbild-rahmen"><img src="../../bilder/kacheln/gaskrieg.jpg" alt="KI-generierte Illustration: Soldaten mit Stahlhelm und Gasmaske kauern in einem Schützengraben, hinter Stacheldraht zieht eine gelbgrüne Gaswolke heran" style="object-position:40% 35%" width="1400" height="788"><span class="ki">KI-Bild</span></div>
+<figure class="kopfbild"><div class="kopfbild-rahmen" style="view-transition-name:kachel-gaskrieg"><img src="../../bilder/kacheln/gaskrieg.jpg" alt="KI-generierte Illustration: Soldaten mit Stahlhelm und Gasmaske kauern in einem Schützengraben, hinter Stacheldraht zieht eine gelbgrüne Gaswolke heran" style="object-position:40% 35%" width="1400" height="788"><span class="ki">KI-Bild</span></div>
 <figcaption>KI-generierte Illustration, kein historisches Foto. Sie stellt einen Gasangriff an der Front sinnbildlich dar; Helme, Gasmasken, Uniformen und Graben sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Das Bild zeigt keine bestimmten Personen und keinen bestimmten Ort.</figcaption></figure>
 <div class="kicker">Erster Weltkrieg · Landkrieg · Gaskrieg 1914 bis 1918</div>
 <h1>Gaskrieg 1914–1918</h1>
