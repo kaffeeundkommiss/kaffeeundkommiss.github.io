@@ -1,0 +1,12 @@
+/* Seitenübergang Kachel -> Kopfbild (View Transitions API, seitenübergreifend), ab 17.12.2026.
+   Laden: Seiten mit Kachel-Video (gliederung.py, automatisch). Zielseiten setzen die Regeln besser inline in den
+   <head> (bullecourt/werkzeuge/bau.py, UEBERGANG_CSS): eine externe Datei griff dort im Test nicht zuverlässig.
+   Die Kriegsseiten 1864 haben dieselben Regeln in einigungskriege/kriege.css.
+   Auf der Kachelseite lässt geschichte/kachel-video.js den Übergang nur nach dem Kachel-Clip zu.
+   Ohne Unterstützung (z. B. Firefox) normaler Seitenwechsel.
+   Startwerte zum Anpassen: .6 s Morphing, .35 s Überblendung des Rests. Neue Kachel: Namen unten ergänzen. */
+@view-transition{navigation:auto}
+::view-transition-group(kachel-bullecourt){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(kachel-bullecourt),::view-transition-new(kachel-bullecourt){height:100%;object-fit:cover;overflow:clip}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+@media (prefers-reduced-motion: reduce){@view-transition{navigation:none}}

@@ -44,7 +44,9 @@ BULLECOURT = dict(titel="Bullecourt 1917: ein Panzerangriff in Nordfrankreich", 
                   text="Australische und britische Truppen griffen 1917 bei Bullecourt eine deutsche Verteidigungsstellung "
                        "an. Beim ersten Angriff sollten zwölf Panzer die fehlende Artillerie ersetzen; er scheiterte.",
                   hinweis="Mit Karte und Kartenablauf",
-                  bild=("geschichte/erster-weltkrieg/bilder/kacheln/bullecourt.jpg", "50% 45%"))
+                  bild=("geschichte/erster-weltkrieg/bilder/kacheln/bullecourt.jpg", "50% 45%"),
+                  # KI-Clip (Jan, 17.12.2026), Ziel: Kopfbild bullecourt/index.html (Repo bullecourt, gleicher Name)
+                  video=("geschichte/erster-weltkrieg/bilder/kacheln/bullecourt", "kachel-bullecourt"))
 OSTFRONT = dict(titel="Walter Flex an der Ostfront 1915–1917", href="ostfront/", icon="juenger",
                 text="Die Ostfront von Tannenberg 1914 bis Brest-Litowsk 1918, erzählt am Leutnant und Schriftsteller "
                      "Walter Flex. Er führte einen Zug, zuletzt eine Kompanie, und fiel 1917 auf der Insel Ösel.",
@@ -151,7 +153,8 @@ KI_HINWEIS_WK_KR = ("Bilder der drei Kacheln: KI-generierte Illustrationen, kein
 KI_HINWEIS_LAND = ("Bilder der Kacheln Ernst Jünger, Walter Flex an der Ostfront, Bullecourt und Gaskrieg: KI-generierte "
                    "Illustrationen, keine historischen Aufnahmen. Uniformen, Ausrüstung, Panzer und Gelände sind nicht "
                    "quellengeprüft und in Einzelheiten nicht historisch genau. Die Bilder zeigen keine bestimmten Personen "
-                   "und keinen bestimmten Ort.")
+                   "und keinen bestimmten Ort. Die Kachel Bullecourt spielt beim Antippen kurz einen KI-generierten Clip "
+                   "ohne Ton ab, der aus ihrem Bild entstanden ist.")
 KI_HINWEIS_UEBERSEE = ("Bilder der Kacheln Kolonien und Tsingtau 1914: KI-generierte Illustrationen, keine historischen Fotos. "
                        "Kleidung, Uniformen, Waffen, Gebäude und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch "
                        "genau. Die Bilder zeigen Träger und Askari, japanische Infanterie und Musiker im Gefangenenlager sinnbildlich, "
@@ -414,6 +417,10 @@ def seite(*, pfad, titel, beschreibung, kicker, h1, einleitung, name, unter, ico
     pre = "../" * tiefe
     url = SITE + pfad
     bild, alt = VORSCHAU[vorschau]
+    # Kachel-Video (17.12.2026): Übergangs-CSS und Skript nur auf Seiten mit einer Kachel mit Clip
+    mit_video = 'data-video="' in inhalt
+    video_css = f'<link rel="stylesheet" href="{pre}geschichte/kachel-video.css">\n' if mit_video else ""
+    video_js = f'<script src="{pre}geschichte/kachel-video.js" defer></script>\n' if mit_video else ""
     robots = '<meta name="robots" content="noindex">\n' if noindex else ""
     kopf = ""
     if pfadleiste:
@@ -465,7 +472,7 @@ def seite(*, pfad, titel, beschreibung, kicker, h1, einleitung, name, unter, ico
 <link rel="stylesheet" href="{SITE}schriften/schriften.css">
 <link rel="stylesheet" href="{pre}basis.css">
 <link rel="stylesheet" href="{pre}style.css">
-</head>
+{video_css}</head>
 <body class="kk-b-gesch kk-breit{' kk-einigung' if muster else ''}">
 <div class="kk-leiste"><div class="kk-in">
   <a class="kk-haus" href="{SITE}"><img src="{pre}kk-tasse.svg" alt="" width="22" height="22"><span>Kaffee und Kommiss</span></a>
@@ -484,7 +491,7 @@ def seite(*, pfad, titel, beschreibung, kicker, h1, einleitung, name, unter, ico
 <footer class="kk-fuss"><div class="kk-in">
   <p><a href="{SITE}">Kaffee und Kommiss</a>: Geschichte, Sicherheitspolitik und Politik mit Quellen. Private, nichtkommerzielle Zusammenstellung. Fehler gefunden? <a href="{SITE}kontakt/">Bitte mit Quelle melden</a>. <a href="{SITE}kontakt/#impressum">Impressum</a> · <a href="{SITE}kontakt/#datenschutz">Datenschutz</a></p>
 </div></footer>
-</body>
+{video_js}</body>
 </html>
 '''
 
