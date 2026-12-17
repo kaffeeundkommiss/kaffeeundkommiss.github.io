@@ -361,7 +361,7 @@ def baue():
 
     o.append('<h2 id="raketen">Raketen pro Monat</h2>')
     o.append('<p>Von Russland gestartete Raketen aller Typen gegen die ganze Ukraine laut Luftwaffenmeldungen, letzte 24 Monate. Die Linie zeigt gestartete Raketen; neutralisierte stehen in der Tabelle. Eine Abfangquote zeigen wir wegen des Bruchs in der Reihe nicht.</p>')
-    o.append('<p class="kasten"><span class="marke">Bruch in der Reihe</span>Seit August 2026 nennt die Luftwaffe meist nicht mehr die Zahl gestarteter ballistischer Raketen, nur noch die abgefangenen. Der Rückgang ab August ist deshalb vor allem eine Folge der Meldepraxis.</p>')
+    o.append('<p class="kasten"><span class="marke">Bruch in der Reihe</span>Seit dem 9. August 2026 nennt die Luftwaffe in ihren Tagesberichten meist keine Raketenzahlen mehr, nur noch die Typen; Monatssummen gestarteter ballistischer Raketen will sie weiter veröffentlichen. Werte ab August sind deshalb Untergrenzen, der Rückgang ist vor allem eine Folge der Meldepraxis. <a href="https://visua.no/en/charts/attacks-ua-missiles/">visua.no, Änderungsprotokoll 13.08.2026</a> · <a href="https://kyivindependent.com/ukraines-air-force-faces-backlash-as-it-stops-publishing-russian-ballistic-missile-figures">Kyiv Independent</a></p>')
     o.append('<figure class="lg-fig">')
     o.append('<div class="lg-klein-raster"><div><p class="lg-klein-titel">Gestartete Raketen pro Monat</p>'
              + linie("rk", "Von Russland gestartete Raketen pro Monat", [(r["month"], int(r["Launched"])) for r in rak]) + '</div></div>')
