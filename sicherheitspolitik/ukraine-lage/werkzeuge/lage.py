@@ -204,7 +204,7 @@ BLOECKE = ["neu", "kopf", "ueberblick", "front", "luftkrieg", "opfer", "meldunge
 # stehen hier mit, damit die Liste vollständig ist. Der Überblick hat keine Kapitelliste.
 KAPITEL = {
     "front": [("gebiet", "Gebietsveränderung pro Monat"), ("karten", "Lagekarten")],
-    "luftkrieg": [("kyjiw", "Kyjiw in der Berichtswoche"), ("drohnen", "Angriffsdrohnen pro Monat"), ("drohnen-geopolitik", "Drohnen und Geopolitik"), ("raketen", "Raketen pro Monat")],
+    "luftkrieg": [("kyjiw", "Kyjiw in der Berichtswoche"), ("drohnen", "Angriffsdrohnen pro Monat"), ("raketen", "Raketen pro Monat")],
     "opfer": [("zivil", "Zivile Opfer"), ("soldaten", "Getötete ukrainische Soldaten")],
     "datenstand": [("datenstand", "Datenstand"), ("methodik", "Methodik und Grenzen")],
 }
@@ -355,9 +355,8 @@ def baue():
     o.append(so_lesen("Von der Luftwaffe gemeldete gestartete Langstrecken-Angriffsdrohnen gegen die ganze Ukraine pro Monat, Attrappen eingeschlossen.",
                       "Die Reihe zeigt Umfang und Trend der Fernangriffe über zwei Jahre.",
                       "Treffer, Schäden oder Angriffe auf einzelne Städte. Die Zahl der neutralisierten Drohnen ist eine Angabe der Luftwaffe und nicht unabhängig geprüft. Die Werte sind Untergrenzen: Einzelstarts außerhalb großer Angriffe fehlen."))
-    # Unterkapitel zur geopolitischen Rolle der Drohnen, direkt nach der Drohnenstatistik
-    if baustein("drohnen-geopolitik"):
-        o.append(baustein("drohnen-geopolitik"))
+    # Die geopolitische Rolle der Drohnen steht im eigenen Reiter „Drohnen“ (von Hand gepflegt, außerhalb der LAGE-Blöcke)
+    o.append('<p class="hinweis">Was Drohnen seit 2022 militärisch und geopolitisch verändert haben, steht im Reiter <a href="#drohnenkrieg">Drohnen</a>.</p>')
 
     o.append('<h2 id="raketen">Raketen pro Monat</h2>')
     o.append('<p>Von Russland gestartete Raketen aller Typen gegen die ganze Ukraine laut Luftwaffenmeldungen, letzte 24 Monate. Die Linie zeigt gestartete Raketen; neutralisierte stehen in der Tabelle. Eine Abfangquote zeigen wir wegen des Bruchs in der Reihe nicht.</p>')
