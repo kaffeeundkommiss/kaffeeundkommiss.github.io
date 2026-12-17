@@ -72,7 +72,9 @@ SEESCHLACHTEN = dict(titel="Seeschlachten 1914–1916", href="seeschlachten/", i
                      text="Coronel und die Falklandinseln 1914, die Doggerbank 1915 und der Skagerrak 1916. Es führten die "
                           "Admirale Spee, Hipper und Scheer gegen Cradock, Sturdee, Beatty und Jellicoe.",
                      hinweis="Mit zwei Karten, sieben Admiralen und Lesarten",
-                     bild=("geschichte/erster-weltkrieg/bilder/kacheln/seeschlachten.jpg", "50% 55%"))
+                     bild=("geschichte/erster-weltkrieg/bilder/kacheln/seeschlachten.jpg", "50% 55%"),
+                     # KI-Clip (Jan, 17.12.2026), Ziel: Kopfbild seekrieg/seeschlachten/index.html (gleicher Name)
+                     video=("geschichte/erster-weltkrieg/bilder/kacheln/seeschlachten", "kachel-seeschlachten"))
 KOLONIEN = dict(titel="Die Kolonien 1914–1918", href="kolonien/", icon="uebersee",
                 text="Togo, Kamerun, Südwestafrika, die Südsee und Tsingtau gingen schnell verloren; in Ostafrika "
                      "kämpfte Lettow-Vorbeck bis November 1918.",
@@ -140,7 +142,8 @@ KI_HINWEIS_G = ("KI-generierte Illustrationen, keine historischen Fotos. Uniform
                 "genau. Das Bild der Einigungskriege und des Kaiserreichs ist eine Zusammenstellung aus Schlachtfeld und "
                 "Festsaal, kein realer Moment; Saal und Stadtansicht im Fenster hat die KI erzeugt. Das Maschinengewehr "
                 "und seine Lafette im Weltkriegs-Bild entsprechen keinem bestimmten Modell. Die Bilder zeigen keine "
-                "bestimmte Person und keinen bestimmten Ort.")
+                "bestimmte Person und keinen bestimmten Ort. Die Karte Erster Weltkrieg spielt beim Antippen kurz einen "
+                "KI-generierten Clip ohne Ton ab, der aus ihrem Bild entstanden ist.")
 KI_HINWEIS_LUFT = ("Titelbilder der beiden Seiten: KI-generierte Illustrationen, keine historischen Fotos. Luftschiff, "
                    "Flugzeug, Kennzeichen, Fliegerkleidung, Halle und Mast sind nicht quellengeprüft und entsprechen "
                    "keinem bestimmten Typ. Die Bilder zeigen keine bestimmte Person, auch nicht Manfred von Richthofen, "
@@ -162,7 +165,8 @@ KI_HINWEIS_UEBERSEE = ("Bilder der Kacheln Kolonien und Tsingtau 1914: KI-generi
 KI_HINWEIS_SEE = ("Bilder der Kacheln U-Boot-Krieg, Seeschlachten, Kaperfahrten und Luckner: KI-generierte Illustrationen, keine historischen "
                   "Fotos. U-Boot, Turm, Kleidung und Schiffe sind nicht quellengeprüft und entsprechen keinem bestimmten "
                   "Boot, Schiff oder Typ. Die Bilder zeigen keine bestimmten Personen, keine bestimmte Schlacht und keinen "
-                  "bestimmten Ort.")
+                  "bestimmten Ort. Die Kachel Seeschlachten spielt beim Antippen kurz einen KI-generierten Clip ohne Ton "
+                  "ab, der aus ihrem Bild entstanden ist.")
 KI_HINWEIS = ("KI-generierte Illustrationen (erstellt mit Gemini und ChatGPT), keine historischen Fotos. Uniformen, "
               "Flaggen, Schriften, Flugzeug und Schiff sind nicht quellengeprüft und zeigen keine bestimmte Person.")
 
@@ -332,14 +336,7 @@ def kachel(k, pre, gross=False):
         band = (f'<span class="band mit-bild"><img class="titelbild" src="{pre}{e(datei)}" alt="" '
                 f'style="object-position:{e(pos)}" loading="lazy"><span class="ki">KI-Bild</span>'
                 f'<img src="{pre}icons/{icon}.svg" alt="" width="40" height="40"></span>')
-    video_attr = ""
-    if k.get("video"):  # Kurzclip beim Antippen (geschichte/kachel-video.js), Standbild = Titelbild
-        vpfad, vname = k["video"]
-        band = band.replace('<span class="ki">', (
-            f'<video class="kachel-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1" '
-            f'style="object-position:{e(pos)}"><source src="{pre}{e(vpfad)}.webm" type="video/webm">'
-            f'<source src="{pre}{e(vpfad)}.mp4" type="video/mp4"></video><span class="ki">'), 1)
-        video_attr = f' data-video="{e(vname)}"'
+    band, video_attr = mit_video(k, band, pre)
     if not k.get("href"):
         return (f'      <div class="{klassen} vorbereitung">\n        {band}\n'
                 f'        <span class="rubrik">In Vorbereitung</span>\n'
@@ -352,6 +349,19 @@ def kachel(k, pre, gross=False):
             f'        <span class="hinweis">{e(k["hinweis"])}</span>\n      </a>')
 
 
+def mit_video(k, band, pre):
+    """Kurzclip beim Antippen (geschichte/kachel-video.js), Standbild = Titelbild. Gibt (band, data-video-Attribut)."""
+    if not k.get("video"):
+        return band, ""
+    vpfad, vname = k["video"]
+    pos = k["bild"][1]
+    band = band.replace('<span class="ki">', (
+        f'<video class="kachel-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1" '
+        f'style="object-position:{e(pos)}"><source src="{pre}{e(vpfad)}.webm" type="video/webm">'
+        f'<source src="{pre}{e(vpfad)}.mp4" type="video/mp4"></video><span class="ki">'), 1)
+    return band, f' data-video="{e(vname)}"'
+
+
 def karte(k, pre, themen):
     """Große Karte mit eigenen Themenlinks (Überarbeitungsplan 12/2026, AP 1.1). Der Titel ist der Link zur
     Bereichsseite; über CSS (.karte-link::after) ist die ganze Fläche klickbar. Die Themenlinks liegen darüber und sind
@@ -362,10 +372,11 @@ def karte(k, pre, themen):
     band = (f'<span class="band mit-bild"><img class="titelbild" src="{pre}{e(datei)}" alt="" '
             f'style="object-position:{e(pos)}" loading="lazy"><span class="ki">KI-Bild</span>'
             f'<img src="{pre}icons/{icon}.svg" alt="" width="40" height="40"></span>')
+    band, video_attr = mit_video(k, band, pre)
     links = "".join(f'<li><a href="{e(h)}">{e(t)}</a></li>' for t, h in themen)
     return (f'      <div class="{klassen}">\n        {band}\n'
             f'        <span class="rubrik">{e(k["rubrik"])}</span>\n'
-            f'        <a class="titel karte-link" href="{e(k["href"])}">{e(k["titel"])}</a>\n'
+            f'        <a class="titel karte-link" href="{e(k["href"])}"{video_attr}>{e(k["titel"])}</a>\n'
             f'        <span class="text">{e(k["text"])}</span>\n'
             f'        <ul class="themen-links" aria-label="Themen: {e(k["titel"])}">{links}</ul>\n      </div>')
 
@@ -567,6 +578,8 @@ def main():
              themen=[("Einigungskriege", "einigungskriege/"), ("Kaiserreich 1871–1914", "kaiserreich/")]),
         dict(rubrik="Bereich 2 von 2 · 1914–1918", titel="Erster Weltkrieg", href="erster-weltkrieg/", icon="erster-weltkrieg",
              bild=("geschichte/erster-weltkrieg/bilder/titelbild.jpg", "40% 35%"),
+             # KI-Clip (Jan, 17.12.2026); die Weltkriegs-Übersicht hat kein Kopfbild, dort nur Überblendung der Seite
+             video=("geschichte/erster-weltkrieg/bilder/titelbild", "kachel-weltkrieg"),
              text="Warum es 1914 zum Krieg kam, wie er an fünf Fronten vier Jahre lang verlief und wie er 1918 mit dem "
                   "Waffenstillstand und dem Ende der Monarchie ausging.",
              themen=[(b["titel"] if b["ordner"] != "uebersee" else "Übersee", "erster-weltkrieg/" + b["ordner"] + "/")

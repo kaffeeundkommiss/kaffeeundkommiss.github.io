@@ -34,6 +34,19 @@ class Belege:
         return re.sub(r"\{\{([^}]+)\}\}", ersetze, text)
 
 
+def uebergang_css(k):
+    """Inline-Regeln für die Überblendung von der Kachel mit Clip (nur Seiten mit Feld "uebergang")."""
+    n = k.get("uebergang")
+    if not n:
+        return ""
+    return ("<style>/* Ziel der Überblendung von einer Kachel mit Clip (geschichte/kachel-video.js), Startwerte .6 s / .35 s */"
+            "@view-transition{navigation:auto}"
+            f"::view-transition-group({n}){{animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}}"
+            f"::view-transition-old({n}),::view-transition-new({n}){{height:100%;object-fit:cover;overflow:clip}}"
+            "::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}"
+            "@media (prefers-reduced-motion: reduce){@view-transition{navigation:none}}</style>\n")
+
+
 def kopf(k, pfad_bild):
     t = f'{k["seitentitel"]} · Kaffee und Kommiss'
     url = BASIS + k["ordner"] + "/"
@@ -70,7 +83,7 @@ def kopf(k, pfad_bild):
 <link rel="stylesheet" href="../kriege.css">
 <link rel="stylesheet" href="../../reiter.css">
 <link rel="stylesheet" href="../../einklappen.css">
-</head>
+{uebergang_css(k)}</head>
 <body class="kk-b-gesch kk-einigung kk-breit">
 <!-- Erzeugt mit werkzeuge/kriegsseiten.py aus werkzeuge/kriege_daten.py, nicht von Hand ändern. -->
 <div class="kk-leiste"><div class="kk-in">

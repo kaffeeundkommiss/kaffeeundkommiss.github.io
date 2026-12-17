@@ -19,24 +19,27 @@
     location.href = z.href;
   }
 
+  // Kachel = das Element mit Bild und Clip: der Link selbst (Kachel) oder die große Karte um den Titellink
+  function kachelVon(a) { return a.closest('.projekt') || a; }
+
   function zuruecksetzen(a) {
-    var v = a.querySelector('video.kachel-video'), band = a.querySelector('.band');
-    a.classList.remove('spielt', 'laeuft');
+    var k = kachelVon(a), v = k.querySelector('video.kachel-video'), band = k.querySelector('.band');
+    k.classList.remove('spielt', 'laeuft');
     if (band) band.style.viewTransitionName = '';
     if (v) { v.pause(); try { v.currentTime = 0; } catch (e) {} }
   }
 
   var kacheln = document.querySelectorAll('a[data-video]');
   Array.prototype.forEach.call(kacheln, function (a) {
-    var v = a.querySelector('video.kachel-video'), band = a.querySelector('.band');
+    var k = kachelVon(a), v = k.querySelector('video.kachel-video'), band = k.querySelector('.band');
     if (!v || !band) return;
     function vorladen() { if (v.preload !== 'auto') { v.preload = 'auto'; v.load(); } }
-    a.addEventListener('pointerenter', function () { if (!ruhig.matches) vorladen(); });
-    a.addEventListener('touchstart', function () { if (!ruhig.matches) vorladen(); }, { passive: true });
+    k.addEventListener('pointerenter', function () { if (!ruhig.matches) vorladen(); });
+    k.addEventListener('touchstart', function () { if (!ruhig.matches) vorladen(); }, { passive: true });
     a.addEventListener('focus', function () { if (!ruhig.matches) vorladen(); });
     v.addEventListener('playing', function () {
       if (!aktiv || aktiv.a !== a) return;
-      a.classList.add('laeuft');
+      k.classList.add('laeuft');
       clearTimeout(aktiv.t2);
       aktiv.t1 = setTimeout(weiter, DAUER);
     });
@@ -48,7 +51,7 @@
       ev.preventDefault();
       vorladen();
       band.style.viewTransitionName = a.getAttribute('data-video');
-      a.classList.add('spielt');
+      k.classList.add('spielt');
       aktiv = { a: a, href: a.href };
       aktiv.t2 = setTimeout(weiter, WARTE_MAX);  // Clip lädt zu langsam: ohne Clip weiter
       var p = v.play();
