@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 80 80">
+  <!-- Symbol Drohnenkrieg (Ukraine-Lageseite, 17.12.2026): Quadrokopter von oben, schlicht, keinem bestimmten Modell nachgebildet.
+       Rahmen wie die Bereichssymbole (luftkrieg.svg), Farben wie die Ukraine-Kachel (#0057B7, #FFD700). -->
+  <circle r="38" fill="#FFFFFF" stroke="#23211C" stroke-width="3"/>
+  <circle r="32.5" fill="none" stroke="#23211C" stroke-width="1" opacity=".5"/>
+  <g stroke="#0057B7" stroke-width="4.2" stroke-linecap="round">
+    <path d="M-15,-15 L15,15"/>
+    <path d="M15,-15 L-15,15"/>
+  </g>
+  <g fill="none" stroke="#0057B7" stroke-width="1.6">
+    <circle cx="-16" cy="-16" r="9.5"/>
+    <circle cx="16" cy="-16" r="9.5"/>
+    <circle cx="-16" cy="16" r="9.5"/>
+    <circle cx="16" cy="16" r="9.5"/>
+  </g>
+  <g fill="#23211C">
+    <rect x="-24" y="-17.2" width="16" height="2.4" rx="1.2" transform="rotate(-20 -16 -16)"/>
+    <rect x="8" y="-17.2" width="16" height="2.4" rx="1.2" transform="rotate(20 16 -16)"/>
+    <rect x="-24" y="14.8" width="16" height="2.4" rx="1.2" transform="rotate(20 -16 16)"/>
+    <rect x="8" y="14.8" width="16" height="2.4" rx="1.2" transform="rotate(-20 16 16)"/>
+  </g>
+  <g fill="#0057B7">
+    <circle cx="-16" cy="-16" r="2.6"/>
+    <circle cx="16" cy="-16" r="2.6"/>
+    <circle cx="-16" cy="16" r="2.6"/>
+    <circle cx="16" cy="16" r="2.6"/>
+  </g>
+  <rect x="-8" y="-8" width="16" height="16" rx="3.5" fill="#0057B7" stroke="#FFD700" stroke-width="2"/>
+  <circle r="3" fill="#FFD700"/>
+  <path d="M-3.2,9.5 H3.2 L0,13.5 Z" fill="#23211C"/>
+</svg>

@@ -23,6 +23,9 @@ import re
 HIER = pathlib.Path(__file__).resolve().parent
 SEITE = HIER.parent
 DATEN = SEITE / "daten"
+# Von Hand gepflegte Bausteine (Fotos, Drohnenkapitel), die lage.py an festen Stellen in die Blöcke einfügt,
+# damit der Wochenlauf sie nicht löscht (17.12.2026). Fehlt eine Datei, bleibt die Stelle leer.
+BAUSTEINE = SEITE / "bausteine"
 MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August",
           "September", "Oktober", "November", "Dezember"]
 MK = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"]
@@ -136,10 +139,15 @@ BLOECKE = ["neu", "kopf", "ueberblick", "front", "luftkrieg", "opfer", "meldunge
 # stehen hier mit, damit die Liste vollständig ist. Der Überblick hat keine Kapitelliste.
 KAPITEL = {
     "front": [("gebiet", "Gebietsveränderung pro Monat"), ("karten", "Lagekarten")],
-    "luftkrieg": [("kyjiw", "Kyjiw in der Berichtswoche"), ("drohnen", "Angriffsdrohnen pro Monat"), ("raketen", "Raketen pro Monat")],
+    "luftkrieg": [("kyjiw", "Kyjiw in der Berichtswoche"), ("drohnen", "Angriffsdrohnen pro Monat"), ("drohnen-geopolitik", "Drohnen und Geopolitik"), ("raketen", "Raketen pro Monat")],
     "opfer": [("zivil", "Zivile Opfer"), ("soldaten", "Getötete ukrainische Soldaten")],
     "datenstand": [("datenstand", "Datenstand"), ("methodik", "Methodik und Grenzen")],
 }
+
+
+def baustein(name):
+    p = BAUSTEINE / f"{name}.html"
+    return p.read_text(encoding="utf-8").strip() if p.exists() else ""
 
 
 def kapitelliste(eintraege):
@@ -168,6 +176,10 @@ def baue():
     bl = {b: [] for b in BLOECKE}
     for b, k in KAPITEL.items():
         bl[b].append(kapitelliste(k))
+    # Foto oben im Reiter (bausteine/<reiter>-bild.html)
+    for b in ("front", "luftkrieg", "opfer"):
+        if baustein(f"{b}-bild"):
+            bl[b].append(baustein(f"{b}-bild"))
     o = bl["kopf"]
 
     # Kopfzeile
@@ -260,6 +272,9 @@ def baue():
     o.append(so_lesen("Von der Luftwaffe gemeldete gestartete Langstrecken-Angriffsdrohnen gegen die ganze Ukraine pro Monat, Attrappen eingeschlossen.",
                       "Die Reihe zeigt Umfang und Trend der Fernangriffe über zwei Jahre.",
                       "Treffer, Schäden oder Angriffe auf einzelne Städte. Die Zahl der neutralisierten Drohnen ist eine Angabe der Luftwaffe und nicht unabhängig geprüft. Die Werte sind Untergrenzen: Einzelstarts außerhalb großer Angriffe fehlen."))
+    # Unterkapitel zur geopolitischen Rolle der Drohnen, direkt nach der Drohnenstatistik
+    if baustein("drohnen-geopolitik"):
+        o.append(baustein("drohnen-geopolitik"))
 
     o.append('<h2 id="raketen">Raketen pro Monat</h2>')
     o.append('<p>Von Russland gestartete Raketen aller Typen gegen die ganze Ukraine laut Luftwaffenmeldungen, letzte 24 Monate. Säule: gestartet, Strich: neutralisiert.</p>')

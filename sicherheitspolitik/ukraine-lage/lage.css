@@ -65,3 +65,23 @@ figure.person .bildnachweis a,figure.person figcaption .q a{color:var(--kk-grau)
   .neu-raster>.neu-kasten,.neu-raster>.neu-links{grid-column:1;grid-row:auto}
   .neu-kasten{margin-bottom:20px}
 }
+
+/* Fotos und Drohnenkapitel (17.12.2026). Startwerte: Foto max. 760 px breit, Bildstrecke 3 Spalten ab 760 px. */
+.lg-foto{margin:14px 0 18px;max-width:620px}
+.lg-foto img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border:1px solid var(--kk-linie);background:var(--kk-papier)}
+.lg-foto figcaption{font-size:13px;line-height:1.45;color:var(--kk-grau);margin-top:6px}
+.lg-foto .bildnachweis,.bildstrecke .bildnachweis{display:block;margin-top:3px;font-size:11px}
+.lg-foto .bildnachweis a,.bildstrecke .bildnachweis a,.bildstrecke figcaption .q a{color:var(--kk-grau)}
+.geo-bilder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px}
+.geo-bilder .lg-foto{margin:6px 0 10px}
+.lg-geo{margin-top:28px;padding-top:6px;border-top:3px solid #0057B7}
+.lg-geo h2{display:flex;align-items:center;gap:12px}
+.lg-symbol{flex:none;width:44px;height:44px}
+.bildstrecke{list-style:none;margin:10px 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px}
+.bildstrecke li{margin:0}
+.bildstrecke figure{margin:0}
+.bildstrecke img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border:1px solid var(--kk-linie);background:var(--kk-papier)}
+.bildstrecke figcaption{font-size:13px;line-height:1.45;color:var(--kk-grau);margin-top:6px}
+.bildstrecke figcaption b{display:block;color:var(--kk-tinte);font:700 15px/1.2 var(--kk-titel);text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:760px){.bildstrecke{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.bildstrecke,.geo-bilder{grid-template-columns:1fr}}
