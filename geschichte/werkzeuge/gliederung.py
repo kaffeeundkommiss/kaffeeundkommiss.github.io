@@ -39,7 +39,9 @@ JUENGER = dict(titel="Ernst Jünger an der Westfront 1914–1918", href=SITE + "
                text="Jünger wurde mit seinem Kriegsbuch „In Stahlgewittern“ bekannt. Eine Karte zeigt seinen Weg als "
                     "Infanterist mit sieben Verwundungen; dazu ein Vergleich zwischen Tagebuch und Buch.",
                hinweis="Mit Karte und Textvergleich",
-               bild=("geschichte/erster-weltkrieg/bilder/kacheln/juenger.jpg", "50% 18%"))
+               bild=("geschichte/erster-weltkrieg/bilder/kacheln/juenger.jpg", "50% 18%"),
+               # KI-Clip (Jan, 17.12.2026), Ziel: Kopfbild Stahlgewitter/index.html (Repo stahlgewitter, gleicher Name)
+               video=("geschichte/erster-weltkrieg/bilder/kacheln/juenger", "kachel-juenger"))
 BULLECOURT = dict(titel="Bullecourt 1917: ein Panzerangriff in Nordfrankreich", href=SITE + "bullecourt/", icon="bullecourt",
                   text="Australische und britische Truppen griffen 1917 bei Bullecourt eine deutsche Verteidigungsstellung "
                        "an. Beim ersten Angriff sollten zwölf Panzer die fehlende Artillerie ersetzen; er scheiterte.",
@@ -162,8 +164,8 @@ KI_HINWEIS_WK_KR = ("Bilder der drei Kacheln: KI-generierte Illustrationen, kein
 KI_HINWEIS_LAND = ("Bilder der Kacheln Ernst Jünger, Walter Flex an der Ostfront, Bullecourt und Gaskrieg: KI-generierte "
                    "Illustrationen, keine historischen Aufnahmen. Uniformen, Ausrüstung, Panzer und Gelände sind nicht "
                    "quellengeprüft und in Einzelheiten nicht historisch genau. Die Bilder zeigen keine bestimmten Personen "
-                   "und keinen bestimmten Ort. Die Kachel Bullecourt spielt beim Antippen kurz einen KI-generierten Clip "
-                   "ohne Ton ab, der aus ihrem Bild entstanden ist.")
+                   "und keinen bestimmten Ort. Die Kacheln Ernst Jünger und Bullecourt spielen beim Antippen kurz einen "
+                   "KI-generierten Clip ohne Ton ab, der aus ihrem Bild entstanden ist.")
 KI_HINWEIS_UEBERSEE = ("Bilder der Kacheln Kolonien und Tsingtau 1914: KI-generierte Illustrationen, keine historischen Fotos. "
                        "Kleidung, Uniformen, Waffen, Gebäude und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch "
                        "genau. Die Bilder zeigen Träger und Askari, japanische Infanterie und Musiker im Gefangenenlager sinnbildlich, "
