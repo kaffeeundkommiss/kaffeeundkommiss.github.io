@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="../../../einigungskriege/kriege.css">
 <link rel="stylesheet" href="../../../reiter.css">
 <link rel="stylesheet" href="ostfront.css">
+<style>/* Ziel der Überblendung von einer Kachel mit Clip (geschichte/kachel-video.js), Startwerte .6 s / .35 s */@view-transition{navigation:auto}::view-transition-group(kachel-ostfront){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(kachel-ostfront),::view-transition-new(kachel-ostfront){height:100%;object-fit:cover;overflow:clip}::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}@media (prefers-reduced-motion: reduce){@view-transition{navigation:none}}</style>
 </head>
 <body class="kk-b-gesch kk-breit">
 <!-- Seite von Hand gepflegt; die Karte setzt ../werkzeuge/ostfront_karte.py zwischen die Marken karte-ostfront. -->
@@ -52,7 +53,7 @@
 
 <main>
 <header class="seitenkopf">
-<figure class="kopfbild"><div class="kopfbild-rahmen"><img src="../../bilder/kacheln/ostfront.jpg" alt="KI-generierte Illustration: Soldaten in Wintermänteln schieben einen Pferdewagen durch Schnee und Schlamm, vorn führt ein Soldat das Pferd am Zügel, im Hintergrund eine Kolonne vor bewaldeten Bergen" style="object-position:50% 40%" width="1400" height="788"><span class="ki">KI-Bild</span></div>
+<figure class="kopfbild"><div class="kopfbild-rahmen" style="view-transition-name:kachel-ostfront"><img src="../../bilder/kacheln/ostfront.jpg" alt="KI-generierte Illustration: Soldaten in Wintermänteln schieben einen Pferdewagen durch Schnee und Schlamm, vorn führt ein Soldat das Pferd am Zügel, im Hintergrund eine Kolonne vor bewaldeten Bergen" style="object-position:50% 40%" width="1400" height="788"><span class="ki">KI-Bild</span></div>
 <figcaption>KI-generierte Illustration, kein historisches Foto. Sie stellt den Nachschub an der Ostfront im Winter sinnbildlich dar; Uniformen, Ausrüstung, Wagen und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Das Bild zeigt keine bestimmten Personen und keinen bestimmten Ort.</figcaption></figure>
 <div class="kicker">Erster Weltkrieg · Landkrieg · Ostfront 1914 bis 1918</div>
 <h1>Walter Flex an der Ostfront</h1>
