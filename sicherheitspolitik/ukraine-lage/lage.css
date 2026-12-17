@@ -113,3 +113,5 @@ figure.person .bildnachweis a,figure.person figcaption .q a{color:var(--kk-grau)
 .lg-ziel:hover{fill:rgba(0,87,183,.18)}
 .lg-endpunkt{fill:#0057B7;stroke:var(--kk-papier,#fff);stroke-width:2}
 .lg-endwert{font:600 12px var(--kk-mono);fill:var(--kk-tinte)}
+/* Opfer: getötet und verletzt (Variante A) */
+.lg-saeule.lg-verletzt{fill:#7A8FB0}

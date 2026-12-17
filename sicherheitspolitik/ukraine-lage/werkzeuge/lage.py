@@ -70,7 +70,7 @@ def link(text, url):
     return f'<a href="{e(url)}">{e(text)}</a>' if url else e(text)
 
 
-def saeulen(id_, titel, werte, *, zweite=None, einheit="", plusminus=False, h=260, zweifarbig=False):
+def saeulen(id_, titel, werte, *, zweite=None, einheit="", plusminus=False, h=260, zweifarbig=False, klasse=""):
     """Säulendiagramm als Inline-SVG. werte: Liste (Monat, Wert). zweite: Liste gleicher Länge, als Punkt."""
     W, L, R, T, B = 720, 58, 10, 18, 34
     n = len(werte)
@@ -101,13 +101,15 @@ def saeulen(id_, titel, werte, *, zweite=None, einheit="", plusminus=False, h=26
         kl = "lg-saeule" + (" lg-neg" if val < 0 else "")
         if zweifarbig:
             kl += " lg-ua" if val < 0 else " lg-ru"
+        if klasse:
+            kl += " " + klasse
         tip = f"{monat(m)}: {zahl(val)}{einheit}"
         if zweite:
             tip += f", davon neutralisiert {zahl(zweite[i][1])}"
         s.append(f'<rect class="{kl}" x="{x+bw*0.14:.1f}" y="{y0:.1f}" width="{bw*0.72:.1f}" height="{max(y1-y0, 0.5):.1f}"><title>{e(tip)}</title></rect>')
         if zweite:
             s.append(f'<line class="lg-zweit" x1="{x+bw*0.14:.1f}" x2="{x+bw*0.86:.1f}" y1="{y(zweite[i][1]):.1f}" y2="{y(zweite[i][1]):.1f}"/>')
-        if m[5:] in ("01", "07") or (i == 0 and not any(w[0][5:] in ("01", "07") for w in werte[1:3])):
+        if (n <= 12 and int(m[5:]) % 3 == 1) or (n > 12 and m[5:] in ("01", "07")) or (i == 0 and not any(w[0][5:] in ("01", "07") for w in werte[1:3])):
             s.append(f'<text class="lg-ach" x="{x+bw/2:.1f}" y="{h-B+16}" text-anchor="middle">{e(monat(m, True))}</text>')
     s.append("</svg>")
     return "\n".join(s)
@@ -293,11 +295,14 @@ def baue():
     # Zivile Opfer
     o = bl["opfer"]
     o.append('<h2 id="zivil">Zivile Opfer</h2>')
-    o.append(f'<p>Von der UN-Menschenrechtsmission in der Ukraine (HRMMU) verifizierte getötete Zivilisten pro Monat, {z1["monat"][:4]}. '
+    o.append(f'<p>Von der UN-Menschenrechtsmission in der Ukraine (HRMMU) verifizierte getötete und verletzte Zivilisten pro Monat, {z1["monat"][:4]}, in zwei Grafiken mit je eigener Achse. '
              f'Alle Monate stehen so, wie sie der neueste Bericht angibt ({e(cfg["zivil_bericht"])}); frühere Monate werden dort meist nach oben korrigiert. '
              'Ein neuer Monatswert erscheint meist um den 15. des Folgemonats.</p>')
     o.append('<figure class="lg-fig">')
-    o.append(saeulen("zv", "Von der UN verifizierte getötete Zivilisten pro Monat", [(r["monat"], int(r["getoetet"])) for r in zivil]))
+    o.append('<p class="lg-klein-titel">Getötet</p>')
+    o.append(saeulen("zv", "Von der UN verifizierte getötete Zivilisten pro Monat", [(r["monat"], int(r["getoetet"])) for r in zivil], h=200))
+    o.append('<p class="lg-klein-titel">Verletzt</p>')
+    o.append(saeulen("zvv", "Von der UN verifizierte verletzte Zivilisten pro Monat", [(r["monat"], int(r["verletzt"])) for r in zivil], h=200, klasse="lg-verletzt"))
     o.append(f'<figcaption>Quelle: UN Human Rights Monitoring Mission in Ukraine (HRMMU), <a href="{e(z1["quelle_url"])}">Monatsbericht</a>, Tabelle nach Monaten. '
              'Gegencheck: <a href="https://visua.no/en/charts/ohchr-civilian-casualties/">visua.no</a>. Mindestwerte: Nur einzeln verifizierte Fälle zählen.</figcaption>')
     o.append('<details class="belege"><summary>Werte als Tabelle</summary>')
