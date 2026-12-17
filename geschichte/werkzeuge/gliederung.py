@@ -114,7 +114,9 @@ KAPERFAHRTEN = dict(titel="Kaperfahrten 1914–1918", href="kaperfahrten/", icon
                     text="Emden, Karlsruhe, Königsberg, Möwe, Wolf und Seeadler: deutsche Kreuzer im Handelskrieg auf den "
                          "Weltmeeren, ihre Kommandanten und Gegenspieler und was das Seekriegsrecht erlaubte.",
                     hinweis="Mit zwei Karten, Porträts und Lesarten",
-                    bild=("geschichte/erster-weltkrieg/bilder/kacheln/kaperfahrten.jpg", "60% 45%"))
+                    bild=("geschichte/erster-weltkrieg/bilder/kacheln/kaperfahrten.jpg", "60% 45%"),
+                    # KI-Clip (Jan, 17.12.2026), Ziel: Kopfbild seekrieg/kaperfahrten/index.html (gleicher Name)
+                    video=("geschichte/erster-weltkrieg/bilder/kacheln/kaperfahrten", "kachel-kaperfahrten"))
 LUCKNER = dict(titel="Felix Graf von Luckner", href="luckner/", icon="seekrieg", rubrik="Vertiefung",
                text="Die Kaperfahrt der Seeadler 1916 und 1917 durch Atlantik und Pazifik und der Mythos vom "
                     "„Seeteufel“.",
@@ -169,7 +171,7 @@ KI_HINWEIS_UEBERSEE = ("Bilder der Kacheln Kolonien und Tsingtau 1914: KI-generi
 KI_HINWEIS_SEE = ("Bilder der Kacheln U-Boot-Krieg, Seeschlachten, Kaperfahrten und Luckner: KI-generierte Illustrationen, keine historischen "
                   "Fotos. U-Boot, Turm, Kleidung und Schiffe sind nicht quellengeprüft und entsprechen keinem bestimmten "
                   "Boot, Schiff oder Typ. Die Bilder zeigen keine bestimmten Personen, keine bestimmte Schlacht und keinen "
-                  "bestimmten Ort. Die Kacheln U-Boot-Krieg, Seeschlachten und Luckner spielen beim Antippen kurz einen KI-generierten Clip "
+                  "bestimmten Ort. Alle vier Kacheln spielen beim Antippen kurz einen KI-generierten Clip "
                   "ohne Ton ab, der aus ihrem Bild entstanden ist.")
 KI_HINWEIS = ("KI-generierte Illustrationen (erstellt mit Gemini und ChatGPT), keine historischen Fotos. Uniformen, "
               "Flaggen, Schriften, Flugzeug und Schiff sind nicht quellengeprüft und zeigen keine bestimmte Person.")
