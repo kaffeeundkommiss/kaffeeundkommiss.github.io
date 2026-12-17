@@ -67,7 +67,9 @@ UBOOT = dict(titel="Der U-Boot-Krieg 1914–1918", href="u-boot-krieg/", icon="s
              text="Deutsche U-Boote versenkten Tausende Handelsschiffe. Der uneingeschränkte U-Boot-Krieg ab Februar 1917 "
                   "führte zum Kriegseintritt der USA; Geleitzüge nahmen ihm die Wirkung.",
              hinweis="Mit Karte der Sperrgebiete und Lesarten",
-             bild=("geschichte/erster-weltkrieg/bilder/kacheln/u-boot.jpg", "50% 55%"))
+             bild=("geschichte/erster-weltkrieg/bilder/kacheln/u-boot.jpg", "50% 55%"),
+             # KI-Clip (Jan, 17.12.2026), Ziel: Kopfbild seekrieg/u-boot-krieg/index.html (gleicher Name)
+             video=("geschichte/erster-weltkrieg/bilder/kacheln/u-boot", "kachel-u-boot"))
 SEESCHLACHTEN = dict(titel="Seeschlachten 1914–1916", href="seeschlachten/", icon="seekrieg",
                      text="Coronel und die Falklandinseln 1914, die Doggerbank 1915 und der Skagerrak 1916. Es führten die "
                           "Admirale Spee, Hipper und Scheer gegen Cradock, Sturdee, Beatty und Jellicoe.",
@@ -117,7 +119,9 @@ LUCKNER = dict(titel="Felix Graf von Luckner", href="luckner/", icon="seekrieg",
                text="Die Kaperfahrt der Seeadler 1916 und 1917 durch Atlantik und Pazifik und der Mythos vom "
                     "„Seeteufel“.",
                hinweis="Mit zwei Karten und Lesarten",
-               bild=("geschichte/erster-weltkrieg/bilder/kacheln/luckner.jpg", "50% 45%"))
+               bild=("geschichte/erster-weltkrieg/bilder/kacheln/luckner.jpg", "50% 45%"),
+               # KI-Clip (Jan, 17.12.2026), Ziel: Kopfbild seekrieg/luckner/index.html (gleicher Name)
+               video=("geschichte/erster-weltkrieg/bilder/kacheln/luckner", "kachel-luckner"))
 
 # "bild": (Datei in geschichte/erster-weltkrieg/bilder/bereiche/, Bildausschnitt als object-position). Bereiche ohne
 # "bild" zeigen im Bildband das Muster; ein neues Bild dort ablegen, hier eintragen, Skripte neu ausführen.
@@ -165,8 +169,8 @@ KI_HINWEIS_UEBERSEE = ("Bilder der Kacheln Kolonien und Tsingtau 1914: KI-generi
 KI_HINWEIS_SEE = ("Bilder der Kacheln U-Boot-Krieg, Seeschlachten, Kaperfahrten und Luckner: KI-generierte Illustrationen, keine historischen "
                   "Fotos. U-Boot, Turm, Kleidung und Schiffe sind nicht quellengeprüft und entsprechen keinem bestimmten "
                   "Boot, Schiff oder Typ. Die Bilder zeigen keine bestimmten Personen, keine bestimmte Schlacht und keinen "
-                  "bestimmten Ort. Die Kachel Seeschlachten spielt beim Antippen kurz einen KI-generierten Clip ohne Ton "
-                  "ab, der aus ihrem Bild entstanden ist.")
+                  "bestimmten Ort. Die Kacheln U-Boot-Krieg, Seeschlachten und Luckner spielen beim Antippen kurz einen KI-generierten Clip "
+                  "ohne Ton ab, der aus ihrem Bild entstanden ist.")
 KI_HINWEIS = ("KI-generierte Illustrationen (erstellt mit Gemini und ChatGPT), keine historischen Fotos. Uniformen, "
               "Flaggen, Schriften, Flugzeug und Schiff sind nicht quellengeprüft und zeigen keine bestimmte Person.")
 
