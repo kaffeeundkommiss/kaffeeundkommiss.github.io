@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="../../../einigungskriege/kriege.css">
 <link rel="stylesheet" href="../../../reiter.css">
 <link rel="stylesheet" href="u-boot.css">
+<style>/* Ziel der Überblendung von einer Kachel mit Clip (geschichte/kachel-video.js), Startwerte .6 s / .35 s */@view-transition{navigation:auto}::view-transition-group(kachel-u-boot){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(kachel-u-boot),::view-transition-new(kachel-u-boot){height:100%;object-fit:cover;overflow:clip}::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}@media (prefers-reduced-motion: reduce){@view-transition{navigation:none}}</style>
 </head>
 <body class="kk-b-gesch kk-breit">
 <!-- Seite von Hand gepflegt; die Karte setzt ../werkzeuge/u_boot_karte.py zwischen die Marken karte:anfang/ende. -->
@@ -52,7 +53,7 @@
 
 <main>
 <header class="seitenkopf">
-<figure class="kopfbild"><div class="kopfbild-rahmen"><img src="../../bilder/kacheln/u-boot.jpg" alt="KI-generierte Illustration: aufgetauchtes U-Boot in rauer See, zwei Männer im Turm, am Horizont ein Dampfer mit Rauchfahne" style="object-position:50% 55%" width="1400" height="788"><span class="ki">KI-Bild</span></div>
+<figure class="kopfbild"><div class="kopfbild-rahmen" style="view-transition-name:kachel-u-boot"><img src="../../bilder/kacheln/u-boot.jpg" alt="KI-generierte Illustration: aufgetauchtes U-Boot in rauer See, zwei Männer im Turm, am Horizont ein Dampfer mit Rauchfahne" style="object-position:50% 55%" width="1400" height="788"><span class="ki">KI-Bild</span></div>
 <figcaption>KI-generierte Illustration, kein historisches Foto. Sie stellt ein deutsches U-Boot im Handelskrieg sinnbildlich dar; Bootsform, Turm, Kleidung und Schiff sind nicht quellengeprüft und entsprechen keinem bestimmten Boot oder Typ. Das Bild zeigt keine bestimmten Personen und keinen bestimmten Ort.</figcaption></figure>
 <div class="kicker">Erster Weltkrieg · Seekrieg · September 1914 bis Oktober 1918</div>
 <h1>Der U-Boot-Krieg 1914–1918</h1>

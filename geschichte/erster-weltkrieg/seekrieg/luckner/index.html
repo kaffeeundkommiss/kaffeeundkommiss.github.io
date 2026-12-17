@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="../../../einigungskriege/kriege.css">
 <link rel="stylesheet" href="../../../reiter.css">
 <link rel="stylesheet" href="luckner.css">
+<style>/* Ziel der Überblendung von einer Kachel mit Clip (geschichte/kachel-video.js), Startwerte .6 s / .35 s */@view-transition{navigation:auto}::view-transition-group(kachel-luckner){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(kachel-luckner),::view-transition-new(kachel-luckner){height:100%;object-fit:cover;overflow:clip}::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}@media (prefers-reduced-motion: reduce){@view-transition{navigation:none}}</style>
 </head>
 <body class="kk-b-gesch kk-breit">
 <!-- Seite von Hand gepflegt; die Karten setzt ../werkzeuge/luckner_karte.py zwischen die Marken karte-fahrt und karte-suedsee. -->
@@ -52,7 +53,7 @@
 
 <main>
 <header class="seitenkopf">
-<figure class="kopfbild"><div class="kopfbild-rahmen"><img src="../../bilder/kacheln/luckner.jpg" alt="KI-generierte Illustration: ein Vollschiff mit drei Masten unter Segeln und Reichskriegsflagge in rauer See, davor rudert ein Boot mit Offizier und Matrosen auf den Betrachter zu, im Vordergrund die nasse Reling eines Schiffs" style="object-position:50% 55%" width="1400" height="788"><span class="ki">KI-Bild</span></div>
+<figure class="kopfbild"><div class="kopfbild-rahmen" style="view-transition-name:kachel-luckner"><img src="../../bilder/kacheln/luckner.jpg" alt="KI-generierte Illustration: ein Vollschiff mit drei Masten unter Segeln und Reichskriegsflagge in rauer See, davor rudert ein Boot mit Offizier und Matrosen auf den Betrachter zu, im Vordergrund die nasse Reling eines Schiffs" style="object-position:50% 55%" width="1400" height="788"><span class="ki">KI-Bild</span></div>
 <figcaption>KI-generierte Illustration, kein historisches Foto. Sie stellt sinnbildlich einen deutschen Hilfskreuzer unter Segeln dar, der ein Prisenkommando zu einem angehaltenen Handelsschiff hinüberschickt, so wie es die Seeadler tat. Schiff, Takelage, Flagge und Uniformen sind nicht quellengeprüft und geben die Seeadler nicht genau wieder; das Bild zeigt keine bestimmten Personen und keinen bestimmten Ort.</figcaption></figure>
 <div class="kicker">Erster Weltkrieg · Seekrieg · Dezember 1916 bis Dezember 1917</div>
 <h1>Felix Graf von Luckner und die Fahrt der Seeadler</h1>
