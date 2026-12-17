@@ -115,3 +115,4 @@ figure.person .bildnachweis a,figure.person figcaption .q a{color:var(--kk-grau)
 .lg-endwert{font:600 12px var(--kk-mono);fill:var(--kk-tinte)}
 /* Opfer: getötet und verletzt (Variante A) */
 .lg-saeule.lg-verletzt{fill:#7A8FB0}
+#drohnenkrieg .lg-geo{border-top:0;margin-top:0;padding-top:0}
