@@ -53,7 +53,9 @@ OSTFRONT = dict(titel="Walter Flex an der Ostfront 1915–1917", href="ostfront/
                 text="Die Ostfront von Tannenberg 1914 bis Brest-Litowsk 1918, erzählt am Leutnant und Schriftsteller "
                      "Walter Flex. Er führte einen Zug, zuletzt eine Kompanie, und fiel 1917 auf der Insel Ösel.",
                 hinweis="Mit Karte und Kartenablauf",
-                bild=("geschichte/erster-weltkrieg/bilder/kacheln/ostfront.jpg", "50% 40%"))
+                bild=("geschichte/erster-weltkrieg/bilder/kacheln/ostfront.jpg", "50% 40%"),
+                # KI-Clip (Jan, 17.12.2026), Ziel: Kopfbild landkrieg/ostfront/index.html (gleicher Name)
+                video=("geschichte/erster-weltkrieg/bilder/kacheln/ostfront", "kachel-ostfront"))
 GASKRIEG = dict(titel="Gaskrieg 1914–1918", href="gaskrieg/", icon="gasmaske",
                 text="Am 22. April 1915 setzte das deutsche Heer bei Ypern zum ersten Mal tödliches Gas ein. Die Seite "
                      "zeigt die deutschen Kampfstoffe von Chlor bis Gelbkreuz, ihre Wirkung und die Folgen.",
@@ -164,7 +166,7 @@ KI_HINWEIS_WK_KR = ("Bilder der drei Kacheln: KI-generierte Illustrationen, kein
 KI_HINWEIS_LAND = ("Bilder der Kacheln Ernst Jünger, Walter Flex an der Ostfront, Bullecourt und Gaskrieg: KI-generierte "
                    "Illustrationen, keine historischen Aufnahmen. Uniformen, Ausrüstung, Panzer und Gelände sind nicht "
                    "quellengeprüft und in Einzelheiten nicht historisch genau. Die Bilder zeigen keine bestimmten Personen "
-                   "und keinen bestimmten Ort. Die Kacheln Ernst Jünger und Bullecourt spielen beim Antippen kurz einen "
+                   "und keinen bestimmten Ort. Die Kacheln Ernst Jünger, Walter Flex und Bullecourt spielen beim Antippen kurz einen "
                    "KI-generierten Clip ohne Ton ab, der aus ihrem Bild entstanden ist.")
 KI_HINWEIS_UEBERSEE = ("Bilder der Kacheln Kolonien und Tsingtau 1914: KI-generierte Illustrationen, keine historischen Fotos. "
                        "Kleidung, Uniformen, Waffen, Gebäude und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch "
