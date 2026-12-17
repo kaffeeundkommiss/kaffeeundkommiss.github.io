@@ -129,7 +129,8 @@ KI_HINWEIS_KR = ("Bilder der Kacheln: KI-generierte Illustrationen, keine histor
 KI_HINWEIS_KRIEGE = ("Bilder der vier Kacheln: KI-generierte Illustrationen, keine historischen Fotos. Uniformen, Fahnen, "
                      "Geschütze und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Die Bilder "
                      "zeigen keinen bestimmten Moment und keine bestimmte Person, auch nicht Wilhelm Luchmann. Das Wegschild "
-                     "im Luchmann-Bild hat die KI erzeugt; Regiment Nr. 12 und III. Bataillon passen zu seiner Einheit.")
+                     "im Luchmann-Bild hat die KI erzeugt; Regiment Nr. 12 und III. Bataillon passen zu seiner Einheit. Die Kachel "
+                     "1864 spielt beim Antippen kurz einen KI-generierten Clip ohne Ton ab, der aus ihrem Bild entstanden ist.")
 # Geschichte-Übersicht: ein Satz über beide Karten, Einzelheiten aufklappbar (Überarbeitungsplan 12/2026, AP 1.2)
 KI_HINWEIS_G_KURZ = "Beide Titelbilder sind KI-generierte Symbolbilder und zeigen keine dokumentierte historische Szene."
 KI_HINWEIS_G = ("KI-generierte Illustrationen, keine historischen Fotos. Uniformen, "
@@ -197,6 +198,9 @@ WK_BEREICHE = [
 EK_KACHELN = [
     dict(rubrik="Krieg 1 von 3", titel="Deutsch-Dänischer Krieg 1864", href="1864/", icon="krieg-1864", muster=True,
          bild=("geschichte/einigungskriege/bilder/krieg-1864.jpg", "50% 45%"),
+         # KI-Clip (Jan, 17.12.2026): spielt nach dem Antippen kurz, dann Überblendung in das Kopfbild der Seite.
+         # Pfad ohne Endung, es gibt .mp4 (H.264) und .webm; Name = view-transition-name, auch in kriege_daten.py.
+         video=("geschichte/einigungskriege/bilder/krieg-1864", "kachel-1864"),
          text="Preußen und Österreich gegen Dänemark, im Streit um das Herzogtum Schleswig.", hinweis="Mit Reliefkarte und Personen"),
     dict(rubrik="Krieg 2 von 3", titel="Deutscher Krieg 1866", href="1866/", icon="krieg-1866", muster=True,
          bild=("geschichte/einigungskriege/bilder/krieg-1866.jpg", "45% 50%"),
@@ -325,12 +329,20 @@ def kachel(k, pre, gross=False):
         band = (f'<span class="band mit-bild"><img class="titelbild" src="{pre}{e(datei)}" alt="" '
                 f'style="object-position:{e(pos)}" loading="lazy"><span class="ki">KI-Bild</span>'
                 f'<img src="{pre}icons/{icon}.svg" alt="" width="40" height="40"></span>')
+    video_attr = ""
+    if k.get("video"):  # Kurzclip beim Antippen (geschichte/kachel-video.js), Standbild = Titelbild
+        vpfad, vname = k["video"]
+        band = band.replace('<span class="ki">', (
+            f'<video class="kachel-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1" '
+            f'style="object-position:{e(pos)}"><source src="{pre}{e(vpfad)}.webm" type="video/webm">'
+            f'<source src="{pre}{e(vpfad)}.mp4" type="video/mp4"></video><span class="ki">'), 1)
+        video_attr = f' data-video="{e(vname)}"'
     if not k.get("href"):
         return (f'      <div class="{klassen} vorbereitung">\n        {band}\n'
                 f'        <span class="rubrik">In Vorbereitung</span>\n'
                 f'        <span class="titel">{e(k["titel"])}</span>\n'
                 f'        <span class="hinweis">Seite folgt</span>\n      </div>')
-    return (f'      <a class="{klassen}" href="{e(k["href"])}">\n        {band}\n'
+    return (f'      <a class="{klassen}" href="{e(k["href"])}"{video_attr}>\n        {band}\n'
             f'        <span class="rubrik">{e(k.get("rubrik", "Seite"))}</span>\n'
             f'        <span class="titel">{e(k["titel"])}</span>\n'
             f'        <span class="text">{e(k["text"])}</span>\n'

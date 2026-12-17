@@ -149,6 +149,8 @@ K1864 = {
     # KI-Titelbild (Kopf der Seite, Kachel auf der Übersicht, Linkvorschau): Datei in ../bilder/, object-position, Inhalt
     "titelbild": ("krieg-1864.jpg", "50% 45%", "Infanterie mit Pickelhauben stürmt über Leitern und Faschinen eine Schanze, "
                   "auf der eine dänische Flagge weht"),
+    # Ziel der Überblendung von der Kachel (view-transition-name, gleich wie video in gliederung.py EK_KACHELN)
+    "uebergang": "kachel-1864",
     "titel": "Deutsch-Dänischer Krieg 1864",
     "seitentitel": "Der Deutsch-Dänische Krieg 1864",
     "kicker": "Krieg 1 von 3 · 1. Februar bis 30. Oktober 1864",
