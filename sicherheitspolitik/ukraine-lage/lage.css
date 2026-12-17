@@ -85,3 +85,31 @@ figure.person .bildnachweis a,figure.person figcaption .q a{color:var(--kk-grau)
 .bildstrecke figcaption b{display:block;color:var(--kk-tinte);font:700 15px/1.2 var(--kk-titel);text-transform:uppercase;letter-spacing:.04em}
 @media (max-width:760px){.bildstrecke{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.bildstrecke,.geo-bilder{grid-template-columns:1fr}}
+
+/* Kennzahlen mit Verlauf (Variante A, 17.12.2026) */
+.lg-kz .zahl{display:flex;flex-direction:column;gap:6px}
+.lg-spark{display:block;width:100%;max-width:200px;height:auto;margin-top:4px}
+.lg-spark polyline{fill:none;stroke:#0057B7;stroke-width:2;stroke-linejoin:round}
+.lg-spark circle{fill:#0057B7;stroke:var(--kk-papier,#fff);stroke-width:2}
+.lg-spark-z{font:500 11px var(--kk-mono);color:var(--kk-grau)}
+.lg-delta{margin:0;font:600 13px var(--kk-mono);color:var(--kk-grau)}
+.lg-delta.lg-hoch{color:#A3261B}
+.lg-delta.lg-runter{color:#0057B7}
+.lg-kz-hinweis{font-size:13px;color:var(--kk-grau);margin:-6px 0 16px}
+/* Front: zweifarbige Säulen */
+.lg-saeule.lg-ru{fill:#A3261B}
+.lg-saeule.lg-ua{fill:#0057B7}
+.lg-saeule.lg-ru:hover,.lg-saeule.lg-ua:hover{fill:var(--kk-tinte)}
+.lg-legende{font-size:14px;margin:0 0 6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.lg-legende small{color:var(--kk-grau)}
+.lg-sw{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:-4px}
+.lg-sw.lg-ru{background:#A3261B}.lg-sw.lg-ua{background:#0057B7}
+/* Luftkrieg: kleine Grafiken (Variante B) */
+.lg-klein-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px 20px;max-width:760px}
+.lg-klein-titel{font:600 14px var(--kk-sans,inherit);margin:0 0 2px}
+.lg-klein{max-width:100%}
+.lg-linie{fill:none;stroke:#0057B7;stroke-width:2;stroke-linejoin:round}
+.lg-ziel{fill:transparent}
+.lg-ziel:hover{fill:rgba(0,87,183,.18)}
+.lg-endpunkt{fill:#0057B7;stroke:var(--kk-papier,#fff);stroke-width:2}
+.lg-endwert{font:600 12px var(--kk-mono);fill:var(--kk-tinte)}

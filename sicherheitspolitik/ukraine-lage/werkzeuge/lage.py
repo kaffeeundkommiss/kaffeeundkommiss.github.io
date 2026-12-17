@@ -70,7 +70,7 @@ def link(text, url):
     return f'<a href="{e(url)}">{e(text)}</a>' if url else e(text)
 
 
-def saeulen(id_, titel, werte, *, zweite=None, einheit="", plusminus=False, h=260):
+def saeulen(id_, titel, werte, *, zweite=None, einheit="", plusminus=False, h=260, zweifarbig=False):
     """Säulendiagramm als Inline-SVG. werte: Liste (Monat, Wert). zweite: Liste gleicher Länge, als Punkt."""
     W, L, R, T, B = 720, 58, 10, 18, 34
     n = len(werte)
@@ -99,6 +99,8 @@ def saeulen(id_, titel, werte, *, zweite=None, einheit="", plusminus=False, h=26
         x = L + i * bw
         y0, y1 = sorted((y(0), y(val)))
         kl = "lg-saeule" + (" lg-neg" if val < 0 else "")
+        if zweifarbig:
+            kl += " lg-ua" if val < 0 else " lg-ru"
         tip = f"{monat(m)}: {zahl(val)}{einheit}"
         if zweite:
             tip += f", davon neutralisiert {zahl(zweite[i][1])}"
@@ -109,6 +111,67 @@ def saeulen(id_, titel, werte, *, zweite=None, einheit="", plusminus=False, h=26
             s.append(f'<text class="lg-ach" x="{x+bw/2:.1f}" y="{h-B+16}" text-anchor="middle">{e(monat(m, True))}</text>')
     s.append("</svg>")
     return "\n".join(s)
+
+
+def linie(id_, titel, werte, *, einheit="", unten=None, oben=None, schritte=4, nk=0, W=360, h=220):
+    """Kleine Liniengrafik (eine Reihe, eine Achse) als Inline-SVG. werte: Liste (Monat, Wert)."""
+    L, R, T, B = 60, 56, 14, 30
+    vs = [v for _, v in werte]
+    if oben is None:
+        roh = max(vs) / schritte
+        mag = 10 ** (len(str(int(roh))) - 1)
+        st = next(x * mag for x in (1, 2, 2.5, 5, 10) if x * mag >= roh)
+        oben = st * -(-max(vs) // st)
+    unten = 0 if unten is None else unten
+    st = (oben - unten) / schritte
+    n = len(vs)
+    def x(i): return L + i * (W - L - R) / (n - 1)
+    def y(v): return T + (oben - v) / (oben - unten) * (h - T - B)
+    s = [f'<svg class="lg-svg lg-klein" viewBox="0 0 {W} {h}" role="img" aria-labelledby="{id_}-t {id_}-d">',
+         f'<title id="{id_}-t">{e(titel)}</title>',
+         f'<desc id="{id_}-d">{e(monat(werte[0][0]))} bis {e(monat(werte[-1][0]))}. Niedrigster Wert {zahl(min(vs), nk)}{e(einheit)}, '
+         f'höchster {zahl(max(vs), nk)}{e(einheit)}, letzter {zahl(vs[-1], nk)}{e(einheit)}. Alle Werte in der Tabelle.</desc>']
+    for k in range(schritte + 1):
+        v = unten + k * st
+        s.append(f'<line class="lg-gitter{" lg-null" if v == 0 else ""}" x1="{L}" x2="{W-R}" y1="{y(v):.1f}" y2="{y(v):.1f}"/>')
+        s.append(f'<text class="lg-ach" x="{L-6}" y="{y(v)+4:.1f}" text-anchor="end">{zahl(v)}</text>')
+    pts = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, v in enumerate(vs))
+    s.append(f'<polyline class="lg-linie" points="{pts}"/>')
+    for i, (m, v) in enumerate(werte):
+        s.append(f'<circle class="lg-ziel" cx="{x(i):.1f}" cy="{y(v):.1f}" r="8"><title>{e(monat(m))}: {zahl(v, nk)}{e(einheit)}</title></circle>')
+        if m[5:] in ("01", "07"):
+            s.append(f'<text class="lg-ach" x="{x(i):.1f}" y="{h-B+16}" text-anchor="middle">{e(monat(m, True))}</text>')
+    s.append(f'<circle class="lg-endpunkt" cx="{x(n-1):.1f}" cy="{y(vs[-1]):.1f}" r="4"/>')
+    s.append(f'<text class="lg-endwert" x="{x(n-1)+7:.1f}" y="{y(vs[-1])+4:.1f}">{zahl(vs[-1], nk)}{e(einheit)}</text>')
+    s.append("</svg>")
+    return "\n".join(s)
+
+
+def verlauf(titel, werte, einheit=""):
+    """Kleine Verlaufslinie (Sparkline) für eine Kennzahl. werte: Liste (Monat, Wert)."""
+    W, H = 160, 40
+    vs = [v for _, v in werte]
+    mx, mn = max(vs), min(min(vs), 0)
+    sp = (mx - mn) or 1
+    pts = [(3 + i * (W - 6) / (len(vs) - 1), H - 4 - (v - mn) / sp * (H - 8)) for i, v in enumerate(vs)]
+    pl = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    lx, ly = pts[-1]
+    besch = (f"{titel}, {monat(werte[0][0])} bis {monat(werte[-1][0])}: niedrigster Wert {zahl(min(vs))}{einheit}, "
+             f"höchster {zahl(mx)}{einheit}, zuletzt {zahl(vs[-1])}{einheit}.")
+    return (f'<svg class="lg-spark" viewBox="0 0 {W} {H}" role="img" aria-label="{e(besch)}"><title>{e(besch)}</title>'
+            f'<polyline points="{pl}"/><circle cx="{lx:.1f}" cy="{ly:.1f}" r="3.5"/></svg>'
+            f'<span class="lg-spark-z">{e(monat(werte[0][0], True))} – {e(monat(werte[-1][0], True))}</span>')
+
+
+def vormonat(akt, vor):
+    """Veränderung zum Vormonat als Text; Richtung steht im Wort, Farbe nur zusätzlich."""
+    if not vor:
+        return ""
+    d = round((akt - vor) / abs(vor) * 100)
+    if d == 0:
+        return '<p class="lg-delta">unverändert zum Vormonat</p>'
+    kl, w = ("lg-hoch", "mehr") if d > 0 else ("lg-runter", "weniger")
+    return f'<p class="lg-delta {kl}">{"▲" if d > 0 else "▼"} {abs(d)} % {w} als im Vormonat</p>'
 
 
 def so_lesen(zeigt, wichtig, nicht):
@@ -193,12 +256,20 @@ def baue():
     tote_k = sum(int(r["getoetet"]) for r in kyjiw)
     tage_k = len({r["datum"] for r in kyjiw if int(r["getoetet"] or 0) > 0})
     m_last = militaer[-1]
-    o.append('<div class="zahlen">')
-    o.append(f'<div class="zahl"><b>{zahl(z1["getoetet"])}</b><span>getötete Zivilisten im {monat(z1["monat"])}, von der UN verifiziert ({"+" if diff >= 0 else "−"}{abs(diff)} % zum Vormonat). <a href="#zivil">Mehr</a></span></div>')
-    o.append(f'<div class="zahl"><b>{zahl(dro[-1]["Launched"])}</b><span>gestartete Angriffsdrohnen im {monat(dro[-1]["month"])}, laut ukrainischer Luftwaffe. <a href="#drohnen">Mehr</a></span></div>')
-    o.append(f'<div class="zahl"><b>{zahl(float(geb[-1]["monthly_change_km2"]))} km²</b><span>Netto-Geländegewinn Russlands im {monat(geb[-1]["month"])}, laut DeepState. <a href="#gebiet">Mehr</a></span></div>')
-    o.append(f'<div class="zahl"><b>{tote_k}</b><span>Tote in Kyjiw an {tage_k} Tag{"en" if tage_k != 1 else ""} der Berichtswoche, gemeldet von Behörden. <a href="#kyjiw">Mehr</a></span></div>')
+    zr = [(r["monat"], int(r["getoetet"])) for r in zivil][-12:]
+    dr = [(r["month"], int(r["Launched"])) for r in dro][-12:]
+    gr = [(r["month"], float(r["monthly_change_km2"])) for r in geb][-12:]
+    o.append('<div class="zahlen lg-kz">')
+    o.append(f'<div class="zahl"><b>{zahl(z1["getoetet"])}</b><span>getötete Zivilisten im {monat(z1["monat"])}, von der UN verifiziert. <a href="#zivil">Mehr</a></span>'
+             f'{verlauf("Getötete Zivilisten pro Monat", zr)}{vormonat(zr[-1][1], zr[-2][1])}</div>')
+    o.append(f'<div class="zahl"><b>{zahl(dro[-1]["Launched"])}</b><span>gestartete Angriffsdrohnen im {monat(dro[-1]["month"])}, laut ukrainischer Luftwaffe. <a href="#drohnen">Mehr</a></span>'
+             f'{verlauf("Gestartete Angriffsdrohnen pro Monat", dr)}{vormonat(dr[-1][1], dr[-2][1])}</div>')
+    o.append(f'<div class="zahl"><b>{zahl(float(geb[-1]["monthly_change_km2"]))} km²</b><span>Netto-Geländegewinn Russlands im {monat(geb[-1]["month"])}, laut DeepState. <a href="#gebiet">Mehr</a></span>'
+             f'{verlauf("Netto-Gebietsveränderung pro Monat", gr, " km²")}{vormonat(gr[-1][1], gr[-2][1])}</div>')
+    o.append(f'<div class="zahl"><b>{tote_k}</b><span>Tote in Kyjiw an {tage_k} Tag{"en" if tage_k != 1 else ""} der Berichtswoche, gemeldet von Behörden. <a href="#kyjiw">Mehr</a></span>'
+             '<p class="lg-delta">Wochenwert, kein Monatsverlauf</p></div>')
     o.append('</div>')
+    o.append('<p class="lg-kz-hinweis">Linien: letzte 12 Monate, Punkt = jüngster Monat. Prozent: Veränderung zum Vormonat. Quellen und Stand in den Reitern.</p>')
 
     # Frontkarte (Inhalt setzt werkzeuge/front_karte.py zwischen die Marken; hier nur Platz und Überschrift)
     o.append('<h2 id="frontverlauf">Frontverlauf seit 2014</h2>')
@@ -261,12 +332,19 @@ def baue():
             'Quellenzeile: Luftwaffe via Petro Ivaniuk, aufbereitet von visua.no. Dieses Diagramm steht unter '
             '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de">CC BY-NC-SA 4.0</a>.')
     o.append('<h2 id="drohnen">Angriffsdrohnen pro Monat</h2>')
-    o.append('<p>Von Russland gestartete Langstrecken-Angriffsdrohnen gegen die ganze Ukraine, letzte 24 Monate. Gemeint sind Drohnen vom Typ Shahed einschließlich Düsenvarianten und Attrappen; Aufklärungsdrohnen und Lancet sind nicht enthalten. Säule: gestartet, Strich: nach Angabe der Luftwaffe neutralisiert.</p>')
+    o.append('<p>Von Russland gestartete Langstrecken-Angriffsdrohnen gegen die ganze Ukraine, letzte 24 Monate. Gemeint sind Drohnen vom Typ Shahed einschließlich Düsenvarianten und Attrappen; Aufklärungsdrohnen und Lancet sind nicht enthalten. Links die Zahl gestarteter Drohnen, rechts der Anteil, den die Luftwaffe als neutralisiert meldet (abgeschossen oder elektronisch abgelenkt). Zwei Grafiken mit je eigener Achse.</p>')
     o.append('<figure class="lg-fig">')
-    o.append(saeulen("dr", "Von Russland gestartete Angriffsdrohnen pro Monat", [(r["month"], int(r["Launched"])) for r in dro], zweite=[(r["month"], int(r["Neutralised"])) for r in dro]))
+    quote = [(r["month"], int(r["Neutralised"]) / int(r["Launched"]) * 100) for r in dro if int(r["Launched"])]
+    q_unten = max(0, min(v for _, v in quote) // 10 * 10)
+    o.append('<div class="lg-klein-raster">')
+    o.append('<div><p class="lg-klein-titel">Gestartete Angriffsdrohnen pro Monat</p>'
+             + linie("dr", "Von Russland gestartete Angriffsdrohnen pro Monat", [(r["month"], int(r["Launched"])) for r in dro]) + '</div>')
+    o.append('<div><p class="lg-klein-titel">Anteil neutralisierter Drohnen in %</p>'
+             + linie("dq", "Anteil der nach Angabe der Luftwaffe neutralisierten Drohnen in Prozent", quote, einheit=" %", unten=q_unten, oben=100, schritte=len(range(int(q_unten), 100, 10)) if q_unten < 100 else 1) + '</div>')
+    o.append('</div>')
     o.append(f'<figcaption>{luft} <a href="https://visua.no/en/charts/attacks-ua-drones/">Quelle und Methodik bei visua.no</a>.</figcaption>')
     o.append('<details class="belege"><summary>Werte als Tabelle</summary>')
-    o.append(tabelle(["Monat", "Gestartet", "Neutralisiert"], [[monat(r["month"]), zahl(r["Launched"]), zahl(r["Neutralised"])] for r in dro]))
+    o.append(tabelle(["Monat", "Gestartet", "Neutralisiert", "Anteil neutralisiert"], [[monat(r["month"]), zahl(r["Launched"]), zahl(r["Neutralised"]), (zahl(int(r["Neutralised"]) / int(r["Launched"]) * 100) + " %") if int(r["Launched"]) else "–"] for r in dro]))
     o.append('</details></figure>')
     o.append(stand_zeile("drohnen", ds, monat(dro[-1]["month"])))
     o.append(so_lesen("Von der Luftwaffe gemeldete gestartete Langstrecken-Angriffsdrohnen gegen die ganze Ukraine pro Monat, Attrappen eingeschlossen.",
@@ -277,10 +355,11 @@ def baue():
         o.append(baustein("drohnen-geopolitik"))
 
     o.append('<h2 id="raketen">Raketen pro Monat</h2>')
-    o.append('<p>Von Russland gestartete Raketen aller Typen gegen die ganze Ukraine laut Luftwaffenmeldungen, letzte 24 Monate. Säule: gestartet, Strich: neutralisiert.</p>')
+    o.append('<p>Von Russland gestartete Raketen aller Typen gegen die ganze Ukraine laut Luftwaffenmeldungen, letzte 24 Monate. Die Linie zeigt gestartete Raketen; neutralisierte stehen in der Tabelle. Eine Abfangquote zeigen wir wegen des Bruchs in der Reihe nicht.</p>')
     o.append('<p class="kasten"><span class="marke">Bruch in der Reihe</span>Seit August 2026 nennt die Luftwaffe meist nicht mehr die Zahl gestarteter ballistischer Raketen, nur noch die abgefangenen. Der Rückgang ab August ist deshalb vor allem eine Folge der Meldepraxis.</p>')
     o.append('<figure class="lg-fig">')
-    o.append(saeulen("rk", "Von Russland gestartete Raketen pro Monat", [(r["month"], int(r["Launched"])) for r in rak], zweite=[(r["month"], int(r["Neutralised"])) for r in rak]))
+    o.append('<div class="lg-klein-raster"><div><p class="lg-klein-titel">Gestartete Raketen pro Monat</p>'
+             + linie("rk", "Von Russland gestartete Raketen pro Monat", [(r["month"], int(r["Launched"])) for r in rak]) + '</div></div>')
     o.append(f'<figcaption>{luft} <a href="https://visua.no/en/charts/attacks-ua-missiles/">Quelle und Methodik bei visua.no</a>.</figcaption>')
     o.append('<details class="belege"><summary>Werte als Tabelle</summary>')
     o.append(tabelle(["Monat", "Gestartet", "Neutralisiert"], [[monat(r["month"]), zahl(r["Launched"]), zahl(r["Neutralised"])] for r in rak]))
@@ -294,8 +373,11 @@ def baue():
     o = bl["front"]
     o.append('<h2 id="gebiet">Gebietsveränderung an der Front</h2>')
     o.append('<p>Netto-Veränderung der von Russland kontrollierten Fläche pro Monat in km², letzte 24 Monate. Über null: Russland hat Gelände gewonnen; unter null: die Ukraine. Krim und die vor 2022 besetzten Gebiete sind ausgenommen.</p>')
+    letzt_ua = next((r["month"] for r in reversed(lies("visua_gebiet_monat.csv")) if float(r["monthly_change_km2"]) < 0), None)
     o.append('<figure class="lg-fig">')
-    o.append(saeulen("gb", "Netto-Gebietsveränderung pro Monat in Quadratkilometern", [(r["month"], float(r["monthly_change_km2"])) for r in geb], einheit=" km²", plusminus=True))
+    o.append('<p class="lg-legende"><span class="lg-sw lg-ru"></span>Gewinn Russlands <span class="lg-sw lg-ua"></span>Gewinn der Ukraine'
+             + (f' <small>(letzter Monat mit ukrainischem Netto-Gewinn: {monat(letzt_ua)})</small>' if letzt_ua else '') + '</p>')
+    o.append(saeulen("gb", "Netto-Gebietsveränderung pro Monat in Quadratkilometern", [(r["month"], float(r["monthly_change_km2"])) for r in geb], einheit=" km²", plusminus=True, zweifarbig=True))
     o.append('<figcaption>Grundlage ist die Karte von <a href="https://deepstatemap.live">DeepStateMap.live</a> (ukrainisches OSINT-Projekt, also Auswertung offener Quellen; eigene Einschätzung, teils mit Angaben ukrainischer Einheiten), '
              'aufbereitet von visua.no (Pavlo Krasnomovets), Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>. '
              'Quellenzeile: DeepState, aufbereitet von visua.no. DeepState verzögert nach eigener Aussage Aktualisierungen bei ukrainischen Vorstößen. '
