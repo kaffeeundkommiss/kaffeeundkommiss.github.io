@@ -10,15 +10,8 @@
 .kopfbild .ki{position:absolute;top:10px;right:10px}
 .kopfbild figcaption{margin-top:6px;font-size:12.5px;line-height:1.4;color:var(--kk-grau)}
 
-/* Seitenübergang Kachel -> Kopfbild (17.12.2026, View Transitions API, seitenübergreifend).
-   Beide Seiten laden diese Datei. Ohne Unterstützung (z. B. Firefox) normaler Seitenwechsel.
-   Auf der Übersicht lässt geschichte/kachel-video.js den Übergang nur nach dem Kachel-Clip zu.
-   Startwerte zum Anpassen: .6 s Morphing, .35 s Überblendung des Rests. */
-@view-transition{navigation:auto}
-::view-transition-group(kachel-1864){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-::view-transition-old(kachel-1864),::view-transition-new(kachel-1864){height:100%;object-fit:cover;overflow:clip}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
-@media (prefers-reduced-motion: reduce){@view-transition{navigation:none}}
+/* Seitenübergang Kachel -> Kopfbild: Regeln inline nur auf den Zielseiten (kriegsseiten.py UEBERGANG), nicht hier,
+   sonst würden alle Seiten mit dieser Datei untereinander überblenden. */
 
 /* Steckbrief */
 .steckbrief{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin:16px 0}

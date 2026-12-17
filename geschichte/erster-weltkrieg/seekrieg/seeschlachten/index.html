@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="../../../reiter.css">
 <link rel="stylesheet" href="seeschlachten.css?v=2">
 <link rel="stylesheet" href="gefechtskarte.css?v=1">
+<style>/* Ziel der Überblendung von einer Kachel mit Clip (geschichte/kachel-video.js), Startwerte .6 s / .35 s */@view-transition{navigation:auto}::view-transition-group(kachel-seeschlachten){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(kachel-seeschlachten),::view-transition-new(kachel-seeschlachten){height:100%;object-fit:cover;overflow:clip}::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}@media (prefers-reduced-motion: reduce){@view-transition{navigation:none}}</style>
 </head>
 <body class="kk-b-gesch kk-breit">
 <!-- Seite von Hand gepflegt; die Karten setzt ../werkzeuge/seeschlachten_karte.py zwischen die Marken karte-uebersee und karte-nordsee, die Detailkarten ../werkzeuge/gefechtskarten.py zwischen gefecht-doggerbank und gefecht-skagerrak. -->
@@ -53,7 +54,7 @@
 
 <main>
 <header class="seitenkopf">
-<figure class="kopfbild"><div class="kopfbild-rahmen"><img src="../../bilder/kacheln/seeschlachten.jpg" alt="KI-generierte Illustration: graues Großkampfschiff mit zwei Schornsteinen feuert in rauer See, daneben eine hohe Wasserfontäne eines Einschlags, am Horizont weitere Schiffe unter Rauch" style="object-position:50% 55%" width="1400" height="788"><span class="ki">KI-Bild</span></div>
+<figure class="kopfbild"><div class="kopfbild-rahmen" style="view-transition-name:kachel-seeschlachten"><img src="../../bilder/kacheln/seeschlachten.jpg" alt="KI-generierte Illustration: graues Großkampfschiff mit zwei Schornsteinen feuert in rauer See, daneben eine hohe Wasserfontäne eines Einschlags, am Horizont weitere Schiffe unter Rauch" style="object-position:50% 55%" width="1400" height="788"><span class="ki">KI-Bild</span></div>
 <figcaption>KI-generierte Illustration, kein historisches Foto. Sie stellt ein Seegefecht des Ersten Weltkriegs sinnbildlich dar; Schiff, Geschütztürme, Masten und Flaggen sind nicht quellengeprüft und entsprechen keinem bestimmten Schiff oder Typ. Das Bild zeigt keine bestimmte Schlacht und keinen bestimmten Ort.</figcaption></figure>
 <div class="kicker">Erster Weltkrieg · Seekrieg · November 1914 bis Juni 1916</div>
 <h1>Seeschlachten 1914–1916</h1>
