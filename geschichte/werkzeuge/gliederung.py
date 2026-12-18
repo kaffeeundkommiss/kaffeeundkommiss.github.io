@@ -222,7 +222,7 @@ EK_KACHELN = [
          video=("geschichte/einigungskriege/bilder/krieg-1864", "kachel-1864"),
          text="Preußen und Österreich gegen Dänemark, im Streit um das Herzogtum Schleswig.", hinweis="Mit Reliefkarte und Personen"),
     dict(rubrik="Krieg 2 von 3", titel="Deutscher Krieg 1866", href="1866/", icon="krieg-1866", muster=True,
-         bild=("geschichte/einigungskriege/bilder/krieg-1866.jpg", "45% 50%"),
+         bild=("geschichte/einigungskriege/bilder/krieg-1866-kachel.jpg", "50% 50%"),  # erstes Bild des KI-Clips (Jan, 18.12.2026)
          video=("geschichte/einigungskriege/bilder/krieg-1866", "kachel-1866"),
          text="Preußen und Italien gegen Österreich und dessen Verbündete.", hinweis="Mit Reliefkarte und Personen"),
     dict(rubrik="Krieg 3 von 3", titel="Deutsch-Französischer Krieg 1870/71", href="1870-71/", icon="krieg-1870-71", muster=True,
