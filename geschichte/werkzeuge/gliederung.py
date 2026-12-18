@@ -143,7 +143,7 @@ KI_HINWEIS_KR = ("Bilder der Kacheln: KI-generierte Illustrationen, keine histor
                  "Fahnen und Gebäude sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Das Kaiser-Bild "
                  "stellt Wilhelm I., Friedrich III. und Wilhelm II. sinnbildlich dar, nicht als Porträts. Das Gesellschaft-Bild ist eine Zusammenstellung aus "
                  "Fabrik, Eisenbahn und Kundgebung, kein realer Moment; Transparent und Zeitungstitel hat die KI erzeugt. "
-                 "Die Kachel Gesellschaft spielt beim Antippen kurz einen KI-generierten Clip ohne Ton ab.")
+                 "Die Kacheln Die drei Kaiser und Gesellschaft spielen beim Antippen kurz einen KI-generierten Clip ohne Ton ab.")
 KI_HINWEIS_KRIEGE = ("Bilder der vier Kacheln: KI-generierte Illustrationen, keine historischen Fotos. Uniformen, Fahnen, "
                      "Geschütze und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Die Bilder "
                      "zeigen keinen bestimmten Moment und keine bestimmte Person, auch nicht Wilhelm Luchmann. Das Wegschild "
@@ -241,6 +241,7 @@ EK_KACHELN = [
 KR_KACHELN = [
     dict(titel="Die drei Kaiser", href="kaiser/", icon="kaiserreich", muster=True,
          bild=("geschichte/kaiserreich/bilder/kaiser.jpg", "50% 25%"),
+         video=("geschichte/kaiserreich/bilder/kaiser", "kachel-kaiser"),
          text="Wilhelm I., Friedrich III. und Wilhelm II. von der Proklamation in Versailles 1871 bis zum Juli 1914: "
               "was der Kaiser durfte und wie viel er zu sagen hatte.",
          hinweis="Mit Karte und Lesarten"),

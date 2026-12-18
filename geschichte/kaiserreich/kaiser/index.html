@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="../../einigungskriege/kriege.css">
 <link rel="stylesheet" href="../../reiter.css">
 <link rel="stylesheet" href="kaiser71.css">
+<style>/* Ziel der Überblendung von einer Kachel mit Clip (geschichte/kachel-video.js), Startwerte .6 s / .35 s */@view-transition{navigation:auto}::view-transition-group(kachel-kaiser){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(kachel-kaiser),::view-transition-new(kachel-kaiser){height:100%;object-fit:cover;overflow:clip}::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}@media (prefers-reduced-motion: reduce){@view-transition{navigation:none}}</style>
 </head>
 <body class="kk-b-gesch kk-breit">
 <!-- Seite von Hand gepflegt; die Karte setzt ../werkzeuge/kaiser_karte.py zwischen die Marken karte-orte. -->
@@ -52,7 +53,7 @@
 
 <main>
 <header class="seitenkopf">
-<figure class="kopfbild"><div class="kopfbild-rahmen"><img src="../bilder/kaiser.jpg" alt="KI-generierte Illustration: Drei Kaiser in Uniform mit Orden nebeneinander, dahinter Reichsadler, schwarz-weiß-rote Fahne und Reichstagsgebäude" style="object-position:50% 25%" width="1400" height="788"><span class="ki">KI-Bild</span></div>
+<figure class="kopfbild"><div class="kopfbild-rahmen" style="view-transition-name:kachel-kaiser"><img src="../bilder/kaiser.jpg" alt="KI-generierte Illustration: Drei Kaiser in Uniform mit Orden nebeneinander, dahinter Reichsadler, schwarz-weiß-rote Fahne und Reichstagsgebäude" style="object-position:50% 25%" width="1400" height="788"><span class="ki">KI-Bild</span></div>
 <figcaption>KI-generierte Illustration, kein historisches Foto. Die drei Kaiser sind sinnbildlich dargestellt, nicht als Porträts; Uniformen, Orden, Fahne und Gebäude sind nicht quellengeprüft und in Einzelheiten nicht historisch genau.</figcaption></figure>
 <div class="kicker">Kaiserreich · 18. Januar 1871 bis Juli 1914</div>
 <h1>Die drei Kaiser 1871–1914</h1>
