@@ -240,7 +240,7 @@ EK_KACHELN = [
 
 KR_KACHELN = [
     dict(titel="Die drei Kaiser", href="kaiser/", icon="kaiserreich", muster=True,
-         bild=("geschichte/kaiserreich/bilder/kaiser.jpg", "50% 25%"),
+         bild=("geschichte/kaiserreich/bilder/kaiser.jpg", "50% 40%"),  # erstes Bild des KI-Clips (Jan, 18.12.2026)
          video=("geschichte/kaiserreich/bilder/kaiser", "kachel-kaiser"),
          text="Wilhelm I., Friedrich III. und Wilhelm II. von der Proklamation in Versailles 1871 bis zum Juli 1914: "
               "was der Kaiser durfte und wie viel er zu sagen hatte.",
