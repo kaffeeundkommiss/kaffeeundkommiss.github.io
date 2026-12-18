@@ -256,8 +256,7 @@ K1864 = {
 # ---------------------------------------------------------------- 1866
 K1866 = {
     "ordner": "1866", "kurz": "1866", "nr": 2,
-    "titelbild": ("krieg-1866.jpg", "45% 50%", "Preußische Infanterie mit Pickelhauben und ein Geschütz feuern auf "
-                  "angreifende Soldaten in weißen Röcken, Fahnen mit Doppeladler"),
+    "titelbild": ("krieg-1866.jpg", "50% 50%", "Preußische Infanterie mit Pickelhauben feuert aus einer Mulde, davor ein Offizier mit Säbel und eine Fahne mit Adler, in der Ferne Linien in weißen Röcken"),
     "uebergang": "kachel-1866",
     "titel": "Deutscher Krieg 1866",
     "seitentitel": "Der Deutsche Krieg 1866",
