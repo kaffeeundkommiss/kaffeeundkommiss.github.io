@@ -138,7 +138,7 @@ KI_HINWEIS_EK = ("Titelbilder der beiden Bereiche: KI-generierte Illustrationen,
                  "Ausrüstung, Geschütz, Gebäude und Fahnen sind nicht quellengeprüft und in Einzelheiten nicht historisch "
                  "genau. Plakattext und die Inschrift „REICHSTAG“ im Kaiserreich-Bild hat die KI erzeugt. Beide Bilder "
                  "sind Zusammenstellungen, kein realer Moment, und zeigen keine bestimmte Person und keinen bestimmten Ort. "
-                 "Die Kachel Einigungskriege spielt beim Antippen kurz einen KI-generierten Clip ohne Ton ab.")
+                 "Beide Kacheln spielen beim Antippen kurz einen KI-generierten Clip ohne Ton ab.")
 KI_HINWEIS_KR = ("Bilder der Kacheln: KI-generierte Illustrationen, keine historischen Fotos. Gesichter, Uniformen, Kleidung, Orden, "
                  "Fahnen und Gebäude sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Das Kaiser-Bild "
                  "stellt Wilhelm I., Friedrich III. und Wilhelm II. sinnbildlich dar, nicht als Porträts. Das Gesellschaft-Bild ist eine Zusammenstellung aus "
@@ -641,6 +641,7 @@ def main():
              hinweis="1864 · 1866 · 1870/71 · Feldwebel Luchmann"),
         dict(rubrik="Bereich 2 von 2", titel="Kaiserreich 1871–1914", href="../kaiserreich/", icon="kaiserreich", muster=True,
              bild=("geschichte/kaiserreich/bilder/titelbild.jpg", "62% 30%"),
+             video=("geschichte/kaiserreich/bilder/titelbild", "kachel-kaiserreich"),
              text="Das Deutsche Kaiserreich von der Gründung 1871 bis 1914: die drei Kaiser, die Gesellschaft zwischen "
                   "Industrie und Kulturkampf und die Politik mit Reichsverfassung, Militär und Bismarcks Bündnissystem.",
              hinweis="Kaiser · Gesellschaft · Politik"),
