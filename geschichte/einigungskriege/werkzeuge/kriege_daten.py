@@ -258,6 +258,7 @@ K1866 = {
     "ordner": "1866", "kurz": "1866", "nr": 2,
     "titelbild": ("krieg-1866.jpg", "45% 50%", "Preußische Infanterie mit Pickelhauben und ein Geschütz feuern auf "
                   "angreifende Soldaten in weißen Röcken, Fahnen mit Doppeladler"),
+    "uebergang": "kachel-1866",
     "titel": "Deutscher Krieg 1866",
     "seitentitel": "Der Deutsche Krieg 1866",
     "kicker": "Krieg 2 von 3 · Juni bis 23. August 1866",
