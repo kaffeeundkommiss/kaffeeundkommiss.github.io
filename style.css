@@ -372,6 +372,9 @@ body.kk-breit{--kk-max:1200px}
    wenn er läuft. Das Titelbild ist zugleich das Standbild. */
 .projekt .band.mit-bild .kachel-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .15s;pointer-events:none}
 .projekt.laeuft .band.mit-bild .kachel-video{opacity:1}
+/* Ladebalken (18.12.2026): sofortige Rückmeldung nach dem Antippen, bis der Clip läuft */
+.projekt.spielt:not(.laeuft) .band.mit-bild::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;z-index:2;background:rgba(255,255,255,.85);transform-origin:left;animation:kachel-laedt 1.5s ease-out forwards}
+@keyframes kachel-laedt{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion: reduce){.projekt .band.mit-bild .kachel-video{display:none}}
 
 /* Kacheln mit Seitenleiste (30.11.2026): links Kacheln, rechts eine Leiste mit aufklappbaren Punkten.
