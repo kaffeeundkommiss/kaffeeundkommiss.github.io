@@ -137,7 +137,8 @@ LUCKNER = dict(titel="Felix Graf von Luckner", href="luckner/", icon="seekrieg",
 KI_HINWEIS_EK = ("Titelbilder der beiden Bereiche: KI-generierte Illustrationen, keine historischen Fotos. Uniformen, "
                  "Ausrüstung, Geschütz, Gebäude und Fahnen sind nicht quellengeprüft und in Einzelheiten nicht historisch "
                  "genau. Plakattext und die Inschrift „REICHSTAG“ im Kaiserreich-Bild hat die KI erzeugt. Beide Bilder "
-                 "sind Zusammenstellungen, kein realer Moment, und zeigen keine bestimmte Person und keinen bestimmten Ort.")
+                 "sind Zusammenstellungen, kein realer Moment, und zeigen keine bestimmte Person und keinen bestimmten Ort. "
+                 "Die Kachel Einigungskriege spielt beim Antippen kurz einen KI-generierten Clip ohne Ton ab.")
 KI_HINWEIS_KR = ("Bilder der Kacheln: KI-generierte Illustrationen, keine historischen Fotos. Gesichter, Uniformen, Kleidung, Orden, "
                  "Fahnen und Gebäude sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Das Kaiser-Bild "
                  "stellt Wilhelm I., Friedrich III. und Wilhelm II. sinnbildlich dar, nicht als Porträts. Das Gesellschaft-Bild ist eine Zusammenstellung aus "
@@ -222,7 +223,7 @@ EK_KACHELN = [
          video=("geschichte/einigungskriege/bilder/krieg-1864", "kachel-1864"),
          text="Preußen und Österreich gegen Dänemark, im Streit um das Herzogtum Schleswig.", hinweis="Mit Reliefkarte und Personen"),
     dict(rubrik="Krieg 2 von 3", titel="Deutscher Krieg 1866", href="1866/", icon="krieg-1866", muster=True,
-         bild=("geschichte/einigungskriege/bilder/krieg-1866-kachel.jpg", "50% 50%"),  # erstes Bild des KI-Clips (Jan, 18.12.2026)
+         bild=("geschichte/einigungskriege/bilder/krieg-1866.jpg", "50% 50%"),  # erstes Bild des KI-Clips (Jan, 18.12.2026)
          video=("geschichte/einigungskriege/bilder/krieg-1866", "kachel-1866"),
          text="Preußen und Italien gegen Österreich und dessen Verbündete.", hinweis="Mit Reliefkarte und Personen"),
     dict(rubrik="Krieg 3 von 3", titel="Deutsch-Französischer Krieg 1870/71", href="1870-71/", icon="krieg-1870-71", muster=True,
@@ -624,6 +625,7 @@ def main():
     kacheln = [
         dict(rubrik="Bereich 1 von 2", titel="Einigungskriege 1864–1871", href="../einigungskriege/", icon="einigungskriege",
              muster=True, bild=("geschichte/einigungskriege/bilder/titelbild.jpg", "22% 30%"),
+             video=("geschichte/einigungskriege/bilder/titelbild", "kachel-einigungskriege"),
              text="Drei Kriege in sieben Jahren: 1864 gegen Dänemark, 1866 zwischen Preußen und Österreich, 1870/71 gegen "
                   "Frankreich. Dazu ein Soldat, der in zwei dieser Kriege kämpfte: Feldwebel Luchmann.",
              hinweis="1864 · 1866 · 1870/71 · Feldwebel Luchmann"),

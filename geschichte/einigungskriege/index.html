@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="kriege.css">
 <link rel="stylesheet" href="../reiter.css">
 <link rel="stylesheet" href="../kachel-video.css">
+<style>/* Ziel der Überblendung von einer Kachel mit Clip (geschichte/kachel-video.js), Startwerte .6 s / .35 s (ohne Kopfbild: nur Überblendung der Seite) */@view-transition{navigation:auto}::view-transition-group(kachel-einigungskriege){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(kachel-einigungskriege),::view-transition-new(kachel-einigungskriege){height:100%;object-fit:cover;overflow:clip}::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}@media (prefers-reduced-motion: reduce){@view-transition{navigation:none}}</style>
 </head>
 <body class="kk-b-gesch kk-einigung kk-breit">
 <div class="kk-leiste"><div class="kk-in">
@@ -75,7 +76,7 @@
         <span class="hinweis">Mit Reliefkarte und Personen</span>
       </a>
       <a class="projekt kk-b-gesch kk-einigung" href="1866/" data-video="kachel-1866">
-        <span class="band mit-bild"><img class="titelbild" src="../../geschichte/einigungskriege/bilder/krieg-1866-kachel.jpg" alt="" style="object-position:50% 50%" loading="lazy"><video class="kachel-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1" style="object-position:50% 50%"><source src="../../geschichte/einigungskriege/bilder/krieg-1866.webm" type="video/webm"><source src="../../geschichte/einigungskriege/bilder/krieg-1866.mp4" type="video/mp4"></video><span class="ki">KI-Bild</span><img src="../../icons/krieg-1866.svg" alt="" width="40" height="40"></span>
+        <span class="band mit-bild"><img class="titelbild" src="../../geschichte/einigungskriege/bilder/krieg-1866.jpg" alt="" style="object-position:50% 50%" loading="lazy"><video class="kachel-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1" style="object-position:50% 50%"><source src="../../geschichte/einigungskriege/bilder/krieg-1866.webm" type="video/webm"><source src="../../geschichte/einigungskriege/bilder/krieg-1866.mp4" type="video/mp4"></video><span class="ki">KI-Bild</span><img src="../../icons/krieg-1866.svg" alt="" width="40" height="40"></span>
         <span class="rubrik">Krieg 2 von 3</span>
         <span class="titel">Deutscher Krieg 1866</span>
         <span class="text">Preußen und Italien gegen Österreich und dessen Verbündete.</span>
