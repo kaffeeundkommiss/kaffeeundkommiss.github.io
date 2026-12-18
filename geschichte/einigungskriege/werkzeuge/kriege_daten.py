@@ -258,6 +258,7 @@ K1866 = {
     "ordner": "1866", "kurz": "1866", "nr": 2,
     "titelbild": ("krieg-1866.jpg", "45% 50%", "Preußische Infanterie mit Pickelhauben und ein Geschütz feuern auf "
                   "angreifende Soldaten in weißen Röcken, Fahnen mit Doppeladler"),
+    "uebergang": "kachel-1866",
     "titel": "Deutscher Krieg 1866",
     "seitentitel": "Der Deutsche Krieg 1866",
     "kicker": "Krieg 2 von 3 · Juni bis 23. August 1866",
@@ -366,6 +367,7 @@ K1870 = {
     "ordner": "1870-71", "kurz": "1870/71", "nr": 3,
     "titelbild": ("krieg-1870-71.jpg", "50% 50%", "Französische Soldaten mit Käppis hinter einer zerschossenen Mauer, "
                   "vor ihnen angreifende Infanterie mit Pickelhauben, Geschütze und Reiter, im Hintergrund eine Stadt"),
+    "uebergang": "kachel-1870-71",
     "titel": "Deutsch-Französischer Krieg 1870/71",
     "seitentitel": "Der Deutsch-Französische Krieg 1870/71",
     "kicker": "Krieg 3 von 3 · 19. Juli 1870 bis 10. Mai 1871",

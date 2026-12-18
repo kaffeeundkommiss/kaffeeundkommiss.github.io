@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="../kriege.css">
 <link rel="stylesheet" href="../../reiter.css">
 <link rel="stylesheet" href="../../einklappen.css">
+<style>/* Ziel der Überblendung von einer Kachel mit Clip (geschichte/kachel-video.js), Startwerte .6 s / .35 s */@view-transition{navigation:auto}::view-transition-group(kachel-1866){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(kachel-1866),::view-transition-new(kachel-1866){height:100%;object-fit:cover;overflow:clip}::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}@media (prefers-reduced-motion: reduce){@view-transition{navigation:none}}</style>
 </head>
 <body class="kk-b-gesch kk-einigung kk-breit">
 <!-- Erzeugt mit werkzeuge/kriegsseiten.py aus werkzeuge/kriege_daten.py, nicht von Hand ändern. -->
@@ -52,7 +53,7 @@
 
 <main>
 <header class="seitenkopf">
-<figure class="kopfbild"><div class="kopfbild-rahmen"><img src="../bilder/krieg-1866.jpg" alt="KI-generierte Illustration: Preußische Infanterie mit Pickelhauben und ein Geschütz feuern auf angreifende Soldaten in weißen Röcken, Fahnen mit Doppeladler" style="object-position:45% 50%" width="1400" height="788"><span class="ki">KI-Bild</span></div>
+<figure class="kopfbild"><div class="kopfbild-rahmen" style="view-transition-name:kachel-1866"><img src="../bilder/krieg-1866.jpg" alt="KI-generierte Illustration: Preußische Infanterie mit Pickelhauben und ein Geschütz feuern auf angreifende Soldaten in weißen Röcken, Fahnen mit Doppeladler" style="object-position:45% 50%" width="1400" height="788"><span class="ki">KI-Bild</span></div>
 <figcaption>KI-generierte Illustration, kein historisches Foto. Uniformen, Fahnen und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau; das Bild zeigt keinen bestimmten Moment.</figcaption></figure>
 <div class="kicker">Krieg 2 von 3 · Juni bis 23. August 1866</div>
 <h1>Der Deutsche Krieg 1866</h1>
