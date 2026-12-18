@@ -155,7 +155,7 @@ KI_HINWEIS_G = ("KI-generierte Illustrationen, keine historischen Fotos. Uniform
                 "genau. Das Bild der Einigungskriege und des Kaiserreichs ist eine Zusammenstellung aus Schlachtfeld und "
                 "Festsaal, kein realer Moment; Saal und Stadtansicht im Fenster hat die KI erzeugt. Das Maschinengewehr "
                 "und seine Lafette im Weltkriegs-Bild entsprechen keinem bestimmten Modell. Die Bilder zeigen keine "
-                "bestimmte Person und keinen bestimmten Ort. Die Karte Erster Weltkrieg spielt beim Antippen kurz einen "
+                "bestimmte Person und keinen bestimmten Ort. Beide Karten spielen beim Antippen kurz einen "
                 "KI-generierten Clip ohne Ton ab, der aus ihrem Bild entstanden ist.")
 KI_HINWEIS_LUFT = ("Titelbilder der beiden Seiten: KI-generierte Illustrationen, keine historischen Fotos. Luftschiff, "
                    "Flugzeug, Kennzeichen, Fliegerkleidung, Halle und Mast sind nicht quellengeprüft und entsprechen "
@@ -440,7 +440,7 @@ def raster(kacheln, pre, klasse="bereiche-raster", gross=False):
 
 
 def seite(*, pfad, titel, beschreibung, kicker, h1, einleitung, name, unter, icon, vorschau, pfadleiste, inhalt,
-          noindex=False, muster=False, banner=True):
+          noindex=False, muster=False, banner=True, ziel_uebergang=None):
     tiefe = pfad.count("/")
     pre = "../" * tiefe
     url = SITE + pfad
@@ -450,6 +450,12 @@ def seite(*, pfad, titel, beschreibung, kicker, h1, einleitung, name, unter, ico
     video_css = f'<link rel="stylesheet" href="{pre}geschichte/kachel-video.css">\n' if mit_video else ""
     video_js = f'<script src="{pre}geschichte/kachel-video.js" defer></script>\n' if mit_video else ""
     robots = '<meta name="robots" content="noindex">\n' if noindex else ""
+    # Ziel einer Kachel-Überblendung (18.12.2026): Regeln inline, eine externe Datei griff im Test nicht zuverlässig
+    ziel_css = (f'<style>/* Ziel der Überblendung von einer Kachel mit Clip (geschichte/kachel-video.js), ohne Kopfbild: '
+                f'nur Überblendung der Seite, Startwert .35 s */@view-transition{{navigation:auto}}'
+                f'::view-transition-old(root),::view-transition-new(root){{animation-duration:.35s}}'
+                f'@media (prefers-reduced-motion: reduce){{@view-transition{{navigation:none}}}}</style>\n'
+                if ziel_uebergang else "")
     kopf = ""
     if pfadleiste:
         teile = [f'<a href="{e(h)}">{e(t)}</a>' for t, h in pfadleiste]
@@ -500,7 +506,7 @@ def seite(*, pfad, titel, beschreibung, kicker, h1, einleitung, name, unter, ico
 <link rel="stylesheet" href="{SITE}schriften/schriften.css">
 <link rel="stylesheet" href="{pre}basis.css">
 <link rel="stylesheet" href="{pre}style.css">
-{video_css}</head>
+{video_css}{ziel_css}</head>
 <body class="kk-b-gesch kk-breit{' kk-einigung' if muster else ''}">
 <div class="kk-leiste"><div class="kk-in">
   <a class="kk-haus" href="{SITE}"><img src="{pre}kk-tasse.svg" alt="" width="22" height="22"><span>Kaffee und Kommiss</span></a>
@@ -589,6 +595,8 @@ def main():
         dict(rubrik="Bereich 1 von 2 · 1864–1914", titel="Einigungskriege und Kaiserreich", href="einigungskriege-kaiserreich/",
              icon="einigungskriege-kaiserreich", muster=True,
              bild=("geschichte/einigungskriege-kaiserreich/bilder/titelbild.jpg", "50% 30%"),
+             # KI-Clip (Jan, 18.12.2026); die Bereichsseite hat kein Kopfbild, dort nur Überblendung der Seite
+             video=("geschichte/einigungskriege-kaiserreich/bilder/titelbild", "kachel-einigungskriege-kaiserreich"),
              text="Wie führten die drei Einigungskriege zur Reichsgründung 1871? Feldwebel Luchmann erlebte zwei dieser "
                   "Kriege als Soldat. Der zweite Abschnitt zeigt, wie Gesellschaft, Verfassung und Bündnispolitik das "
                   "Kaiserreich bis 1914 prägten.",
@@ -650,7 +658,8 @@ def main():
         einleitung="Zwei Bereiche: die Einigungskriege von 1864 bis 1871 und das Deutsche Kaiserreich von seiner Gründung "
                    "1871 bis zum Beginn des Ersten Weltkriegs 1914.",
         name="Einigungskriege und Kaiserreich", unter="1864 bis 1914, mit Karten und Belegen", icon="einigungskriege-kaiserreich",
-        vorschau="einigungskriege", pfadleiste=[("Geschichte", G)], inhalt=inhalt, muster=True))
+        vorschau="einigungskriege", pfadleiste=[("Geschichte", G)], inhalt=inhalt, muster=True,
+        ziel_uebergang="kachel-einigungskriege-kaiserreich"))
 
     # 3. Fünf Bereiche des Ersten Weltkriegs
     for b in WK_BEREICHE:
