@@ -366,15 +366,16 @@ def kachel(k, pre, gross=False):
 
 
 def mit_video(k, band, pre):
-    """Kurzclip beim Antippen (geschichte/kachel-video.js), Standbild = Titelbild. Gibt (band, data-video-Attribut)."""
+    """Kurzclip beim Antippen (geschichte/kachel-video.js), Standbild = Titelbild. Gibt (band, data-video-Attribut).
+    MP4 (H.264) zuerst: auf iPhone/iPad hardwaredekodiert und sicher abspielbar, WebM nur als Ersatz."""
     if not k.get("video"):
         return band, ""
     vpfad, vname = k["video"]
     pos = k["bild"][1]
     band = band.replace('<span class="ki">', (
         f'<video class="kachel-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1" '
-        f'style="object-position:{e(pos)}"><source src="{pre}{e(vpfad)}.webm" type="video/webm">'
-        f'<source src="{pre}{e(vpfad)}.mp4" type="video/mp4"></video><span class="ki">'), 1)
+        f'style="object-position:{e(pos)}"><source src="{pre}{e(vpfad)}.mp4" type="video/mp4">'
+        f'<source src="{pre}{e(vpfad)}.webm" type="video/webm"></video><span class="ki">'), 1)
     return band, f' data-video="{e(vname)}"'
 
 
