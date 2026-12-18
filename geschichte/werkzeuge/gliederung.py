@@ -142,7 +142,8 @@ KI_HINWEIS_EK = ("Titelbilder der beiden Bereiche: KI-generierte Illustrationen,
 KI_HINWEIS_KR = ("Bilder der Kacheln: KI-generierte Illustrationen, keine historischen Fotos. Gesichter, Uniformen, Kleidung, Orden, "
                  "Fahnen und Gebäude sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Das Kaiser-Bild "
                  "stellt Wilhelm I., Friedrich III. und Wilhelm II. sinnbildlich dar, nicht als Porträts. Das Gesellschaft-Bild ist eine Zusammenstellung aus "
-                 "Fabrik, Eisenbahn und Kundgebung, kein realer Moment; Transparent und Zeitungstitel hat die KI erzeugt.")
+                 "Fabrik, Eisenbahn und Kundgebung, kein realer Moment; Transparent und Zeitungstitel hat die KI erzeugt. "
+                 "Die Kachel Gesellschaft spielt beim Antippen kurz einen KI-generierten Clip ohne Ton ab.")
 KI_HINWEIS_KRIEGE = ("Bilder der vier Kacheln: KI-generierte Illustrationen, keine historischen Fotos. Uniformen, Fahnen, "
                      "Geschütze und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Die Bilder "
                      "zeigen keinen bestimmten Moment und keine bestimmte Person, auch nicht Wilhelm Luchmann. Das Wegschild "
@@ -245,6 +246,7 @@ KR_KACHELN = [
          hinweis="Mit Karte und Lesarten"),
     dict(titel="Gesellschaft", href="gesellschaft/", icon="kaiserreich", muster=True,
          bild=("geschichte/kaiserreich/bilder/gesellschaft.jpg", "55% 30%"),
+         video=("geschichte/kaiserreich/bilder/gesellschaft", "kachel-gesellschaft"),
          text="Vom Agrarland zum Industriestaat: Lohnarbeit, Sozialversicherung, Kulturkampf, "
               "Juden und Frauenbewegung von 1871 bis 1914.",
          hinweis="Mit Lesarten"),
