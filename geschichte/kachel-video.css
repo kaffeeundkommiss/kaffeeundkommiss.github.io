@@ -7,7 +7,7 @@
    Startwerte zum Anpassen: .6 s Morphing, .35 s Überblendung des Rests. Neue Kachel: Namen unten ergänzen. */
 @view-transition{navigation:auto}
 ::view-transition-group(kachel-1864),::view-transition-group(kachel-bullecourt),::view-transition-group(kachel-seeschlachten),
-::view-transition-group(kachel-weltkrieg),::view-transition-group(kachel-luckner),::view-transition-group(kachel-u-boot),::view-transition-group(kachel-kaperfahrten),::view-transition-group(kachel-juenger),::view-transition-group(kachel-ostfront),::view-transition-group(kachel-gaskrieg),::view-transition-group(kachel-1866),::view-transition-group(kachel-1870-71){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-group(kachel-weltkrieg),::view-transition-group(kachel-luckner),::view-transition-group(kachel-u-boot),::view-transition-group(kachel-kaperfahrten),::view-transition-group(kachel-juenger),::view-transition-group(kachel-ostfront),::view-transition-group(kachel-gaskrieg),::view-transition-group(kachel-1866),::view-transition-group(kachel-1870-71),::view-transition-group(kachel-einigungskriege){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 ::view-transition-old(kachel-1864),::view-transition-new(kachel-1864),::view-transition-old(kachel-bullecourt),
 ::view-transition-new(kachel-bullecourt),::view-transition-old(kachel-seeschlachten),::view-transition-new(kachel-seeschlachten),
 ::view-transition-old(kachel-weltkrieg),::view-transition-new(kachel-weltkrieg),
@@ -18,6 +18,7 @@
 ::view-transition-old(kachel-ostfront),::view-transition-new(kachel-ostfront),
 ::view-transition-old(kachel-gaskrieg),::view-transition-new(kachel-gaskrieg),
 ::view-transition-old(kachel-1866),::view-transition-new(kachel-1866),
-::view-transition-old(kachel-1870-71),::view-transition-new(kachel-1870-71){height:100%;object-fit:cover;overflow:clip}
+::view-transition-old(kachel-1870-71),::view-transition-new(kachel-1870-71),
+::view-transition-old(kachel-einigungskriege),::view-transition-new(kachel-einigungskriege){height:100%;object-fit:cover;overflow:clip}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
 @media (prefers-reduced-motion: reduce){@view-transition{navigation:none}}
