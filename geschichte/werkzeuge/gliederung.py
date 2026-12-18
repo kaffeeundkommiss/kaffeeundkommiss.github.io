@@ -147,7 +147,7 @@ KI_HINWEIS_KRIEGE = ("Bilder der vier Kacheln: KI-generierte Illustrationen, kei
                      "Geschütze und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Die Bilder "
                      "zeigen keinen bestimmten Moment und keine bestimmte Person, auch nicht Wilhelm Luchmann. Das Wegschild "
                      "im Luchmann-Bild hat die KI erzeugt; Regiment Nr. 12 und III. Bataillon passen zu seiner Einheit. Die Kacheln "
-                     "1864, 1866 und 1870/71 spielen beim Antippen kurz einen KI-generierten Clip ohne Ton ab.")
+                     "1864, 1866 und 1870/71 sowie Luchmann spielen beim Antippen kurz einen KI-generierten Clip ohne Ton ab.")
 # Geschichte-Übersicht: ein Satz über beide Karten, Einzelheiten aufklappbar (Überarbeitungsplan 12/2026, AP 1.2)
 KI_HINWEIS_G_KURZ = "Beide Titelbilder sind KI-generierte Symbolbilder und zeigen keine dokumentierte historische Szene."
 KI_HINWEIS_G = ("KI-generierte Illustrationen, keine historischen Fotos. Uniformen, "
@@ -232,6 +232,7 @@ EK_KACHELN = [
          text="Frankreich gegen die deutschen Staaten unter preußischer Führung.", hinweis="Mit Reliefkarte und Personen"),
     dict(rubrik="Ein Soldat in zwei Kriegen", titel="Feldwebel Luchmann 1866 und 1870/71", href=SITE + "luchmann187071/",
          icon="luchmann", muster=True, bild=("geschichte/einigungskriege/bilder/luchmann.jpg", "50% 22%"),
+         video=("geschichte/einigungskriege/bilder/luchmann", "kachel-luchmann"),
          text="Ein Soldat aus Brandenburg schrieb seine Erlebnisse später in einem Heft nieder; Karten folgen seinem Text.",
          hinweis="Mit Karten und Quellenabgleich"),
 ]
