@@ -367,6 +367,7 @@ K1870 = {
     "ordner": "1870-71", "kurz": "1870/71", "nr": 3,
     "titelbild": ("krieg-1870-71.jpg", "50% 50%", "Französische Soldaten mit Käppis hinter einer zerschossenen Mauer, "
                   "vor ihnen angreifende Infanterie mit Pickelhauben, Geschütze und Reiter, im Hintergrund eine Stadt"),
+    "uebergang": "kachel-1870-71",
     "titel": "Deutsch-Französischer Krieg 1870/71",
     "seitentitel": "Der Deutsch-Französische Krieg 1870/71",
     "kicker": "Krieg 3 von 3 · 19. Juli 1870 bis 10. Mai 1871",
