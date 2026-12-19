@@ -67,7 +67,9 @@ RICHTHOFEN = dict(titel="Der „Rote Baron“ und sein Jagdgeschwader 1916–191
                   text="Manfred von Richthofen gilt als erfolgreichster Jagdflieger des Krieges. Eine Karte zeigt, wo seine "
                        "Einheit an der Westfront lag; dazu Seiten zu einzelnen Ereignissen bis zu seinem Tod 1918.",
                   hinweis="Mit Karte und Ereignisseiten",
-                  bild=("geschichte/erster-weltkrieg/bilder/kacheln/richthofen.jpg", "50% 30%"))
+                  bild=("geschichte/erster-weltkrieg/bilder/kacheln/richthofen.jpg", "50% 30%"),
+                  # KI-Clip (Jan, 19.12.2026, Hochformat); Zielseite im Repo erster-Weltkrieg ohne Kopfbild
+                  video=("geschichte/erster-weltkrieg/bilder/kacheln/richthofen", "kachel-richthofen"))
 
 UBOOT = dict(titel="Der U-Boot-Krieg 1914–1918", href="u-boot-krieg/", icon="seekrieg",
              text="Deutsche U-Boote versenkten Tausende Handelsschiffe. Der uneingeschränkte U-Boot-Krieg ab Februar 1917 "
@@ -112,7 +114,9 @@ LUFTSCHIFFE = dict(titel="Luftschiffe 1914–1918", href="luftschiffe/", icon="l
                    text="Die Zeppelinangriffe auf England von 1915 bis 1918, die Afrika-Fahrt von L 59 im November 1917 "
                         "und zwei Kommandanten: Peter Strasser und Heinrich Mathy.",
                    hinweis="Mit zwei Karten und Lesarten",
-                   bild=("geschichte/erster-weltkrieg/bilder/kacheln/luftschiffe.jpg", "50% 22%"))
+                   bild=("geschichte/erster-weltkrieg/bilder/kacheln/luftschiffe.jpg", "50% 22%"),
+                   # KI-Clip (Jan, 19.12.2026, Hochformat); Zielseite ohne Kopfbild
+                   video=("geschichte/erster-weltkrieg/bilder/kacheln/luftschiffe", "kachel-luftschiffe"))
 
 # Kapitel Kaperfahrten (seit 01.12.2026, seit 02.12.2026 im Bereich Seekrieg als eigener Abschnitt „Kaperfahrten“
 # mit der Vertiefung Luckner).
@@ -161,7 +165,7 @@ KI_HINWEIS_G = ("KI-generierte Illustrationen, keine historischen Fotos. Uniform
 KI_HINWEIS_LUFT = ("Titelbilder der beiden Seiten: KI-generierte Illustrationen, keine historischen Fotos. Luftschiff, "
                    "Flugzeug, Kennzeichen, Fliegerkleidung, Halle und Mast sind nicht quellengeprüft und entsprechen "
                    "keinem bestimmten Typ. Die Bilder zeigen keine bestimmte Person, auch nicht Manfred von Richthofen, "
-                   "und keinen bestimmten Ort.")
+                   "und keinen bestimmten Ort. Beide Kacheln spielen beim Antippen kurz einen KI-generierten Clip ohne Ton ab.")
 KI_HINWEIS_WK_KR = ("Bilder der drei Kacheln: KI-generierte Illustrationen, keine historischen Fotos. Gesichter, Uniformen, "
                     "Orden, Karten, Fahne und Gebäude sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. "
                     "Das Kaiser-Bild stellt Wilhelm II. sinnbildlich dar, das Bild am Kartentisch Hindenburg und Ludendorff; "
