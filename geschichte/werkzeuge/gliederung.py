@@ -544,8 +544,16 @@ def abschnitt(gid, titel, koerper, sichtbar=True):
             f'{koerper}\n  </section>\n')
 
 
-def bezuege(gid, titel, eintraege):
+def bezuege(gid, titel, eintraege, zusatz=None):
+    """zusatz=(bereichsklasse, hinweis): Block deutlich als Zusatz außerhalb des Hauptbereichs absetzen
+    (Geschichte-Übersicht, 21.12.2026): Marke „Zusatz“, Farbe des Zielbereichs, Trennlinie, Hinweissatz."""
     a = "\n".join(f'      <a href="{e(h)}"><b>{e(t)}</b><span>{e(s)}</span></a>' for t, h, s in eintraege)
+    if zusatz:
+        klasse, hinweis = zusatz
+        return (f'  <section class="bezuege zusatz {klasse}" aria-labelledby="{gid}">\n'
+                f'    <h2 class="gruppe" id="{gid}"><span class="zusatz-marke">Zusatz</span> {e(titel)}</h2>\n'
+                f'    <p class="zusatz-hinweis">{e(hinweis)}</p>\n'
+                f'    <div class="bezug-liste">\n{a}\n    </div>\n  </section>\n')
     return (f'  <section class="bezuege" aria-labelledby="{gid}">\n    <h2 class="gruppe" id="{gid}">{e(titel)}</h2>\n'
             f'    <div class="bezug-liste">\n{a}\n    </div>\n  </section>\n')
 
@@ -629,7 +637,7 @@ def main():
         ("Wie der Bundestag über Auslandseinsätze entscheidet", SITE + "sicherheitspolitik/bundeswehr/#parlament",
          "Heute entscheidet der Bundestag über bewaffnete Auslandseinsätze. Wie es dazu kam und wie ein Mandat entsteht, "
          "zeigt der Abschnitt „Parlamentsarmee“."),
-    ])
+    ], zusatz=("kk-b-sipo", "Außerhalb des Zeitraums 1864–1918: Beide Seiten gehören zum Bereich Sicherheitspolitik."))
     besch = ("Geschichte von 1864 bis 1918 in zwei Bereichen: Einigungskriege und Kaiserreich 1864–1914 sowie der Erste "
              "Weltkrieg 1914–1918 mit Landkrieg, Luftkrieg, Seekrieg, Übersee und dem Kaiserreich im Krieg, jede Angabe mit Quelle.")
     schreiben("geschichte/index.html", seite(
