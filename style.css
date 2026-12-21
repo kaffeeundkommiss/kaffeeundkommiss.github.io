@@ -487,3 +487,12 @@ body.kk-b-sipo .themen .projekt .band.mit-bild{height:120px}
 @media (max-width:640px){.projekt.kk-ukraine .band{height:88px}.projekt.kk-ukraine .band img{width:44px;height:54px}}
 /* Sicherheitspolitik-Übersicht: Bundeswehr breit, darunter drei Kacheln in einer Reihe (15.12.2026) */
 @media (min-width:900px){.projekte.drei{grid-template-columns:repeat(3,1fr)}}
+/* Geschichte-Übersicht (21.12.2026): „Militär und Politik nach 1945“ als Zusatz deutlich vom Hauptbereich 1864–1918 absetzen.
+   Trennlinie mit Abstand, Marke „Zusatz“ und Farbe des Zielbereichs Sicherheitspolitik (kk-b-sipo), schlichtere Karten.
+   Startwerte: Abstand 16 px + 24 px, Linie 2 px, Titel 16 px. */
+.bezuege.zusatz{margin-top:16px;padding-top:24px;border-top:2px solid var(--kk-linie);gap:10px}
+.bezuege.zusatz .gruppe{color:var(--kk-akzent)} /* kk-b-sipo setzt keine eigene Schriftfarbe, sonst erbt das Dunkelschema Rot */
+.zusatz-marke{display:inline-block;padding:4px 7px;background:var(--kk-akzent);color:var(--kk-grund);font:500 11px/1 var(--kk-mono);letter-spacing:.08em}
+.zusatz-hinweis{margin:0;font-size:14px;line-height:1.45;color:var(--kk-grau)}
+.bezuege.zusatz .bezug-liste a{background:transparent;border-top-width:1px;border-left:3px solid var(--kk-akzent)}
+.bezuege.zusatz .bezug-liste a b{font-size:16px}
