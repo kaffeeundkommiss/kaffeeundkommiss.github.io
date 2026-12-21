@@ -1,6 +1,6 @@
 {
- "erstellt": "2026-12-14T09:07+0100",
- "umfragen_stand": "2026-12-13T14:58:00+01:00",
+ "erstellt": "2026-12-21T09:11+0100",
+ "umfragen_stand": "2026-12-21T00:40:13+01:00",
  "regeln": {
   "sperrklausel": 5,
   "fenster_tage": 90,
@@ -22,7 +22,7 @@
    "url": "https://www.wahlrecht.de/termine.htm"
   }
  ],
- "historie_stand": "2026-12-14",
+ "historie_stand": "2026-12-21",
  "parlamente": [
   {
    "id": "bund",
@@ -69,17 +69,61 @@
    "umfragen": [
     {
      "institut": "INSA",
-     "datum": "2026-12-13",
-     "befragte": 1204,
+     "datum": "2026-12-20",
+     "befragte": 1211,
      "werte": {
       "AfD": 29.0,
-      "CDU/CSU": 19.0,
+      "CDU/CSU": 20.0,
       "SPD": 15.0,
-      "Grüne": 14.0,
+      "Grüne": 13.0,
       "Linke": 10.0,
       "Sonstige": 7.0,
       "FDP": 3.0,
       "BSW": 3.0
+     }
+    },
+    {
+     "institut": "Verian (Emnid)",
+     "datum": "2026-12-18",
+     "befragte": 1475,
+     "werte": {
+      "AfD": 29.0,
+      "CDU/CSU": 20.0,
+      "Grüne": 16.0,
+      "SPD": 13.0,
+      "Linke": 11.0,
+      "Sonstige": 5.0,
+      "FDP": 3.0,
+      "BSW": 3.0
+     }
+    },
+    {
+     "institut": "YouGov",
+     "datum": "2026-12-15",
+     "befragte": 1833,
+     "werte": {
+      "AfD": 28.0,
+      "CDU/CSU": 20.0,
+      "Grüne": 15.0,
+      "SPD": 14.0,
+      "Linke": 9.0,
+      "Sonstige": 6.0,
+      "FDP": 5.0,
+      "BSW": 4.0
+     }
+    },
+    {
+     "institut": "Forsa",
+     "datum": "2026-12-15",
+     "befragte": 2501,
+     "werte": {
+      "AfD": 29.0,
+      "CDU/CSU": 19.0,
+      "Grüne": 16.0,
+      "SPD": 14.0,
+      "Linke": 11.0,
+      "Sonstige": 8.0,
+      "FDP": 3.0
      }
     },
     {
@@ -109,20 +153,6 @@
       "Sonstige": 10.0,
       "Linke": 10.0,
       "FDP": 3.0
-     }
-    },
-    {
-     "institut": "Forsa",
-     "datum": "2026-12-08",
-     "befragte": 2506,
-     "werte": {
-      "AfD": 26.0,
-      "CDU/CSU": 21.0,
-      "Grüne": 16.0,
-      "SPD": 14.0,
-      "Linke": 10.0,
-      "Sonstige": 9.0,
-      "FDP": 4.0
      }
     },
     {
@@ -182,35 +212,6 @@
       "Linke": 10.0,
       "Sonstige": 8.0,
       "FDP": 3.5
-     }
-    },
-    {
-     "institut": "Verian (Emnid)",
-     "datum": "2026-11-20",
-     "befragte": 1472,
-     "werte": {
-      "AfD": 28.0,
-      "CDU/CSU": 20.0,
-      "Grüne": 15.0,
-      "SPD": 14.0,
-      "Linke": 10.0,
-      "Sonstige": 6.0,
-      "FDP": 4.0,
-      "BSW": 3.0
-     }
-    },
-    {
-     "institut": "YouGov",
-     "datum": "2026-11-17",
-     "befragte": 1790,
-     "werte": {
-      "AfD": 29.0,
-      "CDU/CSU": 19.0,
-      "SPD": 15.0,
-      "Grüne": 15.0,
-      "Linke": 10.0,
-      "Sonstige": 7.0,
-      "FDP": 5.0
      }
     },
     {
@@ -1349,6 +1350,21 @@
     "url": "https://de.wikipedia.org/wiki/Senat_von_Berlin"
    },
    "umfragen": [
+    {
+     "institut": "Civey",
+     "datum": "2026-12-20",
+     "befragte": 2500,
+     "werte": {
+      "Linke": 24.0,
+      "AfD": 19.0,
+      "CDU": 19.0,
+      "Grüne": 14.0,
+      "SPD": 10.0,
+      "Sonstige": 7.0,
+      "BSW": 4.0,
+      "FDP": 3.0
+     }
+    },
     {
      "institut": "Infratest dimap",
      "datum": "2026-12-02",
