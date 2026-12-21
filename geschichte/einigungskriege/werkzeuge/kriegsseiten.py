@@ -289,6 +289,7 @@ def seite(k):
 <script src="../../einklappen.js"></script>
 <script src="../../reiter.js"></script>
 <script src="../../../link-teilen.js?v=1" defer></script>
+<script src="https://kaffeeundkommiss.github.io/suche.js" defer></script>
 </body>
 </html>
 ''')

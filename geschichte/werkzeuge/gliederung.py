@@ -532,7 +532,8 @@ def seite(*, pfad, titel, beschreibung, kicker, h1, einleitung, name, unter, ico
 <footer class="kk-fuss"><div class="kk-in">
   <p><a href="{SITE}">Kaffee und Kommiss</a>: Geschichte, Sicherheitspolitik und Politik mit Quellen. Private, nichtkommerzielle Zusammenstellung. Fehler gefunden? <a href="{SITE}kontakt/">Bitte mit Quelle melden</a>. <a href="{SITE}kontakt/#impressum">Impressum</a> · <a href="{SITE}kontakt/#datenschutz">Datenschutz</a></p>
 </div></footer>
-{video_js}</body>
+{video_js}<script src="https://kaffeeundkommiss.github.io/suche.js" defer></script>
+</body>
 </html>
 '''
 
