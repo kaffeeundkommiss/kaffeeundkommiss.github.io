@@ -488,6 +488,7 @@ def seite(*, pfad, titel, beschreibung, kicker, h1, einleitung, name, unter, ico
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src \'self\' https://kaffeeundkommiss.github.io; script-src \'self\' https://kaffeeundkommiss.github.io \'unsafe-inline\'; style-src \'self\' https://kaffeeundkommiss.github.io \'unsafe-inline\'; img-src \'self\' https://kaffeeundkommiss.github.io data: blob:; font-src \'self\' https://kaffeeundkommiss.github.io data:; connect-src \'self\' https://kaffeeundkommiss.github.io https://api.dawum.de; media-src \'self\' https://kaffeeundkommiss.github.io blob:; object-src \'none\'; base-uri \'self\'; form-action \'self\'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Erzeugt mit geschichte/werkzeuge/gliederung.py, dort ändern -->
 <title>{e(titel)} · Kaffee und Kommiss</title>
@@ -530,7 +531,7 @@ def seite(*, pfad, titel, beschreibung, kicker, h1, einleitung, name, unter, ico
 </main>
 
 <footer class="kk-fuss"><div class="kk-in">
-  <p><a href="{SITE}">Kaffee und Kommiss</a>: Geschichte, Sicherheitspolitik und Politik mit Quellen. Private, nichtkommerzielle Zusammenstellung. Fehler gefunden? <a href="{SITE}kontakt/">Bitte mit Quelle melden</a>. <a href="{SITE}kontakt/#impressum">Impressum</a> · <a href="{SITE}kontakt/#datenschutz">Datenschutz</a></p>
+  <p><a href="{SITE}">Kaffee und Kommiss</a>: Geschichte, Sicherheitspolitik und Politik mit Quellen. Private, nichtkommerzielle Zusammenstellung, mit KI erstellt (<a href="https://kaffeeundkommiss.github.io/ueber/">Über diese Seite</a>). Fehler gefunden? <a href="{SITE}kontakt/">Bitte mit Quelle melden</a>. <a href="{SITE}kontakt/#impressum">Impressum</a> · <a href="{SITE}kontakt/#datenschutz">Datenschutz</a></p>
 </div></footer>
 {video_js}<script src="https://kaffeeundkommiss.github.io/suche.js" defer></script>
 </body>
