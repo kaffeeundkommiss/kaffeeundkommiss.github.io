@@ -1,6 +1,6 @@
 nr,bereich,text,anker,quelle,quelle_url
-1,Kyjiw,"Autobombe im Zentrum von Kyjiw mit vier Toten, darunter ein General; kein Luftangriff. Weitere Angriffe auf Kyjiw ohne gemeldete Tote.",kyjiw,Reuters; Kyiv Post; Al Jazeera,https://www.reuters.com/world/europe/russian-strikes-kill-six-ukraine-hit-kyiv-bridge-2026-12-11/
-2,Gebiet,"visua.no hat die DeepState-Monatsreihe rückwirkend leicht revidiert; Werte übernommen.",front,"DeepState, aufbereitet von visua.no",https://visua.no/en/charts/deepstate-monthly-change/
-3,Diplomatie,Russland kündigt drei Feiertagswaffenruhen zwischen 24.12. und 08.01. an; die Ukraine hatte den Vorschlag unterstützt.,diplomatie,France 24/AFP; Reuters,https://www.france24.com/en/europe/20261214-russia-pledges-three-holiday-ceasefires-in-ukraine
-4,Zivil,"Neuer UN-Halbjahresbericht (Juni–November) erschienen; der Monatsbericht November steht noch aus, die Monatsreihe bleibt auf Oktober.",zivil,UN HRMMU,https://ukraine.ohchr.org/en/In-Ukraine-Civilian-Harm-Highest-since-2022-New-UN-Human-Rights-Report-Finds
-5,Soldaten,Keine neue offizielle Angabe zu getöteten ukrainischen Soldaten seit Februar 2026.,militaer,Russia Matters (08.12.2026); Al Jazeera (05.02.2026),https://www.russiamatters.org/news/russia-ukraine-war-report-card/russia-ukraine-war-report-card-dec-8-2026
+1,Zivil,"Neuer UN-Monatsbericht: November-Wert ergänzt, September und Oktober nach oben korrigiert.",zivil,UN HRMMU (16.12.2026); visua.no,https://ukraine.ohchr.org/en/Protection-of-Civilians-in-Armed-Conflict-November-2026
+2,Kyjiw,"Raketenangriff auf Kyjiw am 15.12. mit sieben Toten, viele davon an einer Bushaltestelle.",kyjiw,Kyiv Post; AFP,https://www.kyivpost.com/post/93060
+3,Diplomatie,Größter Gefangenenaustausch des Krieges begonnen; Selenskyj wirbt für eine durchgehende Waffenruhe vom 24.12. bis 08.01.,diplomatie,CNN; Interfax-Ukraine,https://en.interfax.com.ua/news/general/1254786.html
+4,Taktik,Ukraine greift die Krim-Brücke binnen drei Tagen zweimal an.,taktik,CBS News; ABC News,https://abcnews.com/International/ukraine-targets-crimea-bridge-200-munitions-russia-aligned/story?id=139070452
+5,Luftkrieg,"visua.no-Reihen zu Drohnen, Raketen und Gebiet unverändert (Stand November).",luftkrieg,"Luftwaffe via Petro Ivaniuk bzw. DeepState, aufbereitet von visua.no",https://visua.no/
