@@ -314,7 +314,7 @@
 
     var leiste_ = el("div", { "class": "kk-suche-filter", role: "group", "aria-label": "Bereich" });
     leiste_.appendChild(knopfFilter("", "Alle", alle.length));
-    ["g", "s", "p", "w"].forEach(function (b) {
+    ["p", "w", "s", "g"].forEach(function (b) {
       if (zahl[b] || b === filter) leiste_.appendChild(knopfFilter(b, BEREICHE[b], zahl[b] || 0));
     });
     liste.appendChild(leiste_);
