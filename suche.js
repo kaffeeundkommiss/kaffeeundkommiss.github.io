@@ -191,6 +191,61 @@
     return erg;
   }
 
+  /* ---------- Tippfehler: Ersatzvorschlag, wenn nichts gefunden wird ---------- */
+  var wortschatz = null;
+  function wortschatzAufbauen() {
+    wortschatz = {};
+    seiten.forEach(function (s) {
+      (s.ft + " " + s.fh.join(" ")).split(/[^a-z0-9ß-]+/).forEach(function (w) {
+        w = w.replace(/^-+|-+$/g, "");
+        if (w.length < 3) return;
+        if (!wortschatz[w]) wortschatz[w] = w;
+        var t = w.split("-");
+        if (t.length > 1) {
+          var zwei = t[0] + "-" + t[1];
+          // „uboot“ → „u-boot“, „ubootkrieg“ → „u-boot-krieg“
+          if (!wortschatz[t[0] + t[1]]) wortschatz[t[0] + t[1]] = zwei;
+          if (!wortschatz[t.join("")]) wortschatz[t.join("")] = w;
+          t.forEach(function (x) { if (x.length >= 4 && !wortschatz[x]) wortschatz[x] = x; });
+        }
+      });
+    });
+  }
+  function abstand(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var v = [], i, j;
+    for (j = 0; j <= b.length; j++) v[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var vorher = v[0], kleinste = i;
+      v[0] = i;
+      for (j = 1; j <= b.length; j++) {
+        var t = v[j];
+        v[j] = Math.min(v[j] + 1, v[j - 1] + 1, vorher + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+        vorher = t;
+        if (v[j] < kleinste) kleinste = v[j];
+      }
+      if (kleinste > max) return max + 1;
+    }
+    return v[b.length];
+  }
+  function korrektur(q) {
+    if (!wortschatz) wortschatzAufbauen();
+    var geaendert = false;
+    var neu = woerter(q).map(function (w) {
+      if (wortschatz[w] === w) return w;
+      if (wortschatz[w]) { geaendert = true; return wortschatz[w]; }
+      if (w.length < 4) return w;
+      var max = w.length >= 7 ? 2 : 1, best = null, bd = max + 1;
+      for (var k in wortschatz) {
+        var d = abstand(w, k, max);
+        if (d < bd) { bd = d; best = wortschatz[k]; if (d === 1 && max === 1) break; }
+      }
+      if (best) { geaendert = true; return best; }
+      return w;
+    });
+    return geaendert ? neu.join(" ") : null;
+  }
+
   /* ---------- Anzeige ---------- */
   function markiert(text, ft, ws) {
     // Fundstellen sammeln und zusammenführen
@@ -249,7 +304,11 @@
       liste.appendChild(el("p", { "class": "kk-suche-hinweis", text: "Bitte mindestens zwei Zeichen eingeben." }));
       return;
     }
-    var alle = suchen(q);
+    var alle = suchen(q), ersatz = null;
+    if (!alle.length) {
+      ersatz = korrektur(q);
+      if (ersatz) { alle = suchen(ersatz); if (alle.length) ws = woerter(ersatz); else ersatz = null; }
+    }
     var zahl = { "": alle.length };
     alle.forEach(function (e) { zahl[e.s.b] = (zahl[e.s.b] || 0) + 1; });
 
@@ -259,6 +318,7 @@
       if (zahl[b] || b === filter) leiste_.appendChild(knopfFilter(b, BEREICHE[b], zahl[b] || 0));
     });
     liste.appendChild(leiste_);
+    if (ersatz) liste.appendChild(el("p", { "class": "kk-suche-hinweis", text: "Keine Treffer für „" + q.trim() + "“. Gezeigt werden Treffer für „" + ersatz + "“." }));
 
     treffer = filter ? alle.filter(function (e) { return e.s.b === filter; }) : alle;
     ansage.textContent = treffer.length ? treffer.length + " Treffer" + (filter ? " in " + BEREICHE[filter] : "") : "Keine Treffer";
