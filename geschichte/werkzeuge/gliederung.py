@@ -518,7 +518,7 @@ def seite(*, pfad, titel, beschreibung, kicker, h1, einleitung, name, unter, ico
 <body class="kk-b-gesch kk-breit{' kk-einigung' if muster else ''}">
 <div class="kk-leiste"><div class="kk-in">
   <a class="kk-haus" href="{SITE}"><img src="{pre}kk-tasse.svg" alt="" width="22" height="22"><span>Kaffee und Kommiss</span></a>
-  <nav class="kk-bereiche" aria-label="Bereiche"><a href="{G}" aria-current="true">Geschichte</a><a href="{SITE}sicherheitspolitik/"><span class="kk-lang">Sicherheitspolitik</span><span class="kk-kurz">Sicherheit</span></a><a href="{SITE}politik/">Politik</a></nav>
+  <nav class="kk-bereiche" aria-label="Bereiche"><a href="{SITE}politik/">Politik</a><a href="{SITE}sicherheitspolitik/"><span class="kk-lang">Sicherheitspolitik</span><span class="kk-kurz">Sicherheit</span></a><a href="{G}" aria-current="true">Geschichte</a></nav>
 </div></div>
 {kopf}
 <main>
@@ -531,7 +531,7 @@ def seite(*, pfad, titel, beschreibung, kicker, h1, einleitung, name, unter, ico
 </main>
 
 <footer class="kk-fuss"><div class="kk-in">
-  <p><a href="{SITE}">Kaffee und Kommiss</a>: Geschichte, Sicherheitspolitik und Politik mit Quellen. Private, nichtkommerzielle Zusammenstellung, mit KI erstellt (<a href="https://kaffeeundkommiss.github.io/ueber/">Über diese Seite</a>). Fehler gefunden? <a href="{SITE}kontakt/">Bitte mit Quelle melden</a>. <a href="{SITE}kontakt/#impressum">Impressum</a> · <a href="{SITE}kontakt/#datenschutz">Datenschutz</a></p>
+  <p><a href="{SITE}">Kaffee und Kommiss</a>: Politik, Sicherheitspolitik und Geschichte mit Quellen. Private, nichtkommerzielle Zusammenstellung, mit KI erstellt (<a href="https://kaffeeundkommiss.github.io/ueber/">Über diese Seite</a>). Fehler gefunden? <a href="{SITE}kontakt/">Bitte mit Quelle melden</a>. <a href="{SITE}kontakt/#impressum">Impressum</a> · <a href="{SITE}kontakt/#datenschutz">Datenschutz</a></p>
 </div></footer>
 {video_js}<script src="https://kaffeeundkommiss.github.io/suche.js" defer></script>
 </body>
