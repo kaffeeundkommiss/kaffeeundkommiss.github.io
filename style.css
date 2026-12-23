@@ -472,7 +472,21 @@ body.kk-b-sipo .themen .projekt .band.mit-bild{height:120px}
 .startgruppe.hintergrund{margin-top:24px}
 .projekt .band.hoch{height:220px}
 @media (max-width:760px){.projekt .band.hoch{height:120px}}
-.projekt.kommentar{--kk-akzent:var(--kk-tinte)}
+/* Kommentar (Entwurf B, Jan 23.12.2026): dunkle Kachel in Tinte mit goldener Kante, Marke „Kommentar · Meinung des Autors“.
+   Feste Farben, damit die Kachel in hellem und dunklem Modus gleich aussieht. Startwerte: Kante 6 px, Anführungszeichen 200 px bei 12 % Deckkraft. */
+.projekt.kommentar{--kk-akzent:#CBB18C;position:relative;overflow:hidden;padding:22px 26px;background:#23211C;color:#FFFDF8;border:1px solid #23211C;border-left:6px solid #CBB18C}
+.projekt.kommentar::after{content:"\201E";position:absolute;right:22px;top:-40px;font:700 200px/1 Georgia,"Times New Roman",serif;color:#FFFDF8;opacity:.12;pointer-events:none}
+.projekt.kommentar .rubrik{margin-top:0;color:#CBB18C}
+.projekt.kommentar .titel,.projekt.kommentar .text{position:relative;color:#FFFDF8}
+.projekt.kommentar .hinweis{color:#CBB18C}
+.projekt.kommentar:hover{border-color:#CBB18C}
+.kommentar-kopf{background:#23211C;color:#FFFDF8;padding:22px 28px;border-left:6px solid #CBB18C}
+.kommentar-kopf .marke{font:600 12px/1.2 var(--kk-mono);letter-spacing:.14em;text-transform:uppercase;color:#CBB18C}
+.kommentar-kopf h1{color:#FFFDF8;margin:8px 0 6px}
+.kommentar-kopf p{color:#FFFDF8}
+.kommentar-kopf .autor{font:13px/1.4 var(--kk-mono);color:#CBB18C}
+.kommentar-hinweis{margin:16px 0;padding:10px 14px;border-left:4px solid #CBB18C;background:var(--kk-akzent-hell);font-size:14px;line-height:1.5}
+.kommentar-bezug{font-size:14px}
 
 /* Ukraine-Kachel auf der Sicherheitspolitik-Übersicht (15.12.2026, Wunsch Jan): Kopf in den Flaggenfarben
    statt Tarnmuster, Dreizack als eigene Zeichnung (icons/tryzub.svg). Startwerte: Kopf 112 px, Rahmen 2 px. */
