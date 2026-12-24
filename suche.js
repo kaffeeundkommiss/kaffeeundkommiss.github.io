@@ -447,3 +447,15 @@
     if (e.key === "Escape") { e.preventDefault(); schliesseListe(); feld.focus(); }
   });
 })();
+
+/* Besucherzählung GoatCounter (Jan, 24.12.2026): lädt das selbst gehostete Zählskript zaehler.js
+   (unverändertes count.js von GoatCounter, ISC-Lizenz). Keine Cookies; Datenschutz unter /kontakt/.
+   Die Zieladresse steht in jeder CSP unter connect-src und img-src. */
+(function () {
+  if (document.querySelector("script[data-goatcounter]")) return;
+  var z = document.createElement("script");
+  z.async = true;
+  z.src = "https://kaffeeundkommiss.github.io/zaehler.js";
+  z.setAttribute("data-goatcounter", "https://kaffeeundkommiss.goatcounter.com/count");
+  document.head.appendChild(z);
+})();
