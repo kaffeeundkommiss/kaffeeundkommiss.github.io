@@ -1,0 +1,261 @@
+{
+  "_hinweis": "Zielkatalog. typ: B = beziffert (Ampel), R = Richtungsziel (nur Entwicklung), M = Maßnahme (Status). Bei Migration und Rundfunk nie Ampel. status.art: B -> erreicht | offen | nicht-erreicht | nicht-messbar; R -> steigt | sinkt | gleich | basis-folgt; M -> angekuendigt | beschlossen | in-kraft | umgesetzt | beanstandet | offen. In Texten verweist [q:id] auf quellen.json. eine=true markiert eine Angabe mit nur einer Quelle.",
+  "stand": "28.12.2026",
+  "naechster_lauf": "11.01.2027",
+  "ziele": [
+    {
+      "id": "B1", "ebene": "Bund", "reiter": "ueberblick", "thema": "Wachstum", "typ": "B",
+      "wortlaut": "„Unser Ziel ist es, das Potenzialwachstum wieder auf deutlich über ein Prozent zu erhöhen.“",
+      "fundstelle": "Koalitionsvertrag, S. 8", "q": ["kv2025"],
+      "status": {"art": "nicht-messbar", "text": "Noch keine Bewertung"},
+      "gemessen": [
+        {"text": "Das Potenzialwachstum ist eine Schätzung, keine Messung. Eine belegte aktuelle Schätzung ist noch nicht eingetragen."},
+        {"text": "Zum Vergleich das gemessene Wachstum: Das preisbereinigte BIP Deutschlands stieg 2025 um 0,2 % [q:destatis-bip] [q:vgrdl-bip]."},
+        {"text": "1. Halbjahr 2026: +0,9 % zum Vorjahreszeitraum, vorläufig [q:vgrdl-bip].", "eine": true}
+      ],
+      "naechste": "Schätzung des Potenzialwachstums (Gemeinschaftsdiagnose, Sachverständigenrat) belegen; BIP 2026 erscheint im Januar 2027."
+    },
+    {
+      "id": "B2", "ebene": "Bund", "reiter": "arbeitsmarkt", "thema": "Mindestlohn", "typ": "B",
+      "wortlaut": "„Auf diesem Weg ist ein Mindestlohn von 15 Euro im Jahr 2026 erreichbar.“",
+      "fundstelle": "Koalitionsvertrag, S. 17", "q": ["kv2025"],
+      "status": {"art": "nicht-erreicht", "text": "2026 nicht erreicht"},
+      "gemessen": [
+        {"text": "Der gesetzliche Mindestlohn beträgt 13,90 Euro brutto je Stunde ab 1. Januar 2026 und 14,60 Euro ab 1. Januar 2027 [q:milov5] [q:bmas-milo]."},
+        {"text": "Der Vertrag nennt 15 Euro als „erreichbar“, nicht als festes Ziel. Die Höhe legt die Mindestlohnkommission fest, die Bundesregierung setzt sie per Verordnung um."}
+      ],
+      "naechste": "Nächster Beschluss der Mindestlohnkommission."
+    },
+    {
+      "id": "B3", "ebene": "Bund", "reiter": "arbeitsmarkt", "thema": "Tarifbindung", "typ": "R",
+      "wortlaut": "„Unser Ziel ist eine höhere Tarifbindung.“",
+      "fundstelle": "Koalitionsvertrag, S. 17", "q": ["kv2025"],
+      "status": {"art": "basis-folgt", "text": "Basiswert folgt"},
+      "gemessen": [{"text": "Der Anteil tarifgebundener Beschäftigter (Statistisches Bundesamt) ist noch nicht eingetragen."}],
+      "naechste": "Jahreswert der Verdiensterhebung belegen."
+    },
+    {
+      "id": "B4", "ebene": "Bund", "reiter": "arbeitsmarkt", "thema": "Beschäftigung", "typ": "R",
+      "wortlaut": "Eine „hohe Beschäftigungsquote“ als Voraussetzung für das Rentenniveau",
+      "fundstelle": "Koalitionsvertrag, S. 18", "q": ["kv2025"],
+      "status": {"art": "auto-alq-de", "text": ""},
+      "gemessen": [{"text": "auto:alq:Deutschland"}],
+      "naechste": "Monatlich mit dem Arbeitsmarktbericht der Bundesagentur für Arbeit."
+    },
+    {
+      "id": "L1", "ebene": "Land", "reiter": "arbeitsmarkt", "thema": "Arbeitsplätze und Wertschöpfung", "typ": "R",
+      "wortlaut": "„in den kommenden fünf Jahren nicht nur bestehende Arbeitsplätze zu sichern, sondern neue Wertschöpfung, neue Unternehmen und neue Zukunftsbranchen nach Sachsen-Anhalt zu holen“",
+      "fundstelle": "Regierungserklärung 15.12.2026", "q": ["re2026"],
+      "status": {"art": "auto-alq-st", "text": ""},
+      "gemessen": [
+        {"text": "auto:alq:Sachsen-Anhalt"},
+        {"text": "Das preisbereinigte BIP Sachsen-Anhalts sank 2025 um 0,2 % [q:vgrdl-bip] [q:stala-vgr]. Im 1. Halbjahr 2026 lag es 0,6 % über dem Vorjahreszeitraum, vorläufig [q:vgrdl-bip] [q:stala-bip-hj]."}
+      ],
+      "naechste": "Arbeitsmarkt monatlich; BIP der Länder halbjährlich (Arbeitskreis VGR der Länder)."
+    },
+    {
+      "id": "L2", "ebene": "Land", "reiter": "arbeitsmarkt", "thema": "Großansiedlungen", "typ": "M",
+      "wortlaut": "„Stabsstelle für Großansiedlungen in der Staatskanzlei“ (laut Erklärung „bereits angestoßen“)",
+      "fundstelle": "Regierungserklärung 15.12.2026", "q": ["re2026"],
+      "status": {"art": "angekuendigt", "text": "Angekündigt"},
+      "gemessen": [{"text": "Ob die Stabsstelle eingerichtet ist, ist noch nicht geprüft."}],
+      "naechste": "Organisationsplan der Staatskanzlei oder Kabinettsbeschluss suchen."
+    },
+    {
+      "id": "L3", "ebene": "Land", "reiter": "arbeitsmarkt", "thema": "Führerschein für Auszubildende", "typ": "M",
+      "wortlaut": "„Zuschuss zum Führerschein für Auszubildende“ (100-Tage-Programm)",
+      "fundstelle": "Regierungserklärung 15.12.2026", "q": ["re2026"],
+      "status": {"art": "angekuendigt", "text": "Angekündigt"},
+      "gemessen": [{"text": "Eine Förderrichtlinie ist noch nicht gefunden. Das 100-Tage-Programm endet rechnerisch Mitte März 2027."}],
+      "naechste": "Förderrichtlinie im Ministerialblatt suchen."
+    },
+    {
+      "id": "L4", "ebene": "Land", "reiter": "wanderung", "thema": "Rückkehr von Fachkräften", "typ": "R",
+      "wortlaut": "Menschen, die wegen besserer beruflicher Perspektiven gegangen sind, „wieder für Sachsen-Anhalt begeistern“, „insbesondere deutsche Fachkräfte“",
+      "fundstelle": "Regierungserklärung 15.12.2026", "q": ["re2026"],
+      "status": {"art": "sinkt", "text": "Wanderungsgewinn kleiner als im Vorjahr"},
+      "gemessen": [
+        {"text": "Sachsen-Anhalt gewann 2025 durch Wanderung 7.918 Personen hinzu: Es zogen mehr Menschen zu als fort [q:stala-wand] [q:dpa-wand]."},
+        {"text": "2024 lag der Wanderungsgewinn bei 12.882 Personen [q:zeit-wand24].", "eine": true},
+        {"text": "Eine amtliche Zahl zur Rückkehr von Fachkräften gibt es nicht. Der Wanderungssaldo der Deutschen über die Landesgrenze ist nur eine Näherung; er ist noch nicht eingetragen."}
+      ],
+      "naechste": "Wanderungsstatistik 2026 erscheint voraussichtlich Mitte 2027; Aufteilung Deutsche und Ausländer nachtragen."
+    },
+    {
+      "id": "B5", "ebene": "Bund", "reiter": "land", "thema": "Gleichwertige Lebensverhältnisse", "typ": "R",
+      "wortlaut": "„gleichwertige Lebensverhältnisse“ schaffen, strukturschwache Regionen über die GRW unterstützen, die Finanzausstattung „auf einem hohen Niveau“ sichern",
+      "fundstelle": "Koalitionsvertrag, S. 14", "q": ["kv2025"],
+      "status": {"art": "basis-folgt", "text": "Basiswert folgt"},
+      "gemessen": [{"text": "Die GRW-Mittel des Bundes (Gemeinschaftsaufgabe „Verbesserung der regionalen Wirtschaftsstruktur“) sind noch nicht eingetragen."}],
+      "naechste": "Ansatz im Bundeshaushalt 2026 und 2027 belegen."
+    },
+    {
+      "id": "L5", "ebene": "Land", "reiter": "land", "thema": "Medizinstudienplätze", "typ": "B",
+      "wortlaut": "„circa 20 % mehr Studienplätze in der Human- und auch Zahnmedizin“, möglichst mit dem Doppelhaushalt 2028/2029",
+      "fundstelle": "Regierungserklärung 15.12.2026", "q": ["re2026", "aerzteblatt-st"],
+      "status": {"art": "offen", "text": "Offen, Frist läuft bis 2028/29"},
+      "gemessen": [
+        {"text": "Basis: 424 Studienplätze in der Humanmedizin an den Universitäten Halle und Magdeburg zum Wintersemester 2026/27 [q:mid-st]. Ein Plus von 20 % wären rund 509 Plätze (eigene Rechnung).", "eine": true},
+        {"text": "Die Zahl für die Zahnmedizin ist noch nicht eingetragen."}
+      ],
+      "naechste": "Amtliche Zulassungszahlen (Zulassungszahlenverordnung Sachsen-Anhalt) als Basis belegen."
+    },
+    {
+      "id": "L6", "ebene": "Land", "reiter": "land", "thema": "Landarztquote", "typ": "B",
+      "wortlaut": "„höheren Landarztquote von bestenfalls 30%“",
+      "fundstelle": "Regierungserklärung 15.12.2026", "q": ["re2026", "aerzteblatt-st"],
+      "status": {"art": "offen", "text": "Offen, keine Frist genannt"},
+      "gemessen": [
+        {"text": "Seit dem Wintersemester 2026/27 gehen 36 statt bisher 32 Medizinstudienplätze an die Landarztquote, das sind 8,8 % [q:zeit-landarzt] [q:mid-landarzt]."},
+        {"text": "Die Seite des Sozialministeriums nennt noch 6,3 % und ist damit offenbar veraltet [q:ms-landarzt]."}
+      ],
+      "naechste": "Änderung des Landarztgesetzes beobachten."
+    },
+    {
+      "id": "B6", "ebene": "Bund", "reiter": "infrastruktur", "thema": "Glasfaser", "typ": "R",
+      "wortlaut": "„flächendeckenden Glasfaserausbau FTTH (bis in jede (Miet-)Wohnung)“ voranbringen",
+      "fundstelle": "Koalitionsvertrag, S. 50", "q": ["kv2025"],
+      "status": {"art": "steigt", "text": "Ausbau steigt"},
+      "gemessen": [
+        {"text": "Ende 2025 konnten 48,9 % der Haushalte in Deutschland einen Glasfaseranschluss bis ins Gebäude oder in die Wohnung (FTTB/H) bekommen [q:ihk-breitband] [q:li-breitband]. Der Wert selbst ist noch nicht im Breitbandatlas der Bundesnetzagentur geprüft.", "eine": true},
+        {"text": "Ab der Erhebung Mitte 2026 zählt der Breitbandatlas Glasfaser anders; frühere Werte sind nur eingeschränkt vergleichbar [q:bbatlas]."}
+      ],
+      "naechste": "Werte Mitte 2026 aus dem Breitbandatlas übernehmen."
+    },
+    {
+      "id": "L7", "ebene": "Land", "reiter": "infrastruktur", "thema": "Straßen, Brücken, Schienen, Netze", "typ": "R",
+      "wortlaut": "„Straßen, Brücken, Schienen und digitale Netze“ in den Mittelpunkt rücken; gleichwertige Lebensverhältnisse „tatsächlich schaffen“",
+      "fundstelle": "Regierungserklärung 15.12.2026", "q": ["re2026"],
+      "status": {"art": "steigt", "text": "Ausbau steigt"},
+      "gemessen": [
+        {"text": "Glasfaser in Sachsen-Anhalt Ende 2025: 48,74 % der Haushalte (FTTB/H), 3,2 Prozentpunkte mehr als ein Jahr zuvor [q:li-breitband].", "eine": true}
+      ],
+      "naechste": "Breitbandatlas-Wert für Sachsen-Anhalt prüfen; Brückenzustand im Land ergänzen."
+    },
+    {
+      "id": "B7", "ebene": "Bund", "reiter": "infrastruktur", "thema": "Mobilfunk", "typ": "R",
+      "wortlaut": "„flächendeckenden Mobilfunkausbau in bisher nicht beziehungsweise unterversorgten ländlichen Gebieten“ voranbringen",
+      "fundstelle": "Koalitionsvertrag, S. 51", "q": ["kv2025"],
+      "status": {"art": "basis-folgt", "text": "Basiswert folgt"},
+      "gemessen": [{"text": "Flächenabdeckung mit 4G und 5G (Bundesnetzagentur) ist noch nicht eingetragen."}],
+      "naechste": "Mobilfunk-Monitoring der Bundesnetzagentur."
+    },
+    {
+      "id": "B8", "ebene": "Bund", "reiter": "infrastruktur", "thema": "Brücken und Schiene", "typ": "R",
+      "wortlaut": "Mittel „zur Auflösung des Sanierungsstaus insbesondere bei Brücken und Tunneln“; „Investitionen in das deutsche Schienennetz werden gesteigert“",
+      "fundstelle": "Koalitionsvertrag, S. 22", "q": ["kv2025"],
+      "status": {"art": "basis-folgt", "text": "Basiswert folgt"},
+      "gemessen": [{"text": "Zustandsnoten der Brücken an Bundesfernstraßen (Bundesanstalt für Straßenwesen) sind noch nicht eingetragen."}],
+      "naechste": "Brückenstatistik der BASt."
+    },
+    {
+      "id": "B9", "ebene": "Bund", "reiter": "migration", "thema": "Begrenzung der Migration", "typ": "M",
+      "wortlaut": "Das Ziel der „Begrenzung“ der Migration ausdrücklich ins Aufenthaltsgesetz aufnehmen; „irreguläre Migration wirksam zurückdrängen“",
+      "fundstelle": "Koalitionsvertrag, S. 67", "q": ["kv2025"],
+      "status": {"art": "in-kraft", "text": "In Kraft seit Juli 2025"},
+      "gemessen": [
+        {"text": "Das Wort „Begrenzung“ steht seit dem Gesetz vom 17. Juli 2025 in § 1 des Aufenthaltsgesetzes [q:bgbl-fn] [q:asylnet-fn]."},
+        {"text": "auto:asyl"}
+      ],
+      "naechste": "BAMF-Monatszahlen."
+    },
+    {
+      "id": "B10", "ebene": "Bund", "reiter": "migration", "thema": "Familiennachzug", "typ": "M",
+      "wortlaut": "„Wir setzen den Familiennachzug zu subsidiär Schutzberechtigten befristet für zwei Jahre aus.“",
+      "fundstelle": "Koalitionsvertrag, S. 67", "q": ["kv2025"],
+      "status": {"art": "in-kraft", "text": "In Kraft, befristet auf zwei Jahre"},
+      "gemessen": [
+        {"text": "Das Gesetz zur Aussetzung des Familiennachzugs zu subsidiär Schutzberechtigten wurde am 23. Juli 2025 verkündet (BGBl. 2025 I Nr. 173) und gilt für zwei Jahre [q:bgbl-fn] [q:asylnet-fn] [q:dip-fn]."},
+        {"text": "Die Zahl der erteilten Visa zum Familiennachzug ist noch nicht eingetragen."}
+      ],
+      "naechste": "Ende der Aussetzung im Sommer 2027: Verlängerung oder Auslaufen beobachten."
+    },
+    {
+      "id": "B11", "ebene": "Bund", "reiter": "migration", "thema": "Zurückweisungen an den Grenzen", "typ": "M",
+      "wortlaut": "„Zurückweisungen an den gemeinsamen Grenzen auch bei Asylgesuchen“, „in Abstimmung mit unseren europäischen Nachbarn“; Grenzkontrollen fortsetzen",
+      "fundstelle": "Koalitionsvertrag, S. 67", "q": ["kv2025"],
+      "status": {"art": "beanstandet", "text": "Praxis läuft, in Eilverfahren beanstandet"},
+      "gemessen": [
+        {"text": "Seit einer Weisung des Bundesinnenministers vom 7. Mai 2025 weist die Bundespolizei auch Menschen mit Asylgesuch an den Binnengrenzen zurück [q:btd-7233] [q:vg-berlin-32]."},
+        {"text": "Die Zahl der Zurückweisungen ist noch nicht eingetragen; sie steht in Antworten der Bundesregierung auf Anfragen im Bundestag."}
+      ],
+      "rechtsstand": [
+        {"datum": "02.06.2025", "gericht": "VG Berlin", "az": "6 L 191/25 u. a.", "text": "In drei Eilverfahren erklärte das Gericht die Zurückweisung von drei Asylsuchenden aus Somalia für rechtswidrig. Ein Hauptsacheverfahren ist anhängig.", "q": ["vg-berlin-32", "beck-zur"]},
+        {"datum": "22.05.2026", "gericht": "VG Berlin", "az": "28 L 270/26 A", "text": "Laut einer Anfrage im Bundestag erklärte das Gericht in einem weiteren Eilverfahren die Zurückweisung eines Eritreers für rechtswidrig.", "q": ["btd-7233"], "eine": true}
+      ],
+      "naechste": "Antwort der Bundesregierung auf Drucksache 21/7233 auswerten; Hauptsacheverfahren beobachten."
+    },
+    {
+      "id": "B12", "ebene": "Bund", "reiter": "migration", "thema": "Rückführungen", "typ": "R",
+      "wortlaut": "Gesetzliche Regelungen, „um die Zahl der Rückführungen zu steigern“; Kapazitäten für die Abschiebehaft „deutlich zu erhöhen“",
+      "fundstelle": "Koalitionsvertrag, S. 68", "q": ["kv2025"],
+      "status": {"art": "basis-folgt", "text": "Basiswert folgt"},
+      "gemessen": [{"text": "Abschiebungen und vollziehbar Ausreisepflichtige (Bund und Sachsen-Anhalt) sind noch nicht eingetragen. Es gibt dafür keine amtliche Monatsreihe; die Zahlen stammen aus Antworten der Bundesregierung auf Anfragen im Bundestag."}],
+      "naechste": "Halbjahreszahlen 2026 aus einer Bundestagsdrucksache."
+    },
+    {
+      "id": "L9", "ebene": "Land", "reiter": "migration", "thema": "Arbeitspflicht für Asylbewerber", "typ": "M",
+      "wortlaut": "„flächendeckenden Arbeitspflicht für Asylbewerber“ (100-Tage-Programm)",
+      "fundstelle": "Regierungserklärung 15.12.2026", "q": ["re2026"],
+      "status": {"art": "angekuendigt", "text": "Angekündigt"},
+      "gemessen": [{"text": "Ein Erlass oder eine Zahl der Arbeitsgelegenheiten ist noch nicht gefunden. Rechtsgrundlage ist das Asylbewerberleistungsgesetz des Bundes; die Umsetzung liegt bei den Kreisen."}],
+      "naechste": "Erlass des Innenministeriums suchen."
+    },
+    {
+      "id": "L10", "ebene": "Land", "reiter": "migration", "thema": "Koordinierungsstelle Rückführung", "typ": "M",
+      "wortlaut": "„Koordinierungsstelle für Remigration in der Staatskanzlei“; „Rückführung vollziehbar ausreisepflichtiger Personen zu beschleunigen“",
+      "fundstelle": "Regierungserklärung 15.12.2026", "q": ["re2026"],
+      "status": {"art": "angekuendigt", "text": "Angekündigt"},
+      "gemessen": [{"text": "Ob die Stelle eingerichtet ist, ist noch nicht geprüft. Abschiebungen aus Sachsen-Anhalt sind noch nicht eingetragen."}],
+      "naechste": "Organisationsplan der Staatskanzlei; Landtagsanfragen zu Abschiebungen."
+    },
+    {
+      "id": "B13", "ebene": "Bund", "reiter": "rundfunk", "thema": "Öffentlich-rechtlicher Rundfunk", "typ": "R",
+      "wortlaut": "„pluralen öffentlich-rechtlichen Rundfunk“; Zusammenarbeit im öffentlich-rechtlichen Rundfunk „soll nach den aktuellen Reformen der Länder die Regel werden“",
+      "fundstelle": "Koalitionsvertrag, S. 87", "q": ["kv2025"],
+      "status": {"art": "gleich", "text": "Rahmen unverändert"},
+      "gemessen": [
+        {"text": "Rundfunk ist Ländersache. Die Staatsverträge schließen die Länder; der Bund setzt nur Rahmen."},
+        {"text": "Der Rundfunkbeitrag beträgt weiter 18,36 Euro im Monat [q:ts-faq] [q:zeit-rundfunk]."}
+      ],
+      "naechste": "Nächster KEF-Bericht und Beschlüsse der Länder."
+    },
+    {
+      "id": "L11", "ebene": "Land", "reiter": "rundfunk", "thema": "Kündigung der Rundfunkstaatsverträge", "typ": "M",
+      "wortlaut": "„eingeleiteten Schritte zur Beendigung des Medienstaatsvertrages“",
+      "fundstelle": "Regierungserklärung 15.12.2026", "q": ["re2026"],
+      "status": {"art": "beschlossen", "text": "Landtagsauftrag beschlossen, noch nichts gekündigt"},
+      "gemessen": [
+        {"text": "Der Landtag nahm am 16. Dezember 2026 mit 43 zu 39 Stimmen den AfD-Antrag Drucksache 9/184 an [q:zeit-rundfunk] [q:ts-rundfunk]. Er fordert die Landesregierung auf, sieben Staatsverträge zum Ablauf des 31. Dezember 2029 zu kündigen: Medien-, Rundfunkbeitrags-, Rundfunkfinanzierungs-, ARD-, ZDF-, Deutschlandradio- und MDR-Staatsvertrag. Dazu soll sie eine Expertenkommission einsetzen und mit den anderen Ländern über eine Neugestaltung verhandeln [q:drs-9-184]."},
+        {"text": "Der Antrag verlangt außerdem, die Finanzierung über gesetzliche Pflichtbeiträge zu beenden [q:drs-9-184]."}
+      ],
+      "schritte": [
+        {"text": "Auftrag des Landtags an die Landesregierung", "datum": "16.12.2026", "erledigt": true},
+        {"text": "Kündigungserklärung durch den Ministerpräsidenten", "datum": "", "erledigt": false},
+        {"text": "Zustimmung des Landtags zur Kündigung", "datum": "", "erledigt": false},
+        {"text": "Kündigung wird wirksam", "datum": "31.12.2029", "erledigt": false}
+      ],
+      "schritte_hinweis": "Nach Berichten über die Landesverfassung muss der Landtag einer Kündigung durch den Ministerpräsidenten zustimmen [q:ts-faq] [q:zeit-rundfunk].",
+      "naechste": "Kündigungserklärung, Zustimmung des Landtags, Klagen oder Gutachten."
+    },
+    {
+      "id": "L8", "ebene": "Land", "reiter": "ueberblick", "thema": "Landeshaushalt", "typ": "M",
+      "wortlaut": "Haushaltsbeschluss 2027 „für den April oder Mai 2027“; ausgeglichener Haushalt „in den kommenden Jahren“",
+      "fundstelle": "Regierungserklärung 15.12.2026", "q": ["re2026"],
+      "status": {"art": "offen", "text": "Offen, Ziel April/Mai 2027"},
+      "gemessen": [{"text": "Ein Haushaltsentwurf 2027 liegt noch nicht vor (Stand der Prüfung: 28.12.2026, nicht systematisch geprüft)."}],
+      "naechste": "Kabinettsbeschluss zum Haushaltsentwurf."
+    }
+  ],
+  "asyl": {
+    "_hinweis": "BAMF-Monatswerte. Ab 12.06.2026 (GEAS-Reform) zählt das BAMF Erst- und Folgeanträge anders; als vergleichbare Kennzahl führt es seitdem die Neuzugänge in das Asylsystem.",
+    "monate": [
+      {"monat": "Juni 2026", "erstantraege": 4267, "neuzugaenge": null, "q": "bamf-08"},
+      {"monat": "Juli 2026", "erstantraege": 3242, "neuzugaenge": null, "q": "bamf-08"},
+      {"monat": "August 2026", "erstantraege": 3799, "neuzugaenge": 4766, "q": "bamf-08"},
+      {"monat": "September 2026", "erstantraege": 4217, "neuzugaenge": 5276, "q": "bamf-09"},
+      {"monat": "Oktober 2026", "erstantraege": 4437, "neuzugaenge": 5707, "q": "bamf-10"}
+    ],
+    "jahr_bis": {"zeitraum": "Januar bis Oktober 2026", "neuzugaenge": 61319, "erstantraege": 56942, "q": "bamf-10"}
+  }
+}

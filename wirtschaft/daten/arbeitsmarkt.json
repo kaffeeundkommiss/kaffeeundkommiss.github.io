@@ -1,0 +1,362 @@
+{
+ "_hinweis": "Von werkzeuge/wirtschaft.py --abruf geschrieben. Quote = bezogen auf alle zivilen Erwerbspersonen.",
+ "quelle": "ba-zr",
+ "abruf": "28.12.2026",
+ "datenstand_ba": "November 2026",
+ "reihen": {
+  "Deutschland": [
+   {
+    "monat": "2024-01",
+    "arbeitslose": 2805376,
+    "quote": 6.1
+   },
+   {
+    "monat": "2024-02",
+    "arbeitslose": 2813813,
+    "quote": 6.1
+   },
+   {
+    "monat": "2024-03",
+    "arbeitslose": 2769282,
+    "quote": 6.0
+   },
+   {
+    "monat": "2024-04",
+    "arbeitslose": 2749578,
+    "quote": 6.0
+   },
+   {
+    "monat": "2024-05",
+    "arbeitslose": 2722548,
+    "quote": 5.8
+   },
+   {
+    "monat": "2024-06",
+    "arbeitslose": 2726572,
+    "quote": 5.8
+   },
+   {
+    "monat": "2024-07",
+    "arbeitslose": 2808720,
+    "quote": 6.0
+   },
+   {
+    "monat": "2024-08",
+    "arbeitslose": 2871913,
+    "quote": 6.1
+   },
+   {
+    "monat": "2024-09",
+    "arbeitslose": 2806361,
+    "quote": 6.0
+   },
+   {
+    "monat": "2024-10",
+    "arbeitslose": 2790529,
+    "quote": 6.0
+   },
+   {
+    "monat": "2024-11",
+    "arbeitslose": 2774028,
+    "quote": 5.9
+   },
+   {
+    "monat": "2024-12",
+    "arbeitslose": 2806625,
+    "quote": 6.0
+   },
+   {
+    "monat": "2025-01",
+    "arbeitslose": 2992658,
+    "quote": 6.4
+   },
+   {
+    "monat": "2025-02",
+    "arbeitslose": 2989220,
+    "quote": 6.4
+   },
+   {
+    "monat": "2025-03",
+    "arbeitslose": 2967080,
+    "quote": 6.4
+   },
+   {
+    "monat": "2025-04",
+    "arbeitslose": 2931554,
+    "quote": 6.3
+   },
+   {
+    "monat": "2025-05",
+    "arbeitslose": 2919139,
+    "quote": 6.2
+   },
+   {
+    "monat": "2025-06",
+    "arbeitslose": 2914256,
+    "quote": 6.2
+   },
+   {
+    "monat": "2025-07",
+    "arbeitslose": 2979486,
+    "quote": 6.3
+   },
+   {
+    "monat": "2025-08",
+    "arbeitslose": 3025136,
+    "quote": 6.4
+   },
+   {
+    "monat": "2025-09",
+    "arbeitslose": 2954747,
+    "quote": 6.3
+   },
+   {
+    "monat": "2025-10",
+    "arbeitslose": 2910752,
+    "quote": 6.2
+   },
+   {
+    "monat": "2025-11",
+    "arbeitslose": 2885087,
+    "quote": 6.1
+   },
+   {
+    "monat": "2025-12",
+    "arbeitslose": 2907991,
+    "quote": 6.2
+   },
+   {
+    "monat": "2026-01",
+    "arbeitslose": 3084613,
+    "quote": 6.6
+   },
+   {
+    "monat": "2026-02",
+    "arbeitslose": 3069942,
+    "quote": 6.5
+   },
+   {
+    "monat": "2026-03",
+    "arbeitslose": 3021230,
+    "quote": 6.4
+   },
+   {
+    "monat": "2026-04",
+    "arbeitslose": 3008161,
+    "quote": 6.4
+   },
+   {
+    "monat": "2026-05",
+    "arbeitslose": 2950456,
+    "quote": 6.3
+   },
+   {
+    "monat": "2026-06",
+    "arbeitslose": 2935850,
+    "quote": 6.2
+   },
+   {
+    "monat": "2026-07",
+    "arbeitslose": 3007203,
+    "quote": 6.4
+   },
+   {
+    "monat": "2026-08",
+    "arbeitslose": 3061396,
+    "quote": 6.5
+   },
+   {
+    "monat": "2026-09",
+    "arbeitslose": 2994415,
+    "quote": 6.4
+   },
+   {
+    "monat": "2026-10",
+    "arbeitslose": 2954598,
+    "quote": 6.3
+   },
+   {
+    "monat": "2026-11",
+    "arbeitslose": 2936032,
+    "quote": 6.2
+   }
+  ],
+  "Sachsen-Anhalt": [
+   {
+    "monat": "2024-01",
+    "arbeitslose": 88136,
+    "quote": 8.0
+   },
+   {
+    "monat": "2024-02",
+    "arbeitslose": 87588,
+    "quote": 8.0
+   },
+   {
+    "monat": "2024-03",
+    "arbeitslose": 85631,
+    "quote": 7.8
+   },
+   {
+    "monat": "2024-04",
+    "arbeitslose": 84087,
+    "quote": 7.7
+   },
+   {
+    "monat": "2024-05",
+    "arbeitslose": 82645,
+    "quote": 7.5
+   },
+   {
+    "monat": "2024-06",
+    "arbeitslose": 82381,
+    "quote": 7.4
+   },
+   {
+    "monat": "2024-07",
+    "arbeitslose": 85764,
+    "quote": 7.7
+   },
+   {
+    "monat": "2024-08",
+    "arbeitslose": 84947,
+    "quote": 7.7
+   },
+   {
+    "monat": "2024-09",
+    "arbeitslose": 83734,
+    "quote": 7.6
+   },
+   {
+    "monat": "2024-10",
+    "arbeitslose": 83596,
+    "quote": 7.5
+   },
+   {
+    "monat": "2024-11",
+    "arbeitslose": 83270,
+    "quote": 7.5
+   },
+   {
+    "monat": "2024-12",
+    "arbeitslose": 85835,
+    "quote": 7.7
+   },
+   {
+    "monat": "2025-01",
+    "arbeitslose": 91795,
+    "quote": 8.3
+   },
+   {
+    "monat": "2025-02",
+    "arbeitslose": 91239,
+    "quote": 8.2
+   },
+   {
+    "monat": "2025-03",
+    "arbeitslose": 90084,
+    "quote": 8.1
+   },
+   {
+    "monat": "2025-04",
+    "arbeitslose": 88327,
+    "quote": 8.0
+   },
+   {
+    "monat": "2025-05",
+    "arbeitslose": 87953,
+    "quote": 7.9
+   },
+   {
+    "monat": "2025-06",
+    "arbeitslose": 87397,
+    "quote": 7.9
+   },
+   {
+    "monat": "2025-07",
+    "arbeitslose": 89904,
+    "quote": 8.1
+   },
+   {
+    "monat": "2025-08",
+    "arbeitslose": 89113,
+    "quote": 8.0
+   },
+   {
+    "monat": "2025-09",
+    "arbeitslose": 86789,
+    "quote": 7.8
+   },
+   {
+    "monat": "2025-10",
+    "arbeitslose": 85891,
+    "quote": 7.7
+   },
+   {
+    "monat": "2025-11",
+    "arbeitslose": 85829,
+    "quote": 7.7
+   },
+   {
+    "monat": "2025-12",
+    "arbeitslose": 88561,
+    "quote": 8.0
+   },
+   {
+    "monat": "2026-01",
+    "arbeitslose": 94670,
+    "quote": 8.5
+   },
+   {
+    "monat": "2026-02",
+    "arbeitslose": 93761,
+    "quote": 8.5
+   },
+   {
+    "monat": "2026-03",
+    "arbeitslose": 91461,
+    "quote": 8.3
+   },
+   {
+    "monat": "2026-04",
+    "arbeitslose": 89892,
+    "quote": 8.1
+   },
+   {
+    "monat": "2026-05",
+    "arbeitslose": 88268,
+    "quote": 8.0
+   },
+   {
+    "monat": "2026-06",
+    "arbeitslose": 87331,
+    "quote": 7.9
+   },
+   {
+    "monat": "2026-07",
+    "arbeitslose": 89916,
+    "quote": 8.1
+   },
+   {
+    "monat": "2026-08",
+    "arbeitslose": 90709,
+    "quote": 8.2
+   },
+   {
+    "monat": "2026-09",
+    "arbeitslose": 87978,
+    "quote": 8.0
+   },
+   {
+    "monat": "2026-10",
+    "arbeitslose": 86935,
+    "quote": 7.9
+   },
+   {
+    "monat": "2026-11",
+    "arbeitslose": 86845,
+    "quote": 7.8
+   }
+  ]
+ }
+}
