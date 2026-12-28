@@ -459,3 +459,120 @@
   z.setAttribute("data-goatcounter", "https://kaffeeundkommiss.goatcounter.com/count");
   document.head.appendChild(z);
 })();
+
+/* Zurück und Vor in der Kopfleiste (Jan, 28.12.2026): eigener Verlauf auf der Website.
+   Gemerkt werden nur Seiten von kaffeeundkommiss.github.io, je Browser-Tab (sessionStorage).
+   Zurück führt zur zuletzt besuchten Seite; gibt es keine (Einstieg über Suche oder Link), zur übergeordneten
+   Seite laut Pfadleiste (nav.kk-pfad), sonst zum Bereich bzw. zur Startseite. Die Website wird nie verlassen.
+   Vor ist nur aktiv, wenn man vorher Zurück gegangen ist. Browser-Pfeile werden erkannt und mitgezählt. */
+(function () {
+  "use strict";
+  var in_ = document.querySelector(".kk-leiste .kk-in");
+  if (!in_ || document.querySelector(".kk-verlauf")) return;
+  var HOST = "https://kaffeeundkommiss.github.io";
+  var START = HOST + "/";
+  var SCHLUESSEL = "kk-verlauf", SPRUNG = "kk-verlauf-sprung";
+  var MAX = 50; // Startwert: so viele Seiten merkt sich der Verlauf
+
+  function norm(u) {
+    try { var x = new URL(u, location.href); } catch (e) { return ""; }
+    if (x.origin !== HOST && x.origin !== location.origin) return "";
+    return x.origin + x.pathname.replace(/\/index\.html$/, "/") + x.search;
+  }
+  var hier = norm(location.href);
+  var speicher = null;
+  try { speicher = window.sessionStorage; speicher.setItem("kk-test", "1"); speicher.removeItem("kk-test"); } catch (e) { speicher = null; }
+
+  function lade() {
+    try { var v = JSON.parse(speicher.getItem(SCHLUESSEL)); if (v && v.l && v.l.length) return v; } catch (e) {}
+    return { l: [], p: -1 };
+  }
+  function sichere(v) { try { speicher.setItem(SCHLUESSEL, JSON.stringify(v)); } catch (e) {} }
+
+  function art() {
+    var n = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    return n ? n.type : "navigate";
+  }
+
+  function erfasse(bf) {
+    if (!speicher) return { l: [hier], p: 0 };
+    var v = lade(), sprung = speicher.getItem(SPRUNG);
+    speicher.removeItem(SPRUNG);
+    if (sprung !== null && v.l[+sprung] === hier) { v.p = +sprung; }
+    else if (v.l[v.p] === hier) { /* neu geladen oder dieselbe Seite */ }
+    else if ((bf || art() === "back_forward") && v.l[v.p - 1] === hier) { v.p -= 1; }
+    else if ((bf || art() === "back_forward") && v.l[v.p + 1] === hier) { v.p += 1; }
+    else {
+      v.l = v.l.slice(0, v.p + 1); v.l.push(hier);
+      if (v.l.length > MAX) v.l = v.l.slice(v.l.length - MAX);
+      v.p = v.l.length - 1;
+    }
+    sichere(v);
+    return v;
+  }
+
+  // Übergeordnete Seite, falls es keinen Vorgänger im Verlauf gibt
+  function oben() {
+    var pfad = document.querySelectorAll("nav.kk-pfad a[href]");
+    for (var i = pfad.length - 1; i >= 0; i--) { var z = norm(pfad[i].href); if (z && z !== hier) return z; }
+    var b = document.querySelector(".kk-bereiche a[aria-current]");
+    if (b && norm(b.href) && norm(b.href) !== hier) return norm(b.href);
+    return hier === START ? "" : START;
+  }
+
+  var css = [
+    ".kk-verlauf{display:flex;align-items:center;gap:2px;flex:none;margin-left:-8px}",
+    ".kk-verlauf a,.kk-verlauf span{box-sizing:border-box;width:30px;height:32px;display:inline-flex;align-items:center;justify-content:center;color:#BDBDBD;text-decoration:none;border-radius:2px}",
+    ".kk-verlauf a:hover{color:#fff;background:#1c1c1c}",
+    ".kk-verlauf span{color:#555;cursor:default}",
+    ".kk-verlauf svg{width:18px;height:18px;display:block}",
+    "@media (min-width:641px){.kk-verlauf{gap:4px}.kk-verlauf a,.kk-verlauf span{width:38px;height:40px}.kk-verlauf svg{width:22px;height:22px}",
+    "  .kk-suche .kk-suche-knopf,.kk-suche .kk-suche-zu{width:42px;height:42px}.kk-suche svg{width:22px;height:22px}.kk-suche input{font-size:16px;height:38px}}",
+    "@media (max-width:520px){.kk-verlauf{gap:0;margin-left:-6px}.kk-verlauf a,.kk-verlauf span{width:28px}}",
+    "@media print{.kk-verlauf{display:none}}"
+  ].join("\n");
+  var stil = document.createElement("style");
+  stil.textContent = css;
+  document.head.appendChild(stil);
+
+  var PFEIL = {
+    z: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+    v: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
+  };
+  var gruppe = document.createElement("nav");
+  gruppe.className = "kk-verlauf";
+  gruppe.setAttribute("aria-label", "Verlauf auf der Website");
+  in_.insertBefore(gruppe, in_.firstChild);
+
+  function knopf(richtung, ziel, index, text) {
+    var e;
+    if (ziel) {
+      e = document.createElement("a");
+      e.href = ziel;
+      e.title = text;
+      e.setAttribute("aria-label", text);
+      e.addEventListener("click", function (ev) {
+        if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return; // neuer Tab: normaler Link
+        if (speicher && index !== null) { try { speicher.setItem(SPRUNG, String(index)); } catch (x) {} }
+      });
+    } else {
+      e = document.createElement("span");
+      e.setAttribute("aria-hidden", "true");
+    }
+    e.innerHTML = PFEIL[richtung];
+    return e;
+  }
+
+  function zeichne(bf) {
+    var v = erfasse(bf);
+    var zur = v.p > 0 ? v.l[v.p - 1] : oben();
+    var zurText = v.p > 0 ? "Zurück zur vorigen Seite" : "Zurück zur übergeordneten Seite";
+    var vor = v.p < v.l.length - 1 ? v.l[v.p + 1] : "";
+    gruppe.innerHTML = "";
+    gruppe.appendChild(knopf("z", zur, v.p > 0 ? v.p - 1 : null, zurText));
+    gruppe.appendChild(knopf("v", vor, vor ? v.p + 1 : null, "Vor zur nächsten Seite"));
+  }
+  zeichne();
+  // Rückkehr aus dem Browser-Cache (Browser-Pfeile): Stand neu bestimmen
+  window.addEventListener("pageshow", function (e) { if (e.persisted) zeichne(true); });
+})();
