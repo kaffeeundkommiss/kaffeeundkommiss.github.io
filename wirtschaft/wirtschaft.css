@@ -1,0 +1,61 @@
+/* Seite „Versprochen und gemessen“ (wirtschaft/). Grundlayout aus ../sicherheitspolitik/bundeswehr/bundeswehr.css,
+   Reiter aus ../geschichte/reiter.css. Gebaut von werkzeuge/wirtschaft.py. */
+.seitenkopf p.beleg-hinweis{margin-top:14px;padding:2px 0 2px 12px;border-left:2px solid var(--kk-linie);font:400 13px/1.5 var(--kk-text);color:var(--kk-grau);max-width:44em}
+.wi-kopfzeile{font:500 14px/1.4 var(--kk-mono);color:var(--kk-grau);margin:14px 0 0}
+.wi-delta{font:500 12px var(--kk-mono);color:var(--kk-grau);margin:6px 0 0}
+.wi-liste{padding-left:20px}
+.wi-liste li{margin:0 0 10px;max-width:48em}
+.datenstand{font:500 12px/1.4 var(--kk-mono);color:var(--kk-grau);margin:18px 0 6px}
+
+/* Statusplaketten: nur Typ B (.ampel) trägt Farben; Typ R und M (.lage) bleiben neutral. */
+.st{display:inline-block;font:600 12px/1.3 var(--kk-mono);padding:3px 8px;border-radius:3px;white-space:nowrap;border:1px solid var(--kk-linie);background:var(--kk-papier);color:var(--kk-tinte)}
+.st.ampel::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0;background:var(--kk-grau)}
+.st.ampel.st-erreicht{border-color:#2E7D4F}
+.st.ampel.st-erreicht::before{background:#2E7D4F}
+.st.ampel.st-offen{border-color:#B7791F}
+.st.ampel.st-offen::before{background:#D69E2E}
+.st.ampel.st-nicht-erreicht{border-color:#A3261B}
+.st.ampel.st-nicht-erreicht::before{background:#C53030}
+.st.ampel.st-nicht-messbar{color:var(--kk-grau)}
+.st.lage{border-style:dashed}
+
+/* Zielkarten */
+.ziel{background:var(--kk-papier);border:1px solid var(--kk-linie);border-left:4px solid var(--kk-akzent);padding:12px 16px;margin:16px 0;max-width:52em}
+.ziel:target{outline:2px solid var(--kk-akzent);outline-offset:2px}
+.z-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.z-kopf h3{margin:0;font-size:19px;flex:1 1 12em}
+.z-nr{font:700 13px var(--kk-mono);color:var(--kk-akzent-schrift,var(--kk-akzent))}
+.z-ebene{font:500 11px var(--kk-mono);text-transform:uppercase;letter-spacing:.08em;padding:1px 6px;border-radius:3px;background:var(--kk-akzent-hell)}
+.z-wortlaut{margin:10px 0 4px;font-style:italic;max-width:46em}
+.z-fund{font-size:13px;color:var(--kk-grau);margin:0 0 8px}
+.z-zwischen{font:600 12px var(--kk-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--kk-grau);margin:12px 0 4px}
+.z-mess{padding-left:20px;margin:0}
+.z-mess li{margin:0 0 6px}
+.z-naechste{font-size:13px;margin:10px 0 0;color:var(--kk-grau)}
+.z-recht td:nth-child(4){min-width:18em}
+.z-schritte{padding-left:22px;margin:0}
+.z-schritte li{margin:0 0 4px}
+.z-schritte .datum{font:500 12px var(--kk-mono);color:var(--kk-grau)}
+.z-schritt-st{font:500 11px var(--kk-mono);padding:0 5px;border-radius:3px;border:1px solid var(--kk-linie);color:var(--kk-grau)}
+.z-schritte li.erledigt .z-schritt-st{color:var(--kk-tinte);background:var(--kk-akzent-hell)}
+
+/* Übersichtstabelle */
+.wi-uebersicht td:nth-child(3){min-width:14em}
+.wi-uebersicht td{vertical-align:middle}
+
+/* Grafik Arbeitslosenquote */
+.wi-fig{margin:14px 0}
+.wi-fig figcaption{font-size:13px;color:var(--kk-grau);margin-top:6px;max-width:56em}
+.wi-svg{display:block;width:100%;height:auto;max-width:760px}
+.wi-gitter{stroke:var(--kk-linie);stroke-width:1}
+.wi-ach{font:500 13px var(--kk-mono);fill:var(--kk-grau)}
+.wi-de,.wi-st{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.wi-de{stroke:var(--kk-tinte)}
+.wi-st{stroke:var(--kk-akzent)}
+.wi-de-p{fill:var(--kk-tinte)}
+.wi-st-p{fill:var(--kk-akzent)}
+.wi-leg{display:inline-block;width:18px;height:3px;vertical-align:middle;margin:0 4px 0 0}
+.wi-leg-de{background:var(--kk-tinte)}
+.wi-leg-st{background:var(--kk-akzent);margin-left:10px}
+details.wi-tabelle{margin:6px 0 18px;font-size:14px}
+details.wi-tabelle summary{cursor:pointer;color:var(--kk-akzent-schrift,var(--kk-akzent));font-weight:600}
