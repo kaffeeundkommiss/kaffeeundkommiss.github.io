@@ -77,7 +77,7 @@
 .gk-verbaende .strich{display:inline-block;width:16px;height:4px;background:var(--f);border-radius:2px}
 
 /* Panel */
-.gk-panel{grid-area:panel;background:var(--kk-papier);border:1px solid var(--kk-linie);border-top:4px solid var(--kk-akzent);padding:12px 16px;position:sticky;top:10px}
+.gk-panel{grid-area:panel;background:var(--kk-papier);border:1px solid var(--kk-linie);border-top:4px solid var(--kk-akzent);padding:12px 16px;position:sticky;top:calc(var(--kk-leiste-h,0px) + 10px)}
 .gk-count{font:500 12.5px var(--kk-mono);color:var(--kk-grau)}
 .gk-titel{margin:6px 0 4px;font:700 24px/1.1 var(--kk-titel);text-transform:uppercase}
 .gk-zeit{font:600 14px var(--kk-mono);color:var(--kk-akzent-schrift,var(--kk-akzent));margin-bottom:6px}

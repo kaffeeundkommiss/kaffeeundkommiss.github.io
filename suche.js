@@ -527,7 +527,8 @@
     ".kk-verlauf span{color:#555;cursor:default}",
     ".kk-verlauf svg{width:18px;height:18px;display:block}",
     "@media (min-width:641px){.kk-verlauf{gap:4px}.kk-verlauf a,.kk-verlauf span{width:38px;height:40px}.kk-verlauf svg{width:22px;height:22px}",
-    "  .kk-suche .kk-suche-knopf,.kk-suche .kk-suche-zu{width:42px;height:42px}.kk-suche svg{width:22px;height:22px}.kk-suche input{font-size:16px;height:38px}}",
+    "  .kk-suche .kk-suche-knopf,.kk-suche .kk-suche-zu{width:42px;height:42px}.kk-suche svg{width:22px;height:22px}.kk-suche input{font-size:16px;height:38px}",
+    "  .kk-suche-liste{right:max(24px,env(safe-area-inset-right,0px))}}",
     "@media (max-width:520px){.kk-verlauf{gap:0;margin-left:-6px}.kk-verlauf a,.kk-verlauf span{width:28px}}",
     "@media print{.kk-verlauf{display:none}}"
   ].join("\n");
