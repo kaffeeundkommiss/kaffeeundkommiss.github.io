@@ -49,38 +49,45 @@
 </header>
 
 <main>
+  <div class="start-kopf">
   <section class="einleitung">
     <div class="kicker">Übersicht</div>
     <h1>Aktuelles und Hintergrund, jede Angabe belegt</h1>
-    <p>Parteien und Umfragen, wirtschaftliche Entwicklung, Sicherheitspolitik und deutsche Geschichte, mit Karten, Zeitleisten und Daten aufbereitet. Jede Angabe ist mit Quelle belegt; wo die Quellenlage dünn ist, steht das dabei.</p>
-    <p class="beleg-hinweis ki-entstehung"><strong>Mit KI erstellt:</strong> Texte, Grafiken und Programmcode entstehen mit dem Sprachmodell Claude, Themen und Material wählt der Betreiber. <a href="https://kaffeeundkommiss.github.io/ueber/">Wie die Seite entsteht</a></p>
-    <div class="leitfragen">
-      <span class="kicker">Vier Fragen verbinden die Bereiche</span>
-      <ul>
-        <li>Wie werden politische Entscheidungen getroffen und legitimiert?</li>
-        <li>Halten Regierungen, was sie für Arbeit, Wohlstand und Regionen zusagen?</li>
-        <li>Welche Rolle spielen Streitkräfte und militärische Konflikte?</li>
-        <li>Wie entstehen und verändern sich Staaten und politische Ordnungen?</li>
-      </ul>
-    </div>
+    <p>Parteien und Umfragen, wirtschaftliche Entwicklung, Sicherheitspolitik und deutsche Geschichte, mit Karten, Zeitleisten und Daten aufbereitet.</p>
   </section>
-
-  <section class="startgruppe" aria-labelledby="g-aktuell">
-    <h2 class="gruppe" id="g-aktuell">Aktuell</h2>
-    <div class="projekte vierer">
-    <a class="projekt kk-b-sipo kk-ukraine" href="https://kaffeeundkommiss.github.io/sicherheitspolitik/ukraine-lage/">
-      <span class="band"><img src="icons/tryzub.svg" alt="" width="48" height="58"></span>
-      <span class="rubrik">Lagebericht</span>
-      <span class="titel">Krieg gegen die Ukraine</span>
-      <span class="text">Die Lage der Woche: Front, Luftkrieg, zivile Opfer und Diplomatie, aus geprüften offenen Quellen mit Datenstand. Dazu ein historischer Überblick.</span>
-      <span class="hinweis">Jeden Dienstag neu</span>
+  <section class="startgruppe lage" aria-labelledby="g-lage">
+    <h2 class="gruppe" id="g-lage">Lage der Woche</h2>
+    <a class="aufmacher" href="https://kaffeeundkommiss.github.io/sicherheitspolitik/ukraine-lage/">
+      <span class="flagge"><img src="icons/tryzub.svg" alt="" width="64" height="78"></span>
+      <span class="inhalt">
+        <span class="rubrik">Lagebericht<span data-lage="woche"></span></span>
+        <span class="titel">Krieg gegen die Ukraine</span>
+        <span class="text" data-lage="text">Die Lage der Woche: Front, Luftkrieg, zivile Opfer und Diplomatie, aus geprüften offenen Quellen mit Datenstand. Dazu ein historischer Überblick.</span>
+        <span class="punkte" data-lage="punkte" hidden></span>
+        <span class="fuss"><span class="stand" data-stand="lage"></span><span class="naechste" data-lage="naechste">Jeden Dienstag neu</span><span class="knopf">Zum Lagebericht</span></span>
+      </span>
     </a>
+  </section>
+  <aside class="steckbrief" aria-labelledby="h-steckbrief">
+    <h2 class="kicker" id="h-steckbrief">Die Seite auf einen Blick</h2>
+    <dl>
+      <dt>Wer</dt><dd>Jan Kirchner, privat und nichtkommerziell, ohne Werbung</dd>
+      <dt>Wie</dt><dd>Themen und Material vom Betreiber, Texte, Grafiken und Code mit KI (Claude)</dd>
+      <dt>Belege</dt><dd>Zwei unabhängige Quellen je Angabe angestrebt, sonst gekennzeichnet</dd>
+      <dt>Neu</dt><dd>Lagebericht dienstags, Umfragen montags</dd>
+    </dl>
+    <p class="links"><a href="https://kaffeeundkommiss.github.io/ueber/">Mehr über die Seite</a><a href="https://kaffeeundkommiss.github.io/ueber/#mitmachen">Fehler melden</a></p>
+  </aside>
+  </div>
+  <section class="startgruppe" aria-labelledby="g-regel">
+    <h2 class="gruppe" id="g-regel">Regelmäßig aktualisiert</h2>
+    <div class="projekte zweier">
     <a class="projekt kk-b-poli" href="https://kaffeeundkommiss.github.io/politik/">
       <span class="band mit-bild"><img class="titelbild" src="politik/bilder/startseite-debatte.jpg" alt="" style="object-position:55% 50%" loading="lazy"><span class="ki">KI-Bild</span><img src="icons/politik.svg" alt="" width="40" height="40"></span>
       <span class="rubrik">Politik</span>
       <span class="titel">Partei-Monitore</span>
       <span class="text">Aktuelle Umfragewerte von CDU/CSU, AfD, SPD, Grünen, Linken und FDP für Bund und Länder. Dazu Wahlergebnisse, Parteidaten und ein Koalitionsrechner.</span>
-      <span class="hinweis">Wird wöchentlich aktualisiert</span>
+      <span class="hinweis"><span class="stand" data-stand="politik"></span>Jeden Montag neu</span>
     </a>
     <a class="projekt kk-b-wirt vorbereitung" href="https://kaffeeundkommiss.github.io/wirtschaft/">
       <span class="band hoch"><img src="icons/wirtschaft.svg" alt="" width="40" height="40"></span>
@@ -89,16 +96,8 @@
       <span class="text">Arbeitsmarkt, Zu- und Abwanderung, ländlicher Raum und Infrastruktur in Deutschland und Sachsen-Anhalt, jeden Monat abgeglichen mit den Zielen der Koalitionsverträge von Bund und Land.</span>
       <span class="hinweis">Erste Auswertung am 11.01.2027, danach monatlich</span>
     </a>
-    <a class="projekt kk-b-sipo" href="https://kaffeeundkommiss.github.io/sicherheitspolitik/">
-      <span class="band mit-bild"><img class="titelbild" src="sicherheitspolitik/bilder/startseite-kachel.jpg?v=2" alt="" style="object-position:50% 45%" loading="lazy"><span class="ki">KI-Bild</span><img src="icons/sicherheitspolitik.svg?v=2" alt="" width="40" height="40"></span>
-      <span class="rubrik">Sicherheitspolitik</span>
-      <span class="titel">Bundeswehr und NATO</span>
-      <span class="text">Die Bundeswehr seit 1955 mit Einsätzen bis zur Brigade in Litauen, die Verteidigungspolitik und Deutschland in der NATO.</span>
-      <span class="hinweis">Mit Karten und Zeitleiste</span>
-    </a>
     </div>
   </section>
-
   <section class="startgruppe" aria-labelledby="g-kommentar">
     <h2 class="gruppe" id="g-kommentar">Kommentar</h2>
     <div class="projekte">
@@ -111,9 +110,16 @@
     </div>
   </section>
   <section class="startgruppe hintergrund" aria-labelledby="g-hintergrund">
-    <h2 class="gruppe" id="g-hintergrund">Hintergrund</h2>
-    <div class="projekte">
-    <a class="projekt kk-b-gesch breit" href="https://kaffeeundkommiss.github.io/geschichte/">
+    <h2 class="gruppe" id="g-hintergrund">Hintergrund zum Nachschlagen</h2>
+    <div class="projekte zweier">
+    <a class="projekt kk-b-sipo" href="https://kaffeeundkommiss.github.io/sicherheitspolitik/">
+      <span class="band mit-bild"><img class="titelbild" src="sicherheitspolitik/bilder/startseite-kachel.jpg?v=2" alt="" style="object-position:50% 45%" loading="lazy"><span class="ki">KI-Bild</span><img src="icons/sicherheitspolitik.svg?v=2" alt="" width="40" height="40"></span>
+      <span class="rubrik">Sicherheitspolitik</span>
+      <span class="titel">Bundeswehr und NATO</span>
+      <span class="text">Die Bundeswehr seit 1955 mit Einsätzen bis zur Brigade in Litauen, die Verteidigungspolitik und Deutschland in der NATO.</span>
+      <span class="hinweis">Mit Karten und Zeitleiste</span>
+    </a>
+    <a class="projekt kk-b-gesch" href="https://kaffeeundkommiss.github.io/geschichte/">
       <span class="band mit-bild"><img class="titelbild" src="geschichte/bilder/startseite-kachel.jpg" alt="" style="object-position:50% 40%" loading="lazy"><span class="ki">KI-Bild</span><img src="icons/preussen-flagge.svg" alt="" width="40" height="40"></span>
       <span class="rubrik">Geschichte</span>
       <span class="titel">Einigungskriege, Kaiserreich und Erster Weltkrieg</span>
@@ -149,5 +155,6 @@
   <p><a href="https://kaffeeundkommiss.github.io/">Kaffee und Kommiss</a>: Politik, Wirtschaft, Sicherheitspolitik und Geschichte mit Quellen. Private, nichtkommerzielle Zusammenstellung, mit KI erstellt (<a href="https://kaffeeundkommiss.github.io/ueber/">Über diese Seite</a>). Fehler gefunden? <a href="https://kaffeeundkommiss.github.io/kontakt/">Bitte mit Quelle melden</a>. <a href="https://kaffeeundkommiss.github.io/kontakt/#impressum">Impressum</a> · <a href="https://kaffeeundkommiss.github.io/kontakt/#datenschutz">Datenschutz</a></p>
 </div></footer>
 <script src="https://kaffeeundkommiss.github.io/suche.js" defer></script>
+<script src="startseite.js" defer></script>
 </body>
 </html>
