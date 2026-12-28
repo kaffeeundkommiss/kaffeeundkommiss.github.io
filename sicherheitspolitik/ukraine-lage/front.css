@@ -25,7 +25,7 @@
 
 /* Block aus Karte und Verlauf */
 .kk-kartenblock{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:12px}
-.kk-kartenbild{background:var(--kk-papier);border:1px solid var(--kk-linie);padding:10px;position:sticky;top:10px}
+.kk-kartenbild{background:var(--kk-papier);border:1px solid var(--kk-linie);padding:10px;position:sticky;top:calc(var(--kk-leiste-h,0px) + 10px)}
 .kk-karte{display:block;width:100%;height:auto;max-height:calc(100vh - 40px)}
 
 /* Karte */
