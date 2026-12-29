@@ -28,3 +28,11 @@ section.kk-weiter .kk-weiter-liste strong{display:block;margin-bottom:2px;font-s
 section.kk-weiter .kk-bereich{display:block;margin-bottom:3px;font:500 11px/1.3 var(--kk-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--kk-grau)}
 section.kk-weiter .kk-anknuepfung{display:block;margin-top:6px;font-size:13px;color:var(--kk-grau)}
 @media (max-width:640px){section.kk-weiter .kk-weiter-liste{grid-template-columns:1fr}}
+/* Phase 4 (29.12.2026): breite Tabellen. Hinweiszeile und ausgeblendeter Rand nur, wenn leserfuehrung.js
+   eine Tabelle als seitlich verschiebbar erkannt hat (.kk-tabelle). Rand per mask-image, je nach Scrollstellung. */
+.kk-tabelle-hinweis{margin:10px 0 4px;font:500 12px/1.3 var(--kk-mono);letter-spacing:.04em;color:var(--kk-grau);max-width:none}
+.kk-tabelle.kk-mehr-rechts{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),rgba(0,0,0,.15));mask-image:linear-gradient(to right,#000 calc(100% - 36px),rgba(0,0,0,.15))}
+.kk-tabelle.kk-mehr-links{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 36px),rgba(0,0,0,.15));mask-image:linear-gradient(to left,#000 calc(100% - 36px),rgba(0,0,0,.15))}
+.kk-tabelle.kk-mehr-links.kk-mehr-rechts{-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,.15),#000 36px,#000 calc(100% - 36px),rgba(0,0,0,.15));mask-image:linear-gradient(to right,rgba(0,0,0,.15),#000 36px,#000 calc(100% - 36px),rgba(0,0,0,.15))}
+.kk-tabelle:focus-visible{outline:3px solid var(--kk-akzent);outline-offset:2px}
+@media (min-width:900px){.kk-tabelle-hinweis{display:none}}
