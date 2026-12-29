@@ -33,7 +33,7 @@ function rendern({ kicker, titel, unter, karte, adresse }) {
   document.body.innerHTML = '';
   if (leiste) {
     const l = leiste.cloneNode(true);
-    l.querySelectorAll('.kk-bereiche').forEach((n) => n.remove());
+    l.querySelectorAll('.kk-bereiche, .kk-suche, .kk-verlauf').forEach((n) => n.remove());
     document.body.appendChild(l);
   }
   if (kopf) {
@@ -55,7 +55,7 @@ function rendern({ kicker, titel, unter, karte, adresse }) {
   document.body.appendChild(box);
   const fuss = document.createElement('div');
   fuss.className = 'vs-fuss';
-  fuss.innerHTML = '<span></span><span>Jede Angabe mit Quelle</span>';
+  fuss.innerHTML = '<span></span><span>Mit Quellen belegt</span>';
   fuss.firstChild.textContent = adresse;
   document.body.appendChild(fuss);
   const stil = document.createElement('style');

@@ -15,11 +15,15 @@
     return ("0" + d.getDate()).slice(-2) + "." + ("0" + (d.getMonth() + 1)).slice(-2) + "." + d.getFullYear();
   }
   function setzeStand(name, d, vorsatz) {
-    var el = document.querySelector('[data-stand="' + name + '"]');
-    if (!el || !d) return;
-    el.textContent = vorsatz + " " + deutsch(d);
+    // Ein Stand kann mehrfach auf der Seite stehen (Aufmacher und Liste „Regelmäßig aktualisiert“).
+    var els = document.querySelectorAll('[data-stand="' + name + '"]');
+    if (!els.length || !d) return;
     var heute = new Date(); heute.setHours(0, 0, 0, 0);
-    if ((heute - d) / 864e5 <= FRISCH_TAGE) el.classList.add("frisch");
+    var frisch = (heute - d) / 864e5 <= FRISCH_TAGE;
+    for (var i = 0; i < els.length; i++) {
+      els[i].textContent = vorsatz + " " + deutsch(d);
+      if (frisch) els[i].classList.add("frisch");
+    }
   }
   function hole(pfad, art) {
     return fetch(BASIS + pfad, { cache: "no-cache" }).then(function (r) {
