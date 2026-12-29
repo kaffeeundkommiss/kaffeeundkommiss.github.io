@@ -60,6 +60,9 @@ html,body{margin:0;height:100%;background:#1a1816;color:var(--ink);font-family:-
 #legend{left:14px;bottom:96px;padding:10px 14px;font-size:12.5px;display:none}
 #legend div{display:flex;align-items:center;gap:8px;margin:3px 0}
 #legend i{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.3)}
+/* Infopunkte liegen in einem festen, abgeschnittenen Rahmen: Punkte außerhalb des Bildschirms verbreitern die Seite nicht (Überlauf bei 390/768 px, 29.12.2026). */
+#hsbox{position:fixed;inset:0;overflow:hidden;z-index:2;pointer-events:none}
+.hs{pointer-events:auto}
 .hs{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:#fff;cursor:pointer;will-change:transform;z-index:2}
 .hs .ring{width:28px;height:28px;border-radius:50%;border:3px solid #fff;background:rgba(0,0,0,.35);position:relative;box-shadow:0 1px 6px rgba(0,0,0,.6);flex:none}
 .hs .ring:after{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
@@ -103,7 +106,9 @@ html,body{margin:0;height:100%;background:#1a1816;color:var(--ink);font-family:-
 </style>
 </head>
 <body>
+<main id="inhalt">
 <div id="stage"></div>
+<div id="hsbox"></div>
 <div id="fallback">Die 3D-Bibliothek konnte nicht geladen werden. Bitte die Seite neu laden. <a href="./" style="color:#d9b87a">Zurück zu „Technik im Modell“</a></div>
 
 <div id="title" class="card"><a class="zurueck" href="./">← Technik im Modell</a><h1>Deutscher Schützengraben 1916</h1><p>Interaktives 3D-Modell · Westfront, 1916</p></div>
@@ -214,6 +219,7 @@ html,body{margin:0;height:100%;background:#1a1816;color:var(--ink);font-family:-
  <p><b>Einordnung:</b> Plausible, schematische Rekonstruktion früher Feldbefestigungen, keine maßgenaue Nachbildung einer dokumentierten Stellung. Alle Maße sind Richtwerte.</p>
  <button id="dClose">Schließen</button>
 </div></div>
+</main>
 
 <script src="modell/vendor/three-r128/three.min.js"></script>
 <script src="modell/vendor/three-r128/OrbitControls.js"></script>
@@ -857,7 +863,7 @@ function makeHS(d,sec){
  const e=document.createElement('button');e.className='hs'+(sec?' sec':'');
  e.innerHTML='<span class="ring"></span><span class="lbl">'+d.label+'</span>';
  if(!sec)e.onclick=()=>select(d.id);
- document.body.appendChild(e);hsEls.push({e,p:new THREE.Vector3(d.p[0],d.p[1],d.p[2]),sec:!!sec,id:d.id});
+ document.getElementById('hsbox').appendChild(e);hsEls.push({e,p:new THREE.Vector3(d.p[0],d.p[1],d.p[2]),sec:!!sec,id:d.id});
 }
 HS.forEach(d=>makeHS(d,false));SEC_HS.forEach(d=>makeHS(d,true));
 let mode='explore',active='ueb';
