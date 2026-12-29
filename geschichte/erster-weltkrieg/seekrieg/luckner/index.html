@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="../../../reiter.css">
 <link rel="stylesheet" href="luckner.css">
 <style>/* Ziel der Überblendung von einer Kachel mit Clip (geschichte/kachel-video.js), Startwerte .6 s / .35 s */@view-transition{navigation:auto}::view-transition-group(kachel-luckner){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(kachel-luckner),::view-transition-new(kachel-luckner){height:100%;object-fit:cover;overflow:clip}::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}@media (prefers-reduced-motion: reduce){@view-transition{navigation:none}}</style>
+<link rel="stylesheet" href="../../../../leserfuehrung.css">
 </head>
 <body class="kk-b-gesch kk-breit">
 <!-- Seite von Hand gepflegt; die Karten setzt ../werkzeuge/luckner_karte.py zwischen die Marken karte-fahrt und karte-suedsee. -->
@@ -128,23 +129,28 @@
 </table>
 <p>Die Tonnenangaben messen vermutlich Verschiedenes, etwa Raumgehalt oder Tragfähigkeit; die Quellen sagen es nicht. Auch das ist eine Vermutung.</p>
 
+<section class="kk-weiter" aria-labelledby="weiter">
 <h2 id="weiter">Weiterlesen</h2>
-<a class="weiter" href="../kaperfahrten/">
-  <img src="../../../../icons/seekrieg.svg" alt="" width="48" height="48">
-  <span><strong>Kaperfahrten 1914–1918</strong>Die Seeadler im Vergleich: Emden, Karlsruhe, Königsberg, Möwe und Wolf, dazu das Seekriegsrecht.</span>
-</a>
-<a class="weiter" href="../seeschlachten/">
-  <img src="../../../../icons/seekrieg.svg" alt="" width="48" height="48">
-  <span><strong>Seeschlachten 1914–1916</strong>Coronel, die Falklandinseln, die Doggerbank und der Skagerrak.</span>
-</a>
-<a class="weiter" href="../../uebersee/kolonien/">
-  <img src="../../../../icons/uebersee.svg" alt="" width="48" height="48">
-  <span><strong>Die Kolonien 1914–1918</strong>Wie das Reich seine Kolonien in Afrika, der Südsee und China verlor.</span>
-</a>
-<a class="weiter" href="../">
-  <img src="../../../../icons/seekrieg.svg" alt="" width="48" height="48">
-  <span><strong>Seekrieg</strong>Der Bereich mit allen Seiten zum Krieg auf See.</span>
-</a>
+<p class="kk-weiter-kopf">Im Bereich Geschichte</p>
+<div class="kk-weiter-liste">
+  <a href="../kaperfahrten/">
+    <img src="../../../../icons/seekrieg.svg" alt="" width="40" height="40">
+    <span><strong>Kaperfahrten 1914–1918</strong>Die Seeadler im Vergleich: Emden, Karlsruhe, Königsberg, Möwe und Wolf, dazu das Seekriegsrecht.</span>
+  </a>
+  <a href="../seeschlachten/">
+    <img src="../../../../icons/seekrieg.svg" alt="" width="40" height="40">
+    <span><strong>Seeschlachten 1914–1916</strong>Coronel, die Falklandinseln, die Doggerbank und der Skagerrak.</span>
+  </a>
+  <a href="../../uebersee/kolonien/">
+    <img src="../../../../icons/uebersee.svg" alt="" width="40" height="40">
+    <span><strong>Die Kolonien 1914–1918</strong>Wie das Reich seine Kolonien in Afrika, der Südsee und China verlor.</span>
+  </a>
+  <a href="../">
+    <img src="../../../../icons/seekrieg.svg" alt="" width="40" height="40">
+    <span><strong>Zurück: Seekrieg</strong>Der Bereich mit allen Seiten zum Krieg auf See.</span>
+  </a>
+</div>
+</section>
 </section>
 
 <section class="reiter-teil" data-reiter="fahrt">
