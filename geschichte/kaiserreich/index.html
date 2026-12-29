@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="../reiter.css">
 <link rel="stylesheet" href="../kachel-video.css">
 <style>/* Ziel der Überblendung von einer Kachel mit Clip (geschichte/kachel-video.js), Startwerte .6 s / .35 s (ohne Kopfbild: nur Überblendung der Seite) */@view-transition{navigation:auto}::view-transition-group(kachel-kaiserreich){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(kachel-kaiserreich),::view-transition-new(kachel-kaiserreich){height:100%;object-fit:cover;overflow:clip}::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}@media (prefers-reduced-motion: reduce){@view-transition{navigation:none}}</style>
+<link rel="stylesheet" href="../../leserfuehrung.css">
 </head>
 <body class="kk-b-gesch kk-einigung kk-breit">
 <div class="kk-leiste"><div class="kk-in">
@@ -93,7 +94,26 @@
   <section class="reiter-teil" id="ueberblick" data-reiter="ueberblick">
   <p class="lead">Zwischen den Einigungskriegen und dem Ersten Weltkrieg liegen 43 Jahre ohne Krieg in Europa mit deutscher Beteiligung. Diese Seite zeigt, wie das Kaiserreich verfasst war, welche Stellung das Militär hatte und wie Bismarck das Reich mit Bündnissen absicherte. Für die Zeit nach 1890 verweist sie auf die Ursachen des Ersten Weltkriegs.</p>
 
-  <h2 id="gruendung">Gründung 1871</h2>
+  <nav class="kk-inhalt" aria-label="Inhalt dieser Seite">
+<p class="kk-inhalt-titel">Auf dieser Seite</p>
+<div class="kk-inhalt-gruppen">
+<div><span class="kk-inhalt-kopf">Kapitel</span><ol>
+<li><a href="#gruendung">Gründung 1871</a></li>
+<li><a href="#verfassung">Die Reichsverfassung von 1871</a></li>
+<li><a href="#militaer">Militär im Kaiserreich</a></li>
+<li><a href="#buendnisse">Bismarcks Bündnissystem 1871–1890</a></li>
+<li><a href="#nach1890">Nach 1890: Zwei Blöcke</a></li>
+</ol></div>
+<div><span class="kk-inhalt-kopf">Nachschlagen</span><ul>
+<li><a href="#h-macht">Wer hatte die Macht?</a></li>
+<li><a href="#karte">Bündniskarte 1871–1907</a> <span class="kk-ziel">Reiter Karte</span></li>
+<li><a href="#quellen">Quellen</a> <span class="kk-ziel">eigener Reiter</span></li>
+<li><a href="#weiter">Weiterlesen</a></li>
+</ul></div>
+</div>
+</nav>
+
+<h2 id="gruendung">Gründung 1871</h2>
   <p>Am 18. Januar 1871, noch während des Krieges gegen Frankreich, wurde der preußische König Wilhelm I. im Spiegelsaal von Versailles zum Deutschen Kaiser proklamiert.<span class="q"><a href="#q3">3</a>,<a href="#q4">4</a></span> Das neue Reich war ein Bundesstaat unter preußischer Vorherrschaft: Preußen stellte rund zwei Drittel der Bevölkerung.<span class="q"><a href="#q3">3</a>,<a href="#q4">4</a></span> Wie es dazu kam, zeigt die Übersicht <a href="https://kaffeeundkommiss.github.io/geschichte/einigungskriege/">Einigungskriege 1864–1871</a>.</p>
 
   <h2 id="verfassung">Die Reichsverfassung von 1871</h2>
@@ -146,18 +166,36 @@
   <p>Russland näherte sich Frankreich an und schloss mit ihm eine Militärkonvention.<span class="q"><a href="#q9">9</a>,<a href="#q14">14</a></span> <span class="marke">Datum abweichend</span>Das LeMO nennt 1893, Britannica eine 1892 vorbereitete und im Januar 1894 gebilligte Konvention.<span class="q"><a href="#q9">9</a>,<a href="#q14">14</a></span> Am 8. April 1904 schlossen Großbritannien und Frankreich die Entente cordiale, 1907 einigten sich auch Großbritannien und Russland; daraus wurde die Tripelentente.<span class="q"><a href="#q9">9</a>,<a href="#q11">11</a></span> In Deutschland verbreitete sich das Gefühl, „eingekreist“ zu sein.<span class="q"><a href="#q9">9</a>,<a href="#q11">11</a></span></p>
   <p>Flottenbau, „Weltpolitik“, die Marokkokrisen und die Julikrise behandelt die Übersicht <a href="https://kaffeeundkommiss.github.io/geschichte/erster-weltkrieg/#ursachen">Erster Weltkrieg: Ursachen</a>.</p>
 
-  <h2 id="weiter">Weiterlesen</h2>
-  <div class="weiterliste">
-  <a class="weiter" href="https://kaffeeundkommiss.github.io/geschichte/einigungskriege/">
-    <img src="../../icons/einigungskriege.svg" alt="" width="48" height="48">
+  <section class="kk-weiter" aria-labelledby="weiter">
+<h2 id="weiter">Weiterlesen</h2>
+<p class="kk-weiter-kopf">Im Bereich Geschichte</p>
+<div class="kk-weiter-liste">
+  <a href="https://kaffeeundkommiss.github.io/geschichte/einigungskriege/">
+    <img src="../../icons/einigungskriege.svg" alt="" width="40" height="40">
     <span><strong>Einigungskriege 1864–1871</strong>Die drei Kriege, an deren Ende das Kaiserreich stand.</span>
   </a>
-  <a class="weiter" href="https://kaffeeundkommiss.github.io/geschichte/erster-weltkrieg/">
-    <img src="../../icons/erster-weltkrieg.svg" alt="" width="48" height="48">
+  <a href="https://kaffeeundkommiss.github.io/geschichte/erster-weltkrieg/">
+    <img src="../../icons/erster-weltkrieg.svg" alt="" width="40" height="40">
     <span><strong>Der Erste Weltkrieg 1914–1918</strong>Ursachen, Julikrise, Kriegsverlauf und Kriegsende.</span>
   </a>
-  </div>
-  </section>
+  <a href="https://kaffeeundkommiss.github.io/geschichte/einigungskriege-kaiserreich/">
+    <span><strong>Zurück: Einigungskriege und Kaiserreich 1864–1914</strong>Übersicht über beide Bereiche.</span>
+  </a>
+</div>
+<p class="kk-weiter-kopf">In anderen Bereichen</p>
+<div class="kk-weiter-liste">
+  <a href="https://kaffeeundkommiss.github.io/politik/wahlen/">
+    <span><span class="kk-bereich">Politik</span><strong>Wahlen und Koalitionen</strong>Wie heute aus Erst- und Zweitstimmen Sitze im Bundestag werden.<span class="kk-anknuepfung">Zum Kapitel „Die Reichsverfassung von 1871“</span></span>
+  </a>
+  <a href="https://kaffeeundkommiss.github.io/sicherheitspolitik/bundeswehr/#parlament">
+    <span><span class="kk-bereich">Sicherheitspolitik</span><strong>Parlamentsarmee</strong>Wie der Bundestag heute über bewaffnete Auslandseinsätze entscheidet, in sechs Schritten.<span class="kk-anknuepfung">Zum Kapitel „Militär im Kaiserreich“</span></span>
+  </a>
+  <a href="https://kaffeeundkommiss.github.io/sicherheitspolitik/nato/">
+    <span><span class="kk-bereich">Sicherheitspolitik</span><strong>Deutschland in der NATO</strong>Bündnisfall, Erweiterungen 1949–2024, Ausgabenziele und deutsche Beiträge.<span class="kk-anknuepfung">Zum Kapitel „Bismarcks Bündnissystem 1871–1890“</span></span>
+  </a>
+</div>
+</section>
+</section>
   <section class="sl-leiste" data-reiter="ueberblick" aria-labelledby="h-macht">
     <h2 id="h-macht">Wer hatte die Macht?</h2>
     <h3>Die Reichsverfassung von 1871</h3>

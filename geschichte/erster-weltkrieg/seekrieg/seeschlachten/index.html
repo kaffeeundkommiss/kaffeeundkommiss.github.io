@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="seeschlachten.css?v=2">
 <link rel="stylesheet" href="gefechtskarte.css?v=1">
 <style>/* Ziel der Überblendung von einer Kachel mit Clip (geschichte/kachel-video.js), Startwerte .6 s / .35 s */@view-transition{navigation:auto}::view-transition-group(kachel-seeschlachten){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(kachel-seeschlachten),::view-transition-new(kachel-seeschlachten){height:100%;object-fit:cover;overflow:clip}::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}@media (prefers-reduced-motion: reduce){@view-transition{navigation:none}}</style>
+<link rel="stylesheet" href="../../../../leserfuehrung.css">
 </head>
 <body class="kk-b-gesch kk-breit">
 <!-- Seite von Hand gepflegt; die Karten setzt ../werkzeuge/seeschlachten_karte.py zwischen die Marken karte-uebersee und karte-nordsee, die Detailkarten ../werkzeuge/gefechtskarten.py zwischen gefecht-doggerbank und gefecht-skagerrak. -->
@@ -166,23 +167,28 @@
 </table>
 <p>Die Unterschiede rühren vermutlich daher, dass die Quellen verschieden zählen, etwa mit oder ohne Verwundete und später Gestorbene; „casualties“ schließt im Englischen meist Verwundete ein. Das ist eine Vermutung; die Quellen legen ihre Zählweise nicht offen.</p>
 
+<section class="kk-weiter" aria-labelledby="weiter">
 <h2 id="weiter">Weiterlesen</h2>
-<a class="weiter" href="../u-boot-krieg/">
-  <img src="../../../../icons/seekrieg.svg" alt="" width="48" height="48">
-  <span><strong>Der U-Boot-Krieg 1914–1918</strong>Nach dem Skagerrak setzte die Marine auf die U-Boote: Kriegsgebiet 1915, Lusitania und uneingeschränkter U-Boot-Krieg ab 1917.</span>
-</a>
-<a class="weiter" href="../kaperfahrten/">
-  <img src="../../../../icons/seekrieg.svg" alt="" width="48" height="48">
-  <span><strong>Kaperfahrten 1914–1918</strong>Emden, Möwe, Wolf und andere Kreuzer im Handelskrieg auf den Weltmeeren.</span>
-</a>
-<a class="weiter" href="../../technik/#m-luetzow">
-  <img src="../../../../icons/erster-weltkrieg.svg" alt="" width="48" height="48">
-  <span><strong>SMS Lützow im 3D-Modell</strong>Hippers Flaggschiff am Skagerrak auf der Seite „Technik im Modell“.</span>
-</a>
-<a class="weiter" href="../">
-  <img src="../../../../icons/seekrieg.svg" alt="" width="48" height="48">
-  <span><strong>Seekrieg 1914–1918</strong>Der Bereich Seekrieg mit allen Seiten zum Krieg auf See.</span>
-</a>
+<p class="kk-weiter-kopf">Im Bereich Geschichte</p>
+<div class="kk-weiter-liste">
+  <a href="../u-boot-krieg/">
+    <img src="../../../../icons/seekrieg.svg" alt="" width="40" height="40">
+    <span><strong>Der U-Boot-Krieg 1914–1918</strong>Nach dem Skagerrak setzte die Marine auf die U-Boote: Kriegsgebiet 1915, Lusitania und uneingeschränkter U-Boot-Krieg ab 1917.</span>
+  </a>
+  <a href="../kaperfahrten/">
+    <img src="../../../../icons/seekrieg.svg" alt="" width="40" height="40">
+    <span><strong>Kaperfahrten 1914–1918</strong>Emden, Möwe, Wolf und andere Kreuzer im Handelskrieg auf den Weltmeeren.</span>
+  </a>
+  <a href="../../technik/#m-luetzow">
+    <img src="../../../../icons/erster-weltkrieg.svg" alt="" width="40" height="40">
+    <span><strong>SMS Lützow im 3D-Modell</strong>Hippers Flaggschiff am Skagerrak auf der Seite „Technik im Modell“.</span>
+  </a>
+  <a href="../">
+    <img src="../../../../icons/seekrieg.svg" alt="" width="40" height="40">
+    <span><strong>Zurück: Seekrieg 1914–1918</strong>Der Bereich Seekrieg mit allen Seiten zum Krieg auf See.</span>
+  </a>
+</div>
+</section>
 </section>
 
 <section class="reiter-teil" data-reiter="uebersee">
