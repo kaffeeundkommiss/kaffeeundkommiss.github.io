@@ -47,7 +47,7 @@
     "  .kk-suche.offen input{flex:1;width:auto;font-size:16px}",
     "}",
     "@media (max-width:520px){.kk-leiste .kk-in{gap:8px}.kk-bereiche{gap:10px}}",
-    "@media (max-width:520px){.kk-haus span{display:none}}",
+    "@media (max-width:520px){.kk-haus{position:relative}.kk-haus span{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}}",
     "@media (max-width:360px){.kk-leiste .kk-in{gap:6px}.kk-bereiche{gap:8px}}",
     "@media (prefers-reduced-motion:reduce){.kk-suche input{transition:none}}",
     ".kk-suche-liste{position:absolute;top:100%;right:max(16px,calc((100% - var(--kk-max,960px))/2 + 16px));width:min(520px,calc(100vw - 32px));max-height:min(70vh,640px);overflow:auto;overscroll-behavior:contain;",
