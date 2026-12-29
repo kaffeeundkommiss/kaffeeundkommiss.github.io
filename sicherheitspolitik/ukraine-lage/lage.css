@@ -116,3 +116,9 @@ figure.person .bildnachweis a,figure.person figcaption .q a{color:var(--kk-grau)
 /* Opfer: getötet und verletzt (Variante A) */
 .lg-saeule.lg-verletzt{fill:#7A8FB0}
 #drohnenkrieg .lg-geo{border-top:0;margin-top:0;padding-top:0}
+
+/* Kopf der Ukraine-Seite (29.12.2026, Jan): schlichte Fläche statt Flecktarn, hell Leinen, dunkel Nachtblau, blaue Kante. */
+body.kk-b-sipo.kk-ukraine-seite{--tarn-kopf:#F4EFE3;--kk-muster:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body.kk-b-sipo.kk-ukraine-seite{--tarn-kopf:#2B3140}}
+:root[data-theme="dark"] body.kk-b-sipo.kk-ukraine-seite{--tarn-kopf:#2B3140}
+.kk-ukraine-seite .kk-kopf{border-bottom-color:#0057B7}
