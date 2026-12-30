@@ -465,11 +465,12 @@
    Gemerkt werden nur Seiten von kaffeeundkommiss.github.io, je Browser-Tab (sessionStorage).
    Zurück führt zur zuletzt besuchten Seite; gibt es keine (Einstieg über Suche oder Link), zur übergeordneten
    Seite laut Pfadleiste (nav.kk-pfad), sonst zum Bereich bzw. zur Startseite. Die Website wird nie verlassen.
-   Vor ist nur aktiv, wenn man vorher Zurück gegangen ist. Browser-Pfeile werden erkannt und mitgezählt. */
+   Vor ist nur aktiv, wenn man vorher Zurück gegangen ist. Browser-Pfeile werden erkannt und mitgezählt.
+   Klasse .kk-zv (nicht .kk-verlauf: so heißt der Ablauf-Block der Kartenseiten; Korrektur 30.12.2026). */
 (function () {
   "use strict";
   var in_ = document.querySelector(".kk-leiste .kk-in");
-  if (!in_ || document.querySelector(".kk-verlauf")) return;
+  if (!in_ || in_.querySelector(".kk-zv")) return;
   var HOST = "https://kaffeeundkommiss.github.io";
   var START = HOST + "/";
   var SCHLUESSEL = "kk-verlauf", SPRUNG = "kk-verlauf-sprung";
@@ -522,16 +523,16 @@
   }
 
   var css = [
-    ".kk-verlauf{display:flex;align-items:center;gap:2px;flex:none;margin-left:-8px}",
-    ".kk-verlauf a,.kk-verlauf span{box-sizing:border-box;width:30px;height:32px;display:inline-flex;align-items:center;justify-content:center;color:#BDBDBD;text-decoration:none;border-radius:2px}",
-    ".kk-verlauf a:hover{color:#fff;background:#1c1c1c}",
-    ".kk-verlauf span{color:#555;cursor:default}",
-    ".kk-verlauf svg{width:18px;height:18px;display:block}",
-    "@media (min-width:641px){.kk-verlauf{gap:4px}.kk-verlauf a,.kk-verlauf span{width:38px;height:40px}.kk-verlauf svg{width:22px;height:22px}",
+    ".kk-leiste .kk-zv{display:flex;align-items:center;gap:2px;flex:none;margin-left:-8px}",
+    ".kk-leiste .kk-zv a,.kk-leiste .kk-zv span{box-sizing:border-box;width:30px;height:32px;display:inline-flex;align-items:center;justify-content:center;color:#BDBDBD;text-decoration:none;border-radius:2px}",
+    ".kk-leiste .kk-zv a:hover{color:#fff;background:#1c1c1c}",
+    ".kk-leiste .kk-zv span{color:#555;cursor:default}",
+    ".kk-leiste .kk-zv svg{width:18px;height:18px;display:block}",
+    "@media (min-width:641px){.kk-leiste .kk-zv{gap:4px}.kk-leiste .kk-zv a,.kk-leiste .kk-zv span{width:38px;height:40px}.kk-leiste .kk-zv svg{width:22px;height:22px}",
     "  .kk-suche .kk-suche-knopf,.kk-suche .kk-suche-zu{width:42px;height:42px}.kk-suche svg{width:22px;height:22px}.kk-suche input{font-size:16px;height:38px}",
     "  .kk-suche-liste{right:max(24px,env(safe-area-inset-right,0px))}}",
-    "@media (max-width:520px){.kk-verlauf{gap:0;margin-left:-6px}.kk-verlauf a,.kk-verlauf span{width:28px}}",
-    "@media print{.kk-verlauf{display:none}}"
+    "@media (max-width:520px){.kk-leiste .kk-zv{gap:0;margin-left:-6px}.kk-leiste .kk-zv a,.kk-leiste .kk-zv span{width:28px}}",
+    "@media print{.kk-leiste .kk-zv{display:none}}"
   ].join("\n");
   var stil = document.createElement("style");
   stil.textContent = css;
@@ -542,7 +543,7 @@
     v: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
   };
   var gruppe = document.createElement("nav");
-  gruppe.className = "kk-verlauf";
+  gruppe.className = "kk-zv";
   gruppe.setAttribute("aria-label", "Verlauf auf der Website");
   in_.insertBefore(gruppe, in_.firstChild);
 
