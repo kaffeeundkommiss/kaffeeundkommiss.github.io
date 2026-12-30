@@ -36,3 +36,11 @@ section.kk-weiter .kk-anknuepfung{display:block;margin-top:6px;font-size:13px;co
 .kk-tabelle.kk-mehr-links.kk-mehr-rechts{-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,.15),#000 36px,#000 calc(100% - 36px),rgba(0,0,0,.15));mask-image:linear-gradient(to right,rgba(0,0,0,.15),#000 36px,#000 calc(100% - 36px),rgba(0,0,0,.15))}
 .kk-tabelle:focus-visible{outline:3px solid var(--kk-akzent);outline-offset:2px}
 @media (min-width:900px){.kk-tabelle-hinweis{display:none}}
+
+/* Phase 5.1: Stand-Zeile mit Textart unter der Überschrift.
+   Datum = neuestes Abrufdatum der Quellen der Seite (werkzeuge/stand_pruefen.py prüft das). */
+.kk-stand-zeile{margin:8px 0 0;font:500 13px/1.45 var(--kk-mono);color:var(--kk-grau);max-width:none}
+.kk-stand-zeile a{color:inherit;text-underline-offset:2px}
+.kk-textart{font-weight:700}
+/* Einsatzseiten: Stand-Zeile im vorhandenen Kasten (.badges) bleibt beim Umbruch ein Kasten */
+.badges span:has(> .kk-textart){display:inline-block;max-width:100%;line-height:1.45}

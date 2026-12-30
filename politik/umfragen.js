@@ -64,6 +64,9 @@
     var det = document.getElementById('uv-det');
     if (det) det.addEventListener('toggle', pruefen);
     var st = document.getElementById('uv-stand');
-    if (st && d.umfragen_stand) st.textContent = ', Stand ' + d.umfragen_stand.slice(8, 10) + '.' + d.umfragen_stand.slice(5, 7) + '.' + d.umfragen_stand.slice(0, 4);
+    // Zwei Daten, zwei Bedeutungen (Phase 5.3): "gesichert" = Tag des Wochenlaufs (erstellt),
+    // "Datenbank-Stand" = letzte Änderung bei dawum zum Zeitpunkt des Abrufs (umfragen_stand).
+    var tag = function (iso) { return iso.slice(8, 10) + '.' + iso.slice(5, 7) + '.' + iso.slice(0, 4); };
+    if (st && d.umfragen_stand) st.textContent = (d.erstellt ? ' am ' + tag(d.erstellt) : '') + ', Datenbank-Stand ' + tag(d.umfragen_stand);
   }).catch(function () {});
 })();
