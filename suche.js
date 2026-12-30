@@ -49,6 +49,13 @@
     "@media (max-width:520px){.kk-leiste .kk-in{gap:8px}.kk-bereiche{gap:10px}}",
     "@media (max-width:520px){.kk-haus{position:relative}.kk-haus span{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}}",
     "@media (max-width:360px){.kk-leiste .kk-in{gap:6px}.kk-bereiche{gap:8px}}",
+    // Vier Bereiche in der Leiste (Wirtschaft ab 11.01.2027): Kurzform „Sicherheit“ bis 900 px, Seitenname bis 900 px nur für Screenreader,
+    // auf dem Handy engere Abstände, unter 390 px 12 px Schrift, unter 360 px ohne Zurück/Vor. Startwerte, gemessen 30.12.2026 mit 320–1440 px.
+    "@media (min-width:521px) and (max-width:900px){.kk-leiste .kk-lang{display:none}.kk-leiste .kk-kurz{display:inline}}",
+    "@media (min-width:641px) and (max-width:900px){.kk-haus{position:relative}.kk-haus span{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}}",
+    "@media (max-width:430px){.kk-leiste .kk-in{gap:4px}.kk-bereiche{gap:8px}.kk-leiste .kk-in .kk-zv{margin-left:-8px}.kk-leiste .kk-in .kk-zv a,.kk-leiste .kk-in .kk-zv span{width:26px}}",
+    "@media (max-width:389px){.kk-bereiche{gap:7px;font-size:12px}.kk-leiste .kk-in{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}}",
+    "@media (max-width:359px){.kk-leiste .kk-in .kk-zv{display:none}}",
     "@media (prefers-reduced-motion:reduce){.kk-suche input{transition:none}}",
     ".kk-suche-liste{position:absolute;top:100%;right:max(16px,calc((100% - var(--kk-max,960px))/2 + 16px));width:min(520px,calc(100vw - 32px));max-height:min(70vh,640px);overflow:auto;overscroll-behavior:contain;",
     "  background:var(--kk-papier,#FFFDF8);color:var(--kk-tinte,#23211C);border:1px solid var(--kk-linie,#DAD2C2);border-top:0;box-shadow:0 10px 28px rgba(0,0,0,.28);font:400 14px/1.45 var(--kk-text,system-ui,sans-serif);z-index:1000;text-align:left}",

@@ -89,7 +89,7 @@ def kopf(k, pfad_bild):
 <!-- Erzeugt mit werkzeuge/kriegsseiten.py aus werkzeuge/kriege_daten.py, nicht von Hand ändern. -->
 <div class="kk-leiste"><div class="kk-in">
   <a class="kk-haus" href="https://kaffeeundkommiss.github.io/"><img src="../../../kk-tasse.svg" alt="" width="22" height="22"><span>Kaffee und Kommiss</span></a>
-  <nav class="kk-bereiche" aria-label="Bereiche"><a href="https://kaffeeundkommiss.github.io/politik/">Politik</a><a href="https://kaffeeundkommiss.github.io/sicherheitspolitik/"><span class="kk-lang">Sicherheitspolitik</span><span class="kk-kurz">Sicherheit</span></a><a href="https://kaffeeundkommiss.github.io/geschichte/" aria-current="true">Geschichte</a></nav>
+  <nav class="kk-bereiche" aria-label="Bereiche"><a href="https://kaffeeundkommiss.github.io/politik/">Politik</a><a href="https://kaffeeundkommiss.github.io/wirtschaft/">Wirtschaft</a><a href="https://kaffeeundkommiss.github.io/sicherheitspolitik/"><span class="kk-lang">Sicherheitspolitik</span><span class="kk-kurz">Sicherheit</span></a><a href="https://kaffeeundkommiss.github.io/geschichte/" aria-current="true">Geschichte</a></nav>
 </div></div>
 {pfad}<header class="kk-kopf">
   <div class="wrap">
