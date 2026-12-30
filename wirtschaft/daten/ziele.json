@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Zielkatalog. typ: B = beziffert (Ampel), R = Richtungsziel (nur Entwicklung), M = Maßnahme (Status). Bei Migration und Rundfunk nie Ampel. status.art: B -> erreicht | offen | nicht-erreicht | nicht-messbar; R -> steigt | sinkt | gleich | basis-folgt; M -> angekuendigt | beschlossen | in-kraft | umgesetzt | beanstandet | offen. In Texten verweist [q:id] auf quellen.json. eine=true markiert eine Angabe mit nur einer Quelle.",
+  "_hinweis": "Zielkatalog. typ: B = beziffert (Ampel), R = Richtungsziel (nur Entwicklung), M = Maßnahme (Status). Bei Migration und Rundfunk nie Ampel. status.art: B -> erreicht | offen | nicht-erreicht | nicht-messbar; R -> steigt | sinkt | gleich | basis-folgt; M -> angekuendigt | beschlossen | in-kraft | umgesetzt | beanstandet | offen. In Texten verweist [q:id] auf quellen.json. eine=true markiert eine Angabe mit nur einer Quelle. einordnung: was sich aus den gezeigten Zahlen schließen lässt und was nicht, nur aus den Angaben unter gemessen; ohne Daten mit „Noch keine Einordnung möglich: …“ beginnen; {alq:Region} setzt den Vorjahresvergleich der Arbeitslosenquote ein. Bei jeder neuen Zahl mitprüfen.",
   "stand": "28.12.2026",
   "naechster_lauf": "11.01.2027",
   "ziele": [
@@ -13,6 +13,7 @@
         {"text": "Zum Vergleich das gemessene Wachstum: Das preisbereinigte BIP Deutschlands stieg 2025 um 0,2 % [q:destatis-bip] [q:vgrdl-bip]."},
         {"text": "1. Halbjahr 2026: +0,9 % zum Vorjahreszeitraum, vorläufig [q:vgrdl-bip].", "eine": true}
       ],
+      "einordnung": "Noch keine Einordnung möglich: Für das Potenzialwachstum ist noch keine belegte Schätzung eingetragen. Das gemessene BIP-Wachstum ist kein Ersatz dafür, es zeigt nur die tatsächliche Entwicklung.",
       "naechste": "Schätzung des Potenzialwachstums (Gemeinschaftsdiagnose, Sachverständigenrat) belegen; BIP 2026 erscheint im Januar 2027."
     },
     {
@@ -24,6 +25,7 @@
         {"text": "Der gesetzliche Mindestlohn beträgt 13,90 Euro brutto je Stunde ab 1. Januar 2026 und 14,60 Euro ab 1. Januar 2027 [q:milov5] [q:bmas-milo]."},
         {"text": "Der Vertrag nennt 15 Euro als „erreichbar“, nicht als festes Ziel. Die Höhe legt die Mindestlohnkommission fest, die Bundesregierung setzt sie per Verordnung um."}
       ],
+      "einordnung": "Für 2026 nicht erreicht: 13,90 Euro liegen unter 15 Euro, auch der Wert für 2027 (14,60 Euro) bleibt darunter. Der Vertrag nennt 15 Euro aber nur als „erreichbar“, und über die Höhe entscheidet die Mindestlohnkommission, nicht die Regierung allein.",
       "naechste": "Nächster Beschluss der Mindestlohnkommission."
     },
     {
@@ -32,6 +34,7 @@
       "fundstelle": "Koalitionsvertrag, S. 17", "q": ["kv2025"],
       "status": {"art": "basis-folgt", "text": "Basiswert folgt"},
       "gemessen": [{"text": "Der Anteil tarifgebundener Beschäftigter (Statistisches Bundesamt) ist noch nicht eingetragen."}],
+      "einordnung": "Noch keine Einordnung möglich: Der Basiswert zur Tarifbindung fehlt noch.",
       "naechste": "Jahreswert der Verdiensterhebung belegen."
     },
     {
@@ -40,6 +43,7 @@
       "fundstelle": "Koalitionsvertrag, S. 18", "q": ["kv2025"],
       "status": {"art": "auto-alq-de", "text": ""},
       "gemessen": [{"text": "auto:alq:Deutschland"}],
+      "einordnung": "{alq:Deutschland} Die Arbeitslosenquote ist nur eine Näherung für die Beschäftigungsquote, und sie sagt nicht, ob eine Veränderung auf Regierungshandeln zurückgeht.",
       "naechste": "Monatlich mit dem Arbeitsmarktbericht der Bundesagentur für Arbeit."
     },
     {
@@ -51,6 +55,7 @@
         {"text": "auto:alq:Sachsen-Anhalt"},
         {"text": "Das preisbereinigte BIP Sachsen-Anhalts sank 2025 um 0,2 % [q:vgrdl-bip] [q:stala-vgr]. Im 1. Halbjahr 2026 lag es 0,6 % über dem Vorjahreszeitraum, vorläufig [q:vgrdl-bip] [q:stala-bip-hj]."}
       ],
+      "einordnung": "{alq:Sachsen-Anhalt} Das BIP des Landes sank 2025 und lag im 1. Halbjahr 2026 vorläufig über dem Vorjahr. Für ein Urteil über das Fünf-Jahres-Ziel ist es zu früh: Die Regierung ist seit Dezember 2026 im Amt.",
       "naechste": "Arbeitsmarkt monatlich; BIP der Länder halbjährlich (Arbeitskreis VGR der Länder)."
     },
     {
@@ -59,6 +64,7 @@
       "fundstelle": "Regierungserklärung 15.12.2026", "q": ["re2026"],
       "status": {"art": "angekuendigt", "text": "Angekündigt"},
       "gemessen": [{"text": "Ob die Stabsstelle eingerichtet ist, ist noch nicht geprüft."}],
+      "einordnung": "Noch keine Einordnung möglich: Ob die Stabsstelle eingerichtet ist, ist noch nicht geprüft.",
       "naechste": "Organisationsplan der Staatskanzlei oder Kabinettsbeschluss suchen."
     },
     {
@@ -67,6 +73,7 @@
       "fundstelle": "Regierungserklärung 15.12.2026", "q": ["re2026"],
       "status": {"art": "angekuendigt", "text": "Angekündigt"},
       "gemessen": [{"text": "Eine Förderrichtlinie ist noch nicht gefunden. Das 100-Tage-Programm endet rechnerisch Mitte März 2027."}],
+      "einordnung": "Noch keine Einordnung möglich: Eine Förderrichtlinie ist noch nicht gefunden. Prüfpunkt ist das rechnerische Ende des 100-Tage-Programms Mitte März 2027.",
       "naechste": "Förderrichtlinie im Ministerialblatt suchen."
     },
     {
@@ -79,6 +86,7 @@
         {"text": "2024 lag der Wanderungsgewinn bei 12.882 Personen [q:zeit-wand24].", "eine": true},
         {"text": "Eine amtliche Zahl zur Rückkehr von Fachkräften gibt es nicht. Der Wanderungssaldo der Deutschen über die Landesgrenze ist nur eine Näherung; er ist noch nicht eingetragen."}
       ],
+      "einordnung": "Sachsen-Anhalt gewinnt weiter Einwohner durch Wanderung, 2025 aber weniger als 2024 (7.918 statt 12.882; der Wert für 2024 hat nur eine Quelle). Ob darunter mehr zurückkehrende Fachkräfte sind, lässt sich mit diesen Zahlen nicht sagen. Beide Jahre liegen vor dem Amtsantritt der Regierung.",
       "naechste": "Wanderungsstatistik 2026 erscheint voraussichtlich Mitte 2027; Aufteilung Deutsche und Ausländer nachtragen."
     },
     {
@@ -87,6 +95,7 @@
       "fundstelle": "Koalitionsvertrag, S. 14", "q": ["kv2025"],
       "status": {"art": "basis-folgt", "text": "Basiswert folgt"},
       "gemessen": [{"text": "Die GRW-Mittel des Bundes (Gemeinschaftsaufgabe „Verbesserung der regionalen Wirtschaftsstruktur“) sind noch nicht eingetragen."}],
+      "einordnung": "Noch keine Einordnung möglich: Die GRW-Mittel sind noch nicht eingetragen.",
       "naechste": "Ansatz im Bundeshaushalt 2026 und 2027 belegen."
     },
     {
@@ -98,6 +107,7 @@
         {"text": "Basis: 424 Studienplätze in der Humanmedizin an den Universitäten Halle und Magdeburg zum Wintersemester 2026/27 [q:mid-st]. Ein Plus von 20 % wären rund 509 Plätze (eigene Rechnung).", "eine": true},
         {"text": "Die Zahl für die Zahnmedizin ist noch nicht eingetragen."}
       ],
+      "einordnung": "Noch keine Einordnung möglich: Es gibt erst einen Messpunkt (424 Plätze in der Humanmedizin, eine Quelle) und noch keinen Wert für die Zahnmedizin. Die Frist läuft bis zum Doppelhaushalt 2028/2029.",
       "naechste": "Amtliche Zulassungszahlen (Zulassungszahlenverordnung Sachsen-Anhalt) als Basis belegen."
     },
     {
@@ -109,6 +119,7 @@
         {"text": "Seit dem Wintersemester 2026/27 gehen 36 statt bisher 32 Medizinstudienplätze an die Landarztquote, das sind 8,8 % [q:zeit-landarzt] [q:mid-landarzt]."},
         {"text": "Die Seite des Sozialministeriums nennt noch 6,3 % und ist damit offenbar veraltet [q:ms-landarzt]."}
       ],
+      "einordnung": "Mit 8,8 % liegt die Quote weit unter den genannten 30 %. Die Erklärung nennt 30 % aber nur als „bestenfalls“ und ohne Frist; die Erhöhung auf 8,8 % galt schon vor dem Amtsantritt der Regierung zum Wintersemester 2026/27.",
       "naechste": "Änderung des Landarztgesetzes beobachten."
     },
     {
@@ -120,6 +131,7 @@
         {"text": "Ende 2025 konnten 48,9 % der Haushalte in Deutschland einen Glasfaseranschluss bis ins Gebäude oder in die Wohnung (FTTB/H) bekommen [q:ihk-breitband] [q:li-breitband]. Der Wert selbst ist noch nicht im Breitbandatlas der Bundesnetzagentur geprüft.", "eine": true},
         {"text": "Ab der Erhebung Mitte 2026 zählt der Breitbandatlas Glasfaser anders; frühere Werte sind nur eingeschränkt vergleichbar [q:bbatlas]."}
       ],
+      "einordnung": "Ende 2025 konnte knapp die Hälfte der Haushalte Glasfaser bekommen (eine Quelle für den Wert). Gemessen ist FTTB/H, also auch Anschlüsse nur bis ins Gebäude; der Anteil für FTTH allein, den das Ziel nennt, ist damit höchstens so hoch. Mit den Werten ab Mitte 2026 ist der Vergleich wegen der neuen Zählweise nur eingeschränkt möglich.",
       "naechste": "Werte Mitte 2026 aus dem Breitbandatlas übernehmen."
     },
     {
@@ -130,6 +142,7 @@
       "gemessen": [
         {"text": "Glasfaser in Sachsen-Anhalt Ende 2025: 48,74 % der Haushalte (FTTB/H), 3,2 Prozentpunkte mehr als ein Jahr zuvor [q:li-breitband].", "eine": true}
       ],
+      "einordnung": "Gemessen ist bisher nur der Glasfaser-Teil: 3,2 Prozentpunkte mehr in einem Jahr (eine Quelle, Stand vor dem Amtsantritt). Zu Straßen, Brücken und Schienen lässt sich noch nichts sagen.",
       "naechste": "Breitbandatlas-Wert für Sachsen-Anhalt prüfen; Brückenzustand im Land ergänzen."
     },
     {
@@ -138,6 +151,7 @@
       "fundstelle": "Koalitionsvertrag, S. 51", "q": ["kv2025"],
       "status": {"art": "basis-folgt", "text": "Basiswert folgt"},
       "gemessen": [{"text": "Flächenabdeckung mit 4G und 5G (Bundesnetzagentur) ist noch nicht eingetragen."}],
+      "einordnung": "Noch keine Einordnung möglich: Die Flächenabdeckung im Mobilfunk ist noch nicht eingetragen.",
       "naechste": "Mobilfunk-Monitoring der Bundesnetzagentur."
     },
     {
@@ -146,6 +160,7 @@
       "fundstelle": "Koalitionsvertrag, S. 22", "q": ["kv2025"],
       "status": {"art": "basis-folgt", "text": "Basiswert folgt"},
       "gemessen": [{"text": "Zustandsnoten der Brücken an Bundesfernstraßen (Bundesanstalt für Straßenwesen) sind noch nicht eingetragen."}],
+      "einordnung": "Noch keine Einordnung möglich: Die Zustandsnoten der Brücken sind noch nicht eingetragen.",
       "naechste": "Brückenstatistik der BASt."
     },
     {
@@ -157,6 +172,7 @@
         {"text": "Das Wort „Begrenzung“ steht seit dem Gesetz vom 17. Juli 2025 in § 1 des Aufenthaltsgesetzes [q:bgbl-fn] [q:asylnet-fn]."},
         {"text": "auto:asyl"}
       ],
+      "einordnung": "Die Gesetzesänderung ist umgesetzt. Die Asylzahlen zeigen die Entwicklung, belegen aber keinen ursächlichen Zusammenhang mit dieser Änderung; außerdem ist die Reihe seit Juni 2026 gebrochen (siehe unten).",
       "naechste": "BAMF-Monatszahlen."
     },
     {
@@ -168,6 +184,7 @@
         {"text": "Das Gesetz zur Aussetzung des Familiennachzugs zu subsidiär Schutzberechtigten wurde am 23. Juli 2025 verkündet (BGBl. 2025 I Nr. 173) und gilt für zwei Jahre [q:bgbl-fn] [q:asylnet-fn] [q:dip-fn]."},
         {"text": "Die Zahl der erteilten Visa zum Familiennachzug ist noch nicht eingetragen."}
       ],
+      "einordnung": "Die Maßnahme ist umgesetzt. Wie sie wirkt, zeigt erst die Zahl der Visa zum Familiennachzug, die noch nicht eingetragen ist. Offen ist, was nach dem Ende der Aussetzung im Sommer 2027 geschieht.",
       "naechste": "Ende der Aussetzung im Sommer 2027: Verlängerung oder Auslaufen beobachten."
     },
     {
@@ -183,6 +200,7 @@
         {"datum": "02.06.2025", "gericht": "VG Berlin", "az": "6 L 191/25 u. a.", "text": "In drei Eilverfahren erklärte das Gericht die Zurückweisung von drei Asylsuchenden aus Somalia für rechtswidrig. Ein Hauptsacheverfahren ist anhängig.", "q": ["vg-berlin-32", "beck-zur"]},
         {"datum": "22.05.2026", "gericht": "VG Berlin", "az": "28 L 270/26 A", "text": "Laut einer Anfrage im Bundestag erklärte das Gericht in einem weiteren Eilverfahren die Zurückweisung eines Eritreers für rechtswidrig.", "q": ["btd-7233"], "eine": true}
       ],
+      "einordnung": "Die Praxis läuft, ist aber rechtlich offen: Das Verwaltungsgericht Berlin hat in Eilverfahren einzelne Zurückweisungen für rechtswidrig erklärt, ein Hauptsacheverfahren ist anhängig. Zahlen zu den Zurückweisungen sind noch nicht eingetragen.",
       "naechste": "Antwort der Bundesregierung auf Drucksache 21/7233 auswerten; Hauptsacheverfahren beobachten."
     },
     {
@@ -191,6 +209,7 @@
       "fundstelle": "Koalitionsvertrag, S. 68", "q": ["kv2025"],
       "status": {"art": "basis-folgt", "text": "Basiswert folgt"},
       "gemessen": [{"text": "Abschiebungen und vollziehbar Ausreisepflichtige (Bund und Sachsen-Anhalt) sind noch nicht eingetragen. Es gibt dafür keine amtliche Monatsreihe; die Zahlen stammen aus Antworten der Bundesregierung auf Anfragen im Bundestag."}],
+      "einordnung": "Noch keine Einordnung möglich: Zahlen zu Abschiebungen sind noch nicht eingetragen.",
       "naechste": "Halbjahreszahlen 2026 aus einer Bundestagsdrucksache."
     },
     {
@@ -199,6 +218,7 @@
       "fundstelle": "Regierungserklärung 15.12.2026", "q": ["re2026"],
       "status": {"art": "angekuendigt", "text": "Angekündigt"},
       "gemessen": [{"text": "Ein Erlass oder eine Zahl der Arbeitsgelegenheiten ist noch nicht gefunden. Rechtsgrundlage ist das Asylbewerberleistungsgesetz des Bundes; die Umsetzung liegt bei den Kreisen."}],
+      "einordnung": "Noch keine Einordnung möglich: Ein Erlass ist noch nicht gefunden.",
       "naechste": "Erlass des Innenministeriums suchen."
     },
     {
@@ -207,6 +227,7 @@
       "fundstelle": "Regierungserklärung 15.12.2026", "q": ["re2026"],
       "status": {"art": "angekuendigt", "text": "Angekündigt"},
       "gemessen": [{"text": "Ob die Stelle eingerichtet ist, ist noch nicht geprüft. Abschiebungen aus Sachsen-Anhalt sind noch nicht eingetragen."}],
+      "einordnung": "Noch keine Einordnung möglich: Ob die Stelle eingerichtet ist, ist noch nicht geprüft.",
       "naechste": "Organisationsplan der Staatskanzlei; Landtagsanfragen zu Abschiebungen."
     },
     {
@@ -218,6 +239,7 @@
         {"text": "Rundfunk ist Ländersache. Die Staatsverträge schließen die Länder; der Bund setzt nur Rahmen."},
         {"text": "Der Rundfunkbeitrag beträgt weiter 18,36 Euro im Monat [q:ts-faq] [q:zeit-rundfunk]."}
       ],
+      "einordnung": "Am Rahmen hat sich nichts geändert; der Beitrag liegt weiter bei 18,36 Euro im Monat.",
       "naechste": "Nächster KEF-Bericht und Beschlüsse der Länder."
     },
     {
@@ -236,6 +258,7 @@
         {"text": "Kündigung wird wirksam", "datum": "31.12.2029", "erledigt": false}
       ],
       "schritte_hinweis": "Nach Berichten über die Landesverfassung muss der Landtag einer Kündigung durch den Ministerpräsidenten zustimmen [q:ts-faq] [q:zeit-rundfunk].",
+      "einordnung": "Beschlossen ist ein Auftrag des Landtags an die Landesregierung, gekündigt ist noch nichts. Eine Kündigung würde nach dem Antrag erst zum Ablauf des 31. Dezember 2029 wirken.",
       "naechste": "Kündigungserklärung, Zustimmung des Landtags, Klagen oder Gutachten."
     },
     {
@@ -244,6 +267,7 @@
       "fundstelle": "Regierungserklärung 15.12.2026", "q": ["re2026"],
       "status": {"art": "offen", "text": "Offen, Ziel April/Mai 2027"},
       "gemessen": [{"text": "Ein Haushaltsentwurf 2027 liegt noch nicht vor (Stand der Prüfung: 28.12.2026, nicht systematisch geprüft)."}],
+      "einordnung": "Noch keine Einordnung möglich: Ein Haushaltsentwurf liegt noch nicht vor. Die Regierung nennt April oder Mai 2027 für den Beschluss.",
       "naechste": "Kabinettsbeschluss zum Haushaltsentwurf."
     }
   ],
