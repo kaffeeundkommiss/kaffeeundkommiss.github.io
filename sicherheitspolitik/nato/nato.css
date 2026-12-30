@@ -38,3 +38,13 @@
 blockquote.zitat{margin:14px 0;padding:10px 16px;border-left:4px solid var(--kk-akzent);background:var(--kk-papier)}
 blockquote.zitat p{margin:0 0 6px;font-size:17px}
 blockquote.zitat footer{font-size:13px;color:var(--kk-grau)}
+
+/* Kopf der NATO-Seite (30.12.2026, Jan): schlichte Fläche in den Flaggenfarben der NATO statt Flecktarn.
+   Dunkelblau #004990 (Pantone 280 C) und Weiß, in beiden Farbschemata gleich; Kante etwas dunkler.
+   Weiß auf #004990 hat ein Kontrastverhältnis von rund 9:1. */
+body.kk-b-sipo.kk-nato-seite{--tarn-kopf:#004990;--kk-muster:none}
+.kk-nato-seite .kk-kopf{--kk-dimm:transparent;border-bottom-color:#00305F}
+@media (min-width:641px){
+  .kk-nato-seite .kk-kopf .kk-name{color:#FFFFFF}
+  .kk-nato-seite .kk-kopf .kk-unter{color:#E6EDF5}
+}
