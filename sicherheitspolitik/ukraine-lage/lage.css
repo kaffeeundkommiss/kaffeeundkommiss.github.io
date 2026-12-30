@@ -59,6 +59,8 @@ figure.person .bildnachweis a,figure.person figcaption .q a{color:var(--kk-grau)
 .neu-kasten .neu-kopf small{display:block;margin-top:3px;font:500 12px/1.3 var(--kk-mono);letter-spacing:.04em;text-transform:none;color:#FFE866}
 .neu-kasten .lg-neu{margin:0;padding:12px 14px 4px 30px}
 .neu-kasten .lg-neu li{margin:0 0 10px}
+.neu-kasten .lg-neu-mehr-kopf{margin:4px 14px 0;font:600 12px/1.3 var(--kk-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--kk-grau)}
+.neu-kasten .lg-neu-mehr{padding-top:6px;font-size:.92em}
 .neu-kasten .lg-quelle,.neu-kasten .lg-abschnitt{font-size:12px}
 @media (max-width:900px){
   .neu-raster{grid-template-columns:1fr}

@@ -6,7 +6,8 @@
   [].forEach.call(document.querySelectorAll('.datenstand[data-naechste]'), function (p) {
     if (vorbei(p.getAttribute('data-naechste'))) {
       p.classList.add('ist-ueberfaellig');
-      var s = p.querySelector('.ueberfaellig'); if (s) s.hidden = false;
+      // Das Wort steht nicht im HTML, damit es ohne Skript oder in Textauszügen nicht fälschlich erscheint (30.12.2026).
+      var s = document.createElement('span'); s.className = 'ueberfaellig'; s.textContent = ' · überfällig'; p.appendChild(s);
     }
   });
   [].forEach.call(document.querySelectorAll('.ds-naechste[data-naechste]'), function (s) {

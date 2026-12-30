@@ -33,6 +33,26 @@ ANKER = {"zivil": "zivil", "kyjiw": "kyjiw", "luftkrieg": "drohnen", "raketen": 
          "front": "gebiet", "militaer": "soldaten", "diplomatie": "meldungen", "taktik": "meldungen"}
 
 
+NEU_KERN = 4  # Startwert: so viele Punkte stehen in „Neu seit letzter Woche“ hervorgehoben
+
+
+def kyjiw_vorwoche(woche, tote, tage):
+    """Wochensummen Kyjiw in daten/kyjiw_wochen.csv fortschreiben (aktuelle Woche ersetzen oder anhängen)
+    und die Zeile der Vorwoche zurückgeben. kyjiw_woche.csv enthält nur die laufende Woche."""
+    pfad = DATEN / "kyjiw_wochen.csv"
+    zeilen = lies("kyjiw_wochen.csv") if pfad.exists() else []
+    neu = {"woche": woche, "tote": str(tote), "tage": str(tage)}
+    if zeilen and zeilen[-1]["woche"] == woche:
+        zeilen[-1] = neu
+    else:
+        zeilen.append(neu)
+    with open(pfad, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["woche", "tote", "tage"])
+        w.writeheader()
+        w.writerows(zeilen)
+    return zeilen[-2] if len(zeilen) > 1 else None
+
+
 def lies(name):
     with open(DATEN / name, encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
@@ -185,7 +205,7 @@ def so_lesen(zeigt, wichtig, nicht):
 def stand_zeile(reihe, ds, bis):
     r = ds[reihe]
     return (f'<p class="datenstand" data-naechste="{e(r["naechste_pruefung"])}">Daten bis {bis} · Abruf {datum(r["abruf"])} · '
-            f'nächste Prüfung {datum(r["naechste_pruefung"])} ({e(r["rhythmus"])})<span class="ueberfaellig" hidden> · überfällig</span></p>')
+            f'nächste Prüfung {datum(r["naechste_pruefung"])} ({e(r["rhythmus"])})</p>')
 
 
 def tabelle(kopf, zeilen, kl=""):
@@ -268,8 +288,11 @@ def baue():
              f'{verlauf("Gestartete Angriffsdrohnen pro Monat", dr)}{vormonat(dr[-1][1], dr[-2][1])}</div>')
     o.append(f'<div class="zahl"><b>{zahl(float(geb[-1]["monthly_change_km2"]))} km²</b><span>Netto-Geländegewinn Russlands im {monat(geb[-1]["month"])}, laut DeepState. <a href="#gebiet">Mehr</a></span>'
              f'{verlauf("Netto-Gebietsveränderung pro Monat", gr, " km²")}{vormonat(gr[-1][1], gr[-2][1])}</div>')
+    vw = kyjiw_vorwoche(cfg["berichtswoche"], tote_k, tage_k)
+    vw_text = (f'Vorwoche ({e(vw["woche"])}): {vw["tote"]} Tote an {vw["tage"]} Tag{"en" if int(vw["tage"]) != 1 else ""}'
+               if vw else "Wochenwert, kein Monatsverlauf")
     o.append(f'<div class="zahl"><b>{tote_k}</b><span>Tote in Kyjiw an {tage_k} Tag{"en" if tage_k != 1 else ""} der Berichtswoche, gemeldet von Behörden. <a href="#kyjiw">Mehr</a></span>'
-             '<p class="lg-delta">Wochenwert, kein Monatsverlauf</p></div>')
+             f'<p class="lg-delta">{vw_text}</p></div>')
     o.append('</div>')
     o.append('<p class="lg-kz-hinweis">Linien: letzte 12 Monate, Punkt = jüngster Monat. Prozent: Veränderung zum Vormonat. Quellen und Stand in den Reitern.</p>')
 
@@ -285,12 +308,19 @@ def baue():
     o = bl["neu"]
     o.append(f'<h2 id="neu" class="neu-kopf" data-lt="aus">Neu seit letzter Woche'
              f'<small>Berichtswoche {e(cfg["berichtswoche"])} · Stand {datum(cfg["stand"])}</small></h2>')
-    o.append('<ul class="lg-neu">')
-    for r in neu:
+    # Die ersten NEU_KERN Punkte hervorgehoben, weitere darunter als „Außerdem“ (Nachbesserung 30.12.2026, Startwert 4).
+    # Reihenfolge = Reihenfolge in neu_seit_letzter_woche.csv: die wichtigsten Punkte nach oben.
+    def neu_li(r):
         ziel = ANKER.get(r["anker"], "")
         weiter = f' <a class="lg-abschnitt" href="#{ziel}">zum Abschnitt</a>' if ziel else ""
-        o.append(f'<li><b>{e(r["bereich"])}:</b> {e(r["text"])} <span class="lg-quelle">Quelle: {link(r["quelle"], r["quelle_url"])}</span>{weiter}</li>')
+        return f'<li><b>{e(r["bereich"])}:</b> {e(r["text"])} <span class="lg-quelle">Quelle: {link(r["quelle"], r["quelle_url"])}</span>{weiter}</li>'
+    o.append('<ul class="lg-neu">')
+    o.extend(neu_li(r) for r in neu[:NEU_KERN])
     o.append('</ul>')
+    if len(neu) > NEU_KERN:
+        o.append('<p class="lg-neu-mehr-kopf">Außerdem</p><ul class="lg-neu lg-neu-mehr">')
+        o.extend(neu_li(r) for r in neu[NEU_KERN:])
+        o.append('</ul>')
 
     # Zivile Opfer
     o = bl["opfer"]
