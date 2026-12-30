@@ -25,4 +25,4 @@ Takt: am zweiten Montag im Monat (Startwert, erster Lauf 11.01.2027). Die BA ver
 
 ## Go-live
 
-Beim ersten regulären Lauf: `noindex` in `werkzeuge/wirtschaft-vorlage.html` entfernen, Kicker „Vorabfassung“ anpassen, `werkzeuge/sitemap.py` und `werkzeuge/suche.py` laufen lassen, Kachel auf der Startseite von „in Vorbereitung“ auf Stand umstellen.
+Beim ersten regulären Lauf: `noindex` in `werkzeuge/wirtschaft-vorlage.html` entfernen, Kicker „Vorabfassung“ anpassen, `werkzeuge/sitemap.py`, `werkzeuge/suche.py` und danach `werkzeuge/inhalt.py` laufen lassen (Inhaltsübersicht /inhalt/; übernimmt die Kopfleiste aus ueber/index.html, also erst nach dem Merge der Navigations-PRs), in `404.html` Wirtschaft in Kopfleiste und Bereichsliste ergänzen, Kachel auf der Startseite von „in Vorbereitung“ auf Stand umstellen.

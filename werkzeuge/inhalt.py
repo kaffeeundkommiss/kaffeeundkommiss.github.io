@@ -9,7 +9,7 @@ Aufruf im Repo-Wurzelverzeichnis, immer nach suche.py:
     python3 werkzeuge/sitemap.py
     python3 werkzeuge/suche.py
     python3 werkzeuge/inhalt.py
-Danach inhalt/index.html committen.
+Danach inhalt/index.html committen. Die Kopfleiste wird aus ueber/index.html übernommen.
 """
 import html
 import json
@@ -137,6 +137,10 @@ def main():
     ergebnis, n = re.subn(r"<!-- INHALT-START -->.*?<!-- INHALT-ENDE -->", lambda m: neu, vorlage, flags=re.S)
     if n != 1:
         sys.exit("Markierung INHALT-START/-ENDE fehlt in " + ZIEL)
+    # Kopfleiste wie auf /ueber/ übernehmen, damit neue Bereiche (z. B. Wirtschaft ab 11.01.2027) mitkommen
+    leiste = re.search(r'<div class="kk-leiste">.*?</div></div>', open("ueber/index.html", encoding="utf-8").read(), re.S)
+    if leiste:
+        ergebnis = re.sub(r'<div class="kk-leiste">.*?</div></div>', lambda m: leiste.group(0), ergebnis, count=1, flags=re.S)
     ergebnis = re.sub(r'<time class="ih-stand" datetime="[^"]*">[^<]*</time>',
                       f'<time class="ih-stand" datetime="{stand}">{stand_de}</time>', ergebnis)
     open(ZIEL, "w", encoding="utf-8").write(ergebnis)
