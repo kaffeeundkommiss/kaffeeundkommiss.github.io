@@ -270,8 +270,8 @@ def alq_tabelle(am):
     de = {x["monat"]: x for x in am["reihen"]["Deutschland"]}
     st = {x["monat"]: x for x in am["reihen"]["Sachsen-Anhalt"]}
     monate = sorted(k for k in de if k >= "2025-01")[::-1]
-    z = ['<div class="tab"><table><thead><tr><th>Monat</th><th>Deutschland, Quote</th><th>Deutschland, Arbeitslose</th>'
-         '<th>Sachsen-Anhalt, Quote</th><th>Sachsen-Anhalt, Arbeitslose</th></tr></thead><tbody>']
+    z = ['<div class="tab"><table><thead><tr><th scope="col">Monat</th><th scope="col">Deutschland, Quote</th><th scope="col">Deutschland, Arbeitslose</th>'
+         '<th scope="col">Sachsen-Anhalt, Quote</th><th scope="col">Sachsen-Anhalt, Arbeitslose</th></tr></thead><tbody>']
     for k in monate:
         a, s = de[k], st.get(k)
         z.append(f"<tr><td>{monat_lang(k)}</td><td>{zahl(a['quote'], 1)} %</td><td>{zahl(a['arbeitslose'])}</td>"
@@ -310,8 +310,8 @@ def asyl_text(asyl, b):
 
 
 def asyl_tabelle(asyl, b):
-    z = ['<div class="tab"><table><thead><tr><th>Monat</th><th>Asylerstanträge</th>'
-         '<th>Neuzugänge in das Asylsystem</th><th>Quelle</th></tr></thead><tbody>']
+    z = ['<div class="tab"><table><thead><tr><th scope="col">Monat</th><th scope="col">Asylerstanträge</th>'
+         '<th scope="col">Neuzugänge in das Asylsystem</th><th scope="col">Quelle</th></tr></thead><tbody>']
     for m in asyl["monate"]:
         nz = zahl(m["neuzugaenge"]) if m["neuzugaenge"] is not None else "–"
         z.append(f"<tr><td>{e(m['monat'])}</td><td>{zahl(m['erstantraege'])}</td><td>{nz}</td>"
@@ -343,7 +343,7 @@ def karte(z, am, asyl, b):
     teile.append("</ul>")
     if z.get("rechtsstand"):
         teile.append('<p class="z-zwischen">Rechtsstand</p><div class="tab"><table class="z-recht"><thead><tr>'
-                     '<th>Datum</th><th>Gericht</th><th>Aktenzeichen</th><th>Entscheidung</th></tr></thead><tbody>')
+                     '<th scope="col">Datum</th><th scope="col">Gericht</th><th scope="col">Aktenzeichen</th><th scope="col">Entscheidung</th></tr></thead><tbody>')
         for r in z["rechtsstand"]:
             marke = ' <span class="eine">eine Quelle</span>' if r.get("eine") else ""
             teile.append(f"<tr><td>{e(r['datum'])}</td><td>{e(r['gericht'])}</td><td>{e(r['az'])}</td>"
@@ -408,8 +408,8 @@ def baue():
             reiter_name = next(r[1] for r in REITER if r[0] == z["reiter"])
             zeilen.append(f'<tr><td><a href="#z-{z["id"]}">{e(z["id"])}</a></td><td>{e(z["ebene"])}</td>'
                           f'<td>{e(z["thema"])}</td><td>{e(reiter_name)}</td><td>{e(z["typ"])}</td><td>{plakette(z, am)}</td></tr>')
-    uebersicht = ('<div class="tab"><table class="wi-uebersicht"><thead><tr><th>Nr.</th><th>Ebene</th><th>Ziel</th>'
-                  '<th>Reiter</th><th>Typ</th><th>Stand</th></tr></thead><tbody>' + "".join(zeilen) + "</tbody></table></div>")
+    uebersicht = ('<div class="tab"><table class="wi-uebersicht"><thead><tr><th scope="col">Nr.</th><th scope="col">Ebene</th><th scope="col">Ziel</th>'
+                  '<th scope="col">Reiter</th><th scope="col">Typ</th><th scope="col">Stand</th></tr></thead><tbody>' + "".join(zeilen) + "</tbody></table></div>")
 
     def bericht(id_, titel, intro, inhalt, extra=""):
         return (f'<section class="reiter-teil" id="{id_}" data-reiter="{id_}">\n<h2 id="{id_}-kopf">{e(titel)}</h2>\n'

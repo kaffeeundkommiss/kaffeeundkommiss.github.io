@@ -76,11 +76,11 @@ h1{margin:6px 0 0;font:700 clamp(30px,5vw,42px)/1.02 var(--kk-titel);text-transf
 
 /* Bereich Wirtschaft (13.12.2026, in Vorbereitung bis zur ersten Auswertung 11.01.2027). Eigene Regeln hier statt in basis.css,
    weil basis.css in 15 Repos kopiert ist. Farben und Muster (Kurve über Rasterlinien) sind Startwerte zum Anpassen. */
-.kk-b-wirt{--kk-akzent:#1B7F5A;--kk-akzent-hell:#E2F1EA;--kk-kopf:#EAF1ED;--kk-markierung:#6FC2A0;--kk-muster:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 39.5H120M0 19.5H120' stroke='%23787060' stroke-opacity='.18'/%3E%3Cpolyline points='0,26 30,16 60,24 90,12 120,26' fill='none' stroke='%231B7F5A' stroke-opacity='.35' stroke-width='3'/%3E%3C/svg%3E")}
+.kk-b-wirt{--kk-akzent:#1B7F5A;--kk-akzent-schrift:#187550;--kk-akzent-hell:#E2F1EA;--kk-kopf:#EAF1ED;--kk-markierung:#6FC2A0;--kk-muster:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 39.5H120M0 19.5H120' stroke='%23787060' stroke-opacity='.18'/%3E%3Cpolyline points='0,26 30,16 60,24 90,12 120,26' fill='none' stroke='%231B7F5A' stroke-opacity='.35' stroke-width='3'/%3E%3C/svg%3E")}
 @media (prefers-color-scheme: dark){
-  :root.kk-b-wirt:not([data-theme="light"]),:root:not([data-theme="light"]) .kk-b-wirt{--kk-akzent:#6FC2A0;--kk-akzent-hell:#1D2B25;--kk-kopf:#212824;--kk-markierung:#6FC2A0}
+  :root.kk-b-wirt:not([data-theme="light"]),:root:not([data-theme="light"]) .kk-b-wirt{--kk-akzent:#6FC2A0;--kk-akzent-hell:#1D2B25;--kk-kopf:#212824;--kk-markierung:#6FC2A0;--kk-akzent-schrift:#6FC2A0}
 }
-:root[data-theme="dark"].kk-b-wirt,:root[data-theme="dark"] .kk-b-wirt{--kk-akzent:#6FC2A0;--kk-akzent-hell:#1D2B25;--kk-kopf:#212824;--kk-markierung:#6FC2A0}
+:root[data-theme="dark"].kk-b-wirt,:root[data-theme="dark"] .kk-b-wirt{--kk-akzent:#6FC2A0;--kk-akzent-hell:#1D2B25;--kk-kopf:#212824;--kk-markierung:#6FC2A0;--kk-akzent-schrift:#6FC2A0}
 
 /* Bereichsübersichten im hellen Modus (10.11.2026): Politik weiß wie die Startseite, Geschichte dezentes Grau. */
 @media (prefers-color-scheme: light){
@@ -596,3 +596,26 @@ body.kk-b-sipo .themen .projekt .band.mit-bild{height:120px}
 .st-hinweis-auswahl{font:400 12px var(--kk-mono);color:var(--kk-grau);margin:6px 0 0}
 details.st-ki{font-size:13px;color:var(--kk-grau)}
 details.st-ki summary{cursor:pointer}
+
+/* Phase 7.3 (30.12.2026, Jan freigegeben): Auf dem Flecktarn ist Titelschrift ohne Kasten schlecht lesbar.
+   Nur Sicherheitspolitik behält den hellen Kasten auch ab 641 px; die NATO-Seite hat ein eigenes Kopfband (kk-nato-seite). */
+@media (min-width:641px){
+  .kk-b-sipo:not(.kk-nato-seite):not(.kk-ukraine-seite) .kk-kopf .kk-schild{background:var(--kk-schild);border:1px solid var(--kk-linie);padding:14px 22px}
+}
+
+/* Phase 7.1: Inhaltsübersicht /inhalt/ (werkzeuge/inhalt.py) */
+.inhaltsuebersicht .ih-anzahl{font:400 13px var(--kk-mono);color:var(--kk-grau);margin:0}
+.ih-sprung{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:600;margin:6px 0 0}
+.ih-sprung a{min-height:24px;display:inline-flex;align-items:center}
+.ih-bereich{border-top:4px solid var(--kk-akzent);padding-top:10px}
+.ih-bereich h2{font:700 24px/1.1 var(--kk-titel);text-transform:uppercase;margin:0 0 6px}
+.ih-bereich h2 a{color:var(--kk-tinte)}
+.ih-bereich .ih-zahl{font:400 13px var(--kk-mono);color:var(--kk-grau);text-transform:none;margin-left:6px}
+.ih-liste{list-style:none;margin:6px 0 0;padding:0}
+.ih-liste .ih-liste{padding-left:18px;border-left:2px solid var(--kk-linie);margin:6px 0 4px 2px}
+.ih-liste li{margin:0 0 10px}
+.ih-titel{font-weight:600}
+.ih-text{display:block;font-size:14px;line-height:1.45;color:var(--kk-grau);max-width:46em}
+.ih-stufe{font-weight:600}
+.ih-quellen{font-size:13px;color:var(--kk-grau)}
+.ih-quellen a{display:inline-block;min-height:24px;line-height:24px}

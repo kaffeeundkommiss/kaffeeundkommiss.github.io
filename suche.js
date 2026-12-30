@@ -332,7 +332,8 @@
         p.appendChild(document.createTextNode(" "));
         p.appendChild(b);
       } else if (!alle.length) {
-        p.appendChild(document.createTextNode(" Andere oder kürzere Begriffe versuchen; gesucht wird nach Wortteilen, alle Wörter müssen vorkommen."));
+        p.appendChild(document.createTextNode(" Andere oder kürzere Begriffe versuchen; gesucht wird nach Wortteilen, alle Wörter müssen vorkommen. "));
+        p.appendChild(el("a", { href: HOST + "/inhalt/", text: "Alle Seiten im Überblick" }));
       }
       liste.appendChild(p);
       return;
@@ -367,7 +368,7 @@
       mehr.addEventListener("click", function () { gezeigt += MAX; zeigen(); feld.focus(); });
       liste.appendChild(mehr);
     }
-    if (stand) liste.appendChild(el("div", { "class": "kk-suche-fuss", text: "Suchindex: " + treffer.length + " Treffer, Stand " + stand.split("-").reverse().join(".") }));
+    if (stand) liste.appendChild(el("div", { "class": "kk-suche-fuss" }, ["Suchindex: " + treffer.length + " Treffer, Stand " + stand.split("-").reverse().join(".") + " · ", el("a", { href: HOST + "/inhalt/", style: "font-size:13px;color:var(--kk-tinte,#23211C)", text: "Alle Seiten im Überblick" })]));
   }
 
   function optionen() { return liste.querySelectorAll("[role=option]"); }
