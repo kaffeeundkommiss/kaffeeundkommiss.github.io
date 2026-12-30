@@ -13,6 +13,7 @@ Takt: am zweiten Montag im Monat (Startwert, erster Lauf 11.01.2027). Die BA ver
    - Gerichtsentscheidungen zu Zurückweisungen (B11, Feld `rechtsstand`)
    - Jahres- und Halbjahreswerte, sobald erschienen: BIP (Destatis, AK VGR der Länder), Wanderung (StaLa), Breitbandatlas
    Regel: zwei unabhängige Quellen je Aussage, sonst `"eine": true`.
+   Bei jeder neuen oder geänderten Zahl das Feld `einordnung` des Ziels mitprüfen: nur aus den Angaben unter `gemessen` schließen, keine neuen Zahlen; ohne Daten „Noch keine Einordnung möglich: …“. Ändert sich ein Status (z. B. Basiswert eingetragen), Einordnung neu schreiben. `{alq:Deutschland}` und `{alq:Sachsen-Anhalt}` setzt das Skript selbst.
 3. In `ziele.json` `stand` und `naechster_lauf` setzen, Skript ohne `--abruf` erneut laufen lassen.
 4. Seite im Browser prüfen (Konsole ohne Fehler, Reiter wechseln), dann Commit.
 

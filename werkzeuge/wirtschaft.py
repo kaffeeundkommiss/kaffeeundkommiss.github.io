@@ -205,6 +205,31 @@ def alq_text(am, reg, b):
     return b.text(t)
 
 
+def alq_einordnung(am, reg):
+    letzt, vj = alq_vergleich(am, reg)
+    if not vj:
+        return "Für einen Vorjahresvergleich fehlt der Wert von vor einem Jahr."
+    d = round(letzt["quote"] - vj["quote"], 1)
+    if d == 0:
+        return f"Die Arbeitslosenquote liegt mit {zahl(letzt['quote'], 1)} % auf dem Stand des Vorjahresmonats."
+    richtung = "über" if d > 0 else "unter"
+    return (f"Die Arbeitslosenquote liegt mit {zahl(letzt['quote'], 1)} % um {zahl(abs(d), 1)} Prozentpunkte {richtung} "
+            "dem Vorjahresmonat (eigene Rechnung).")
+
+
+def einordnung(z, am, b):
+    """Dritter Schritt jeder Zielkarte: was sich aus den gezeigten Zahlen schließen lässt (Nachbesserung 30.12.2026)."""
+    t = z.get("einordnung")
+    if not t:
+        sys.exit(f"{z['id']}: Feld einordnung fehlt (ohne Daten: „Noch keine Einordnung möglich: …“)")
+    for reg in REGIONEN:
+        t = t.replace("{alq:" + reg + "}", alq_einordnung(am, reg))
+    if "{alq:" in t:
+        sys.exit(f"{z['id']}: unbekannter Platzhalter in einordnung")
+    offen = " z-einordnung-offen" if t.startswith("Noch keine Einordnung möglich") else ""
+    return f'<p class="z-zwischen">Einordnung</p><p class="z-einordnung{offen}">{b.text(t)}</p>'
+
+
 def alq_grafik(am):
     de = am["reihen"]["Deutschland"]
     st = am["reihen"]["Sachsen-Anhalt"]
@@ -300,6 +325,7 @@ def karte(z, am, asyl, b):
              '<div class="z-kopf">',
              f'<span class="z-nr">{e(z["id"])}</span><span class="z-ebene z-{z["ebene"].lower()}">{e(z["ebene"])}</span>',
              f'<h3>{e(z["thema"])}</h3>{plakette(z, am)}</div>',
+             '<p class="z-zwischen">Versprochen</p>',
              f'<p class="z-wortlaut">{e(z["wortlaut"])}</p>',
              f'<p class="z-fund">{e(z["fundstelle"])}{"".join(b.verweis(q) for q in z["q"])} · {TYP_TEXT[z["typ"]]}</p>',
              '<p class="z-zwischen">Gemessen</p><ul class="z-mess">']
@@ -333,6 +359,7 @@ def karte(z, am, asyl, b):
         teile.append("</ol>")
         if z.get("schritte_hinweis"):
             teile.append(f'<p class="hinweis">{b.text(z["schritte_hinweis"])}</p>')
+    teile.append(einordnung(z, am, b))
     teile.append(f'<p class="z-naechste"><b>Nächste Prüfung:</b> {e(z["naechste"])}</p></article>')
     return "".join(teile)
 
@@ -371,11 +398,16 @@ def baue():
         '<a href="#z-B1">Mehr</a></span></div>'
         '</div>')
 
+    # Übersicht nach Zielart getrennt (Nachbesserung 30.12.2026): erst bezifferte Ziele, dann Richtungsziele, dann Maßnahmen.
     zeilen = []
-    for z in sorted(ziele, key=lambda z: (z["ebene"] != "Bund", int(z["id"][1:]))):
-        reiter_name = next(r[1] for r in REITER if r[0] == z["reiter"])
-        zeilen.append(f'<tr><td><a href="#z-{z["id"]}">{e(z["id"])}</a></td><td>{e(z["ebene"])}</td>'
-                      f'<td>{e(z["thema"])}</td><td>{e(reiter_name)}</td><td>{e(z["typ"])}</td><td>{plakette(z, am)}</td></tr>')
+    for typ, gruppe in (("B", "Bezifferte Ziele: mit Ampel"), ("R", "Richtungsziele: nur die Entwicklung, ohne Urteil"),
+                        ("M", "Maßnahmen: nur der Umsetzungsstand")):
+        auswahl = [z for z in ziele if z["typ"] == typ]
+        zeilen.append(f'<tr class="wi-gruppe"><th colspan="6" scope="colgroup">{e(gruppe)} ({len(auswahl)})</th></tr>')
+        for z in sorted(auswahl, key=lambda z: (z["ebene"] != "Bund", int(z["id"][1:]))):
+            reiter_name = next(r[1] for r in REITER if r[0] == z["reiter"])
+            zeilen.append(f'<tr><td><a href="#z-{z["id"]}">{e(z["id"])}</a></td><td>{e(z["ebene"])}</td>'
+                          f'<td>{e(z["thema"])}</td><td>{e(reiter_name)}</td><td>{e(z["typ"])}</td><td>{plakette(z, am)}</td></tr>')
     uebersicht = ('<div class="tab"><table class="wi-uebersicht"><thead><tr><th>Nr.</th><th>Ebene</th><th>Ziel</th>'
                   '<th>Reiter</th><th>Typ</th><th>Stand</th></tr></thead><tbody>' + "".join(zeilen) + "</tbody></table></div>")
 
@@ -410,9 +442,9 @@ def baue():
                 'Koalitionsvertrag. Maßstab ist deshalb seine Regierungserklärung vom 15. Dezember 2026, „Vom Aufbruch zur '
                 f'Veränderung: Die Vision für unser Sachsen-Anhalt“{b.verweis("re2026")}{b.verweis("lt-re")}. Eine Regierungserklärung ist eine '
                 'Absichtserklärung vor dem Landtag, kein Vertrag.</p></div>'
+                + warum(ziele) + so_lesen() +
                 '<h3 id="alle-ziele">Alle Ziele auf einen Blick</h3>'
-                '<p class="hinweis">Typ B: beziffertes Ziel, bekommt eine Ampel. Typ R: Richtungsziel, nur die Entwicklung. '
-                'Typ M: Maßnahme, nur der Status. Mehr dazu im Reiter <a href="#methodik">Methodik</a>.</p>' + uebersicht +
+                '<p class="hinweis">Getrennt nach Art des Ziels. Mehr dazu im Reiter <a href="#methodik">Methodik</a>.</p>' + uebersicht +
                 karten["ueberblick"]),
         bericht("arbeitsmarkt", "Arbeitsmarkt",
                 "Mindestlohn, Tarifbindung, Beschäftigung und neue Arbeitsplätze. Die Arbeitslosenzahlen kommen jeden Monat "
@@ -452,6 +484,40 @@ def baue():
              .replace("{{NAECHSTER}}", e(naechster)))
     SEITE.write_text(seite, encoding="utf-8")
     print(f"geschrieben: {SEITE.relative_to(WURZEL)} ({len(ziele)} Ziele, {len(quellen)} Quellen)")
+
+
+def warum(ziele):
+    """Abschnitt „Warum diese Ziele?“: Herkunft der Themen und Auswahlregel (Nachbesserung 30.12.2026)."""
+    n_bund = sum(z["ebene"] == "Bund" for z in ziele)
+    n_land = len(ziele) - n_bund
+    n_b = sum(z["typ"] == "B" for z in ziele)
+    return ('<h3 id="warum">Warum diese Ziele?</h3>'
+            '<p>Die Seite deckt sechs Themen ab. Arbeitsmarkt, Zu- und Abwanderung, ländlicher Raum und Infrastruktur '
+            'sind die vier Themen, mit denen der Bereich Wirtschaft angekündigt wurde. Migration und öffentlich-rechtlicher '
+            'Rundfunk kamen am 28. Dezember 2026 hinzu. Zwei übergreifende Ziele, Wirtschaftswachstum im Bund und der '
+            'Landeshaushalt in Sachsen-Anhalt, stehen im Überblick.</p>'
+            f'<p>Zu jedem Thema sind die Aussagen aus Koalitionsvertrag und Regierungserklärung aufgenommen, die sich an einer '
+            f'Kennzahl oder an einem Umsetzungsschritt prüfen lassen: {n_bund} Ziele des Bundes und {n_land} des Landes. '
+            'Die Auswahl ist nicht vollständig. Beide Dokumente enthalten viele weitere Vorhaben, auch zu anderen Themen. '
+            f'Bezifferte Ziele sind selten, im Katalog sind es {n_b} von {len(ziele)}. Die übrigen sind Richtungsziele oder '
+            'Maßnahmen.</p>')
+
+
+def so_lesen():
+    """Lesehilfe über der Übersicht (Nachbesserung 30.12.2026)."""
+    return ('<div class="kasten wi-lesen"><h3 id="so-lesen">So lesen Sie die Seite</h3><ol class="wi-liste">'
+            '<li>Jedes Ziel steht auf einer Karte mit drei Schritten: <b>Versprochen</b> (Wortlaut und Fundstelle), '
+            '<b>Gemessen</b> (Kennzahl mit Quelle und Datum) und <b>Einordnung</b> (was sich aus diesen Zahlen sagen lässt '
+            'und was nicht).</li>'
+            '<li>Eine Ampel gibt es nur für bezifferte Ziele, die eine Zahl oder einen Termin nennen: '
+            '<span class="st ampel st-erreicht">erreicht</span> <span class="st ampel st-offen">offen</span> '
+            '<span class="st ampel st-nicht-erreicht">nicht erreicht</span> <span class="st ampel st-nicht-messbar">noch keine Bewertung</span>.</li>'
+            '<li>Richtungsziele und Maßnahmen tragen eine gestrichelte Plakette ohne Farbe, zum Beispiel '
+            '<span class="st lage st-steigt">Ausbau steigt</span> oder <span class="st lage st-angekuendigt">Angekündigt</span>. '
+            'Sie beschreibt nur Entwicklung oder Umsetzungsstand, kein Urteil.</li>'
+            '<li>Fehlt eine Zahl, steht das ausdrücklich da: „Basiswert folgt“ oder „Noch keine Einordnung möglich“. '
+            'Die Seite schätzt keine fehlenden Werte.</li>'
+            '<li>Bei Migration und Rundfunk gibt es nie eine Ampel.</li></ol></div>')
 
 
 def methodik(b, stand, naechster):
