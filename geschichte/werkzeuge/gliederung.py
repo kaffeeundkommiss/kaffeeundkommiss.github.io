@@ -31,6 +31,12 @@ VORSCHAU = {  # vorhandene Vorschaubilder (werkzeuge/vorschau.js); neue Bereichs
     "geschichte": ("geschichte.jpg?v=0f378e6e", "Kriege 1864 bis 1918: Kaffee und Kommiss"),
     "einigungskriege": ("einigungskriege.jpg?v=1ee97db7", "Einigungskriege 1864–1871: KI-generierte Illustration (Soldat mit Pickelhaube an einer Mauer, Verwundetenversorgung, Geschütz), kein historisches Foto. Kaffee und Kommiss"),
     "erster-weltkrieg": ("erster-weltkrieg.jpg?v=4285885d", "Der Erste Weltkrieg 1914–1918: drei KI-generierte Illustrationen (Soldat im Schützengraben, Flieger vor einem roten Doppeldecker, Marineoffizier an Deck), keine historischen Fotos. Kaffee und Kommiss"),
+    # WK-Bereiche mit eigenem Bild (Phase 6.1, 30.12.2026); Hash nach neuem vorschau.js-Lauf hier nachtragen
+    "wk-bereich-landkrieg": ("wk-bereich-landkrieg.jpg?v=af67c1df", "Landkrieg 1914–1918: KI-generierte Illustration (Soldat mit Stahlhelm im Schützengraben), kein historisches Foto. Kaffee und Kommiss"),
+    "wk-bereich-luftkrieg": ("wk-bereich-luftkrieg.jpg?v=f5674904", "Luftkrieg 1914–1918: KI-generierte Illustration (Flieger im Ledermantel vor einem roten Flugzeug), kein historisches Foto. Kaffee und Kommiss"),
+    "wk-bereich-seekrieg": ("wk-bereich-seekrieg.jpg?v=7f7a1a57", "Seekrieg 1914–1918: KI-generierte Illustration (Marineoffizier an Deck eines Kriegsschiffs), kein historisches Foto. Kaffee und Kommiss"),
+    "wk-bereich-uebersee": ("wk-bereich-uebersee.jpg?v=d632ae8b", "Krieg in Übersee 1914–1918: KI-generierte Illustration (Askari-Soldat vor einer Reichsflagge unter Palmen), kein historisches Foto. Kaffee und Kommiss"),
+    "wk-bereich-kaiserreich": ("wk-bereich-kaiserreich.jpg?v=1da99836", "Kaiserreich 1914–1918: KI-generierte Illustration (Veteran mit Augenbinde und Krücke vor einer Suppenküche, Reichstagsgebäude), kein historisches Foto. Kaffee und Kommiss"),
 }
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -469,7 +475,8 @@ def seite(*, pfad, titel, beschreibung, kicker, h1, einleitung, name, unter, ico
         kopf = ('<nav class="kk-pfad" aria-label="Pfad"><div class="kk-in">' + " › ".join(teile)
                 + f' › <span aria-current="page">{e(name)}</span></div></nav>\n')
     schild_href = pfadleiste[-1][1] if pfadleiste else SITE
-    # banner=False (nur Geschichte-Übersicht): kein Bereichsbanner, Titel direkt unter der Hauptnavigation.
+    # banner=False: kein Bereichsbanner, Titel direkt unter der Hauptnavigation. Seit 30.12.2026 (Jan) nutzt keine Seite
+    # den Schalter mehr; die Geschichte-Übersicht hat wieder ein Kopfband wie die anderen Bereiche.
     if banner:
         kopf += f'''<header class="kk-kopf">
   <div class="wrap">
@@ -644,8 +651,8 @@ def main():
              "Weltkrieg 1914–1918 mit Landkrieg, Luftkrieg, Seekrieg, Übersee und dem Kaiserreich im Krieg, jede Angabe mit Quelle.")
     schreiben("geschichte/index.html", seite(
         pfad="geschichte/", titel="Geschichte", beschreibung=besch, kicker=None, h1="Geschichte 1864–1918",
-        einleitung="Von den Einigungskriegen über die Gründung des Kaiserreichs bis zum Ersten Weltkrieg.", banner=False,
-        name="Geschichte", unter="Kriege 1864 bis 1918, mit Karten und Belegen", icon="geschichte", vorschau="geschichte",
+        einleitung="Von den Einigungskriegen über die Gründung des Kaiserreichs bis zum Ersten Weltkrieg.",
+        name="Geschichte", unter="Einigungskriege, Kaiserreich und Erster Weltkrieg", icon="geschichte", vorschau="geschichte",
         pfadleiste=None, inhalt=inhalt))
 
     # 2. Einigungskriege und Kaiserreich
@@ -703,7 +710,7 @@ def main():
             pfad=f"geschichte/erster-weltkrieg/{b['ordner']}/", titel=f"{b['titel']} · Erster Weltkrieg",
             beschreibung=f"Erster Weltkrieg, Bereich {b['titel']}: {b['kurz']}.",
             kicker=f"Erster Weltkrieg · {b['rubrik']}", h1=b["titel"], einleitung=b["einleitung"],
-            name=b["titel"], unter="Erster Weltkrieg 1914–1918", icon=b.get("icon", "erster-weltkrieg"), vorschau="erster-weltkrieg",
+            name=b["titel"], unter="Erster Weltkrieg 1914–1918", icon=b.get("icon", "erster-weltkrieg"), vorschau=f"wk-bereich-{b['ordner']}",
             pfadleiste=[("Geschichte", G), ("Erster Weltkrieg 1914–1918", WK)], inhalt=inhalt, noindex=not fertig))
 
     # 4. Kachelreihen in den vorhandenen Übersichten
