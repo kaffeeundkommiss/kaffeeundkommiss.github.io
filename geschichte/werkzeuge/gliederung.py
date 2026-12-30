@@ -20,6 +20,8 @@ Aufruf im Repo-Wurzelverzeichnis:
 import html
 import os
 import re
+import pathlib
+import sys
 
 WURZEL = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SITE = "https://kaffeeundkommiss.github.io/"
@@ -355,6 +357,14 @@ def e(s):
     return html.escape(s, quote=True)
 
 
+def kachel_srcset(pre, datei, gross):
+    """srcset/sizes für Kachelbilder mit kleiner Fassung (Phase 7.5, werkzeuge/bildgroessen.py)."""
+    wurzel = pathlib.Path(__file__).resolve().parents[2]
+    sys.path.insert(0, str(wurzel / "werkzeuge"))
+    from bildgroessen import srcset_attr
+    return srcset_attr(f"{pre}{e(datei)}", wurzel / datei, gross)
+
+
 def kachel(k, pre, gross=False):
     """Eine Kachel im Stil der Bereichsübersichten. pre: relativer Weg zum Repo-Wurzelordner."""
     klassen = "projekt kk-b-gesch" + (" kk-einigung" if k.get("muster") else "") + (" gross" if gross else "")
@@ -362,7 +372,7 @@ def kachel(k, pre, gross=False):
     band = f'<span class="band"><img src="{pre}icons/{icon}.svg" alt="" width="40" height="40"></span>'
     if k.get("bild"):  # Titelbild statt Musterband; Bilder sind KI-generiert (Schild „KI-Bild“, Hinweis unter dem Raster)
         datei, pos = k["bild"]
-        band = (f'<span class="band mit-bild"><img class="titelbild" src="{pre}{e(datei)}" alt="" '
+        band = (f'<span class="band mit-bild"><img class="titelbild" src="{pre}{e(datei)}"{kachel_srcset(pre, datei, gross)} alt="" '
                 f'style="object-position:{e(pos)}" loading="lazy"><span class="ki">KI-Bild</span>'
                 f'<img src="{pre}icons/{icon}.svg" alt="" width="40" height="40"></span>')
     band, video_attr = mit_video(k, band, pre)
@@ -399,7 +409,7 @@ def karte(k, pre, themen):
     klassen = "projekt kk-b-gesch mit-links" + (" kk-einigung" if k.get("muster") else "") + " gross"
     icon = k.get("icon", "erster-weltkrieg")
     datei, pos = k["bild"]
-    band = (f'<span class="band mit-bild"><img class="titelbild" src="{pre}{e(datei)}" alt="" '
+    band = (f'<span class="band mit-bild"><img class="titelbild" src="{pre}{e(datei)}"{kachel_srcset(pre, datei, True)} alt="" '
             f'style="object-position:{e(pos)}" loading="lazy"><span class="ki">KI-Bild</span>'
             f'<img src="{pre}icons/{icon}.svg" alt="" width="40" height="40"></span>')
     band, video_attr = mit_video(k, band, pre)

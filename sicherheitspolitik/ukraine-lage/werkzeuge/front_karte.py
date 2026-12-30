@@ -258,7 +258,7 @@ AB = lambda s: " ".join(str(i) for i in range(s, N + 1))
 
 
 def svg():
-    t = [f'<svg class="kk-karte uf-karte" viewBox="0 0 {K.W} {K.H}" role="img" aria-labelledby="uf-titel uf-beschr">'
+    t = [f'<svg class="kk-karte uf-karte" viewBox="0 0 {K.W} {K.H}" role="group" aria-labelledby="uf-titel uf-beschr">'
          '<title id="uf-titel">Frontverlauf in der Ukraine seit 2014, schematisch</title>'
          '<desc id="uf-beschr">Karte der Ost- und Südukraine mit den von Russland kontrollierten Gebieten in acht Zeitschritten: '
          'vor der Invasion 2022 (Krim und Teile des Donbas), größte Ausdehnung Ende März 2022, Juli 2022, nach den '
