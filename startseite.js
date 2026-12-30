@@ -1,4 +1,4 @@
-/* Startseite: Stand-Angaben und Wochenpunkte aus vorhandenen Daten (28.12.2026).
+/* Startseite, Politik- und Sicherheitspolitik-Übersicht (seit 30.12.2026): Stand-Angaben und Wochenpunkte aus vorhandenen Daten (28.12.2026).
    Quellen: Ukraine-Lage (lage.json, neu_seit_letzter_woche.csv) und data.json der Partei-Monitore und des Koalitionsrechners.
    Ohne JavaScript oder bei Fehlern bleibt der feste Text der Seite stehen. */
 (function () {
@@ -84,5 +84,7 @@
   })).then(function (liste) {
     var neu = liste.filter(Boolean).sort(function (a, b) { return b - a; })[0];
     setzeStand("politik", neu, "Aktualisiert");
+    // Politik-Übersicht: Stand je Monitor (data-stand="fdp-monitor" usw.)
+    MONITORE.forEach(function (m, i) { setzeStand(m, liste[i], "Aktualisiert"); });
   });
 })();

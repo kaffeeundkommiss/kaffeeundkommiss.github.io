@@ -577,6 +577,8 @@ body.kk-b-sipo .themen .projekt .band.mit-bild{height:120px}
 .st-liste .was{display:block;color:var(--kk-grau);font-size:14px;font-weight:400}
 .st-liste .bald{color:var(--kk-grau)}
 .st-liste .was .stand{display:flex;margin:2px 0}
+/* Kennzeichen „aktualisiert“ in „Neu und aktualisiert“ (Phase 6.6) */
+.st-liste .st-art{display:inline-block;margin-right:6px;padding:1px 5px;border:1px solid var(--kk-linie);font:600 11px/1.4 var(--kk-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--kk-tinte)}
 .st-anfang{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 @media (max-width:900px){.st-anfang{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.st-anfang{grid-template-columns:1fr}}

@@ -274,6 +274,60 @@
       "unter": "Japans Angriff und die Gefangenen von Bandō.",
       "vorlage": "geschichte/erster-weltkrieg/uebersee/werkzeuge/vorschau-tsingtau.html",
       "alt": "Tsingtau 1914: KI-generierte Illustration in zwei Hälften (japanische Infanterie vor einem Fort, Musiker im Gefangenenlager), kein historisches Foto. Kaffee und Kommiss"
+    },
+    {
+      "datei": "geschichte/erster-weltkrieg/kaiserreich/index.html",
+      "bild": "wk-bereich-kaiserreich",
+      "kicker": "Kaffee und Kommiss · Erster Weltkrieg",
+      "titel": "Kaiserreich 1914–1918",
+      "unter": "Der Kaiser, Hindenburg und Ludendorff, die Revolution 1918.",
+      "vorlage": "geschichte/erster-weltkrieg/werkzeuge/vorschau-bereich-kaiserreich.html",
+      "alt": "Kaiserreich 1914–1918: KI-generierte Illustration (Veteran mit Augenbinde und Krücke vor einer Suppenküche, Reichstagsgebäude), kein historisches Foto. Kaffee und Kommiss"
+    },
+    {
+      "datei": "geschichte/erster-weltkrieg/landkrieg/index.html",
+      "bild": "wk-bereich-landkrieg",
+      "kicker": "Kaffee und Kommiss · Erster Weltkrieg",
+      "titel": "Landkrieg 1914–1918",
+      "unter": "Ernst Jünger an der Westfront, Walter Flex an der Ostfront, Bullecourt 1917, Gaskrieg.",
+      "vorlage": "geschichte/erster-weltkrieg/werkzeuge/vorschau-bereich-landkrieg.html",
+      "alt": "Landkrieg 1914–1918: KI-generierte Illustration (Soldat mit Stahlhelm im Schützengraben), kein historisches Foto. Kaffee und Kommiss"
+    },
+    {
+      "datei": "geschichte/erster-weltkrieg/luftkrieg/index.html",
+      "bild": "wk-bereich-luftkrieg",
+      "kicker": "Kaffee und Kommiss · Erster Weltkrieg",
+      "titel": "Luftkrieg 1914–1918",
+      "unter": "Das Jagdgeschwader Richthofen und die deutschen Luftschiffe.",
+      "vorlage": "geschichte/erster-weltkrieg/werkzeuge/vorschau-bereich-luftkrieg.html",
+      "alt": "Luftkrieg 1914–1918: KI-generierte Illustration (Flieger im Ledermantel vor einem roten Flugzeug), kein historisches Foto. Kaffee und Kommiss"
+    },
+    {
+      "datei": "geschichte/erster-weltkrieg/seekrieg/index.html",
+      "bild": "wk-bereich-seekrieg",
+      "kicker": "Kaffee und Kommiss · Erster Weltkrieg",
+      "titel": "Seekrieg 1914–1918",
+      "unter": "U-Boot-Krieg, Seeschlachten und Kaperfahrten.",
+      "vorlage": "geschichte/erster-weltkrieg/werkzeuge/vorschau-bereich-seekrieg.html",
+      "alt": "Seekrieg 1914–1918: KI-generierte Illustration (Marineoffizier an Deck eines Kriegsschiffs), kein historisches Foto. Kaffee und Kommiss"
+    },
+    {
+      "datei": "geschichte/erster-weltkrieg/uebersee/index.html",
+      "bild": "wk-bereich-uebersee",
+      "kicker": "Kaffee und Kommiss · Erster Weltkrieg",
+      "titel": "Krieg in Übersee 1914–1918",
+      "unter": "Die deutschen Kolonien und Tsingtau 1914.",
+      "vorlage": "geschichte/erster-weltkrieg/werkzeuge/vorschau-bereich-uebersee.html",
+      "alt": "Krieg in Übersee 1914–1918: KI-generierte Illustration (Askari-Soldat vor einer Reichsflagge unter Palmen), kein historisches Foto. Kaffee und Kommiss"
+    },
+    {
+      "datei": "geschichte/erster-weltkrieg/luftkrieg/luftschiffe/index.html",
+      "bild": "wk-luftschiffe",
+      "kicker": "Kaffee und Kommiss · Erster Weltkrieg",
+      "titel": "Luftschiffe 1914–1918",
+      "unter": "Die Angriffe auf England und die Afrika-Fahrt von L 59.",
+      "vorlage": "geschichte/erster-weltkrieg/luftkrieg/werkzeuge/vorschau-luftschiffe.html",
+      "alt": "Luftschiffe 1914–1918: KI-generierte Illustration (Luftschiff über einem Luftschiffhafen, davor ein Kommandant im Ledermantel), kein historisches Foto. Kaffee und Kommiss"
     }
   ]
 }
