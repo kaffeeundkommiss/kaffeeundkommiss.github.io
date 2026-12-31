@@ -47,8 +47,9 @@ JUENGER = dict(titel="Ernst Jünger an der Westfront 1914–1918", href=SITE + "
                text="Jünger wurde mit seinem Kriegsbuch „In Stahlgewittern“ bekannt. Eine Karte zeigt seinen Weg als "
                     "Infanterist mit sieben Verwundungen; dazu ein Vergleich zwischen Tagebuch und Buch.",
                hinweis="Mit Karte und Textvergleich",
-               bild=("geschichte/erster-weltkrieg/bilder/kacheln/juenger.jpg", "50% 18%"),
-               # KI-Clip (Jan, 17.12.2026), Ziel: Kopfbild Stahlgewitter/index.html (Repo stahlgewitter, gleicher Name)
+               bild=("geschichte/erster-weltkrieg/bilder/kacheln/juenger.jpg", "50% 40%"),
+               # neues KI-Bild (Jan, 31.12.2026, Stoßtrupp hinter Sandsäcken); Clip vorerst Kamerafahrt (ffmpeg).
+               # Ziel: Kopfbild Stahlgewitter/index.html (Repo stahlgewitter, gleicher Name)
                video=("geschichte/erster-weltkrieg/bilder/kacheln/juenger", "kachel-juenger"))
 BULLECOURT = dict(titel="Bullecourt 1917: ein Panzerangriff in Nordfrankreich", href=SITE + "bullecourt/", icon="bullecourt",
                   text="Australische und britische Truppen griffen 1917 bei Bullecourt eine deutsche Verteidigungsstellung "
