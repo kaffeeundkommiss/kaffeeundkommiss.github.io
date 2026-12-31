@@ -124,7 +124,7 @@ LUFTSCHIFFE = dict(titel="Luftschiffe 1914–1918", href="luftschiffe/", icon="l
                    hinweis="Mit zwei Karten und Lesarten",
                    bild=("geschichte/erster-weltkrieg/bilder/kacheln/luftschiffe.jpg", "50% 40%"),
                    # neues KI-Bild (Jan, 30.12.2026, Zeppelin über nächtlicher Stadt, damit es sich von Richthofen
-                   # absetzt); Clip vorerst langsame Kamerafahrt über das Bild (ffmpeg), bis Jans KI-Clip kommt.
+                   # absetzt); KI-Clip daraus (Jan, 31.12.2026).
                    # Zielseite ohne Kopfbild
                    video=("geschichte/erster-weltkrieg/bilder/kacheln/luftschiffe", "kachel-luftschiffe"))
 
