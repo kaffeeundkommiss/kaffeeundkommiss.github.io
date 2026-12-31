@@ -75,8 +75,9 @@ RICHTHOFEN = dict(titel="Der „Rote Baron“ und sein Jagdgeschwader 1916–191
                   text="Manfred von Richthofen gilt als erfolgreichster Jagdflieger des Krieges. Eine Karte zeigt, wo seine "
                        "Einheit an der Westfront lag; dazu Seiten zu einzelnen Ereignissen bis zu seinem Tod 1918.",
                   hinweis="Mit Karte und Ereignisseiten",
-                  bild=("geschichte/erster-weltkrieg/bilder/kacheln/richthofen.jpg", "50% 30%"),
-                  # KI-Clip (Jan, 19.12.2026, Hochformat); Zielseite im Repo erster-Weltkrieg ohne Kopfbild
+                  bild=("geschichte/erster-weltkrieg/bilder/kacheln/richthofen.jpg", "40% 40%"),
+                  # neues Bild (Jan, 31.12.2026, Luftkampf roter Doppeldecker); Clip vorerst Kamerafahrt (ffmpeg).
+                  # Zielseite im Repo erster-Weltkrieg ohne Kopfbild
                   video=("geschichte/erster-weltkrieg/bilder/kacheln/richthofen", "kachel-richthofen"))
 
 UBOOT = dict(titel="Der U-Boot-Krieg 1914–1918", href="u-boot-krieg/", icon="seekrieg",
