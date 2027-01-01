@@ -490,15 +490,17 @@ body.kk-b-sipo .themen .projekt .band.mit-bild{height:120px}
 .projekt.kommentar .titel,.projekt.kommentar .text{position:relative;color:#FFFFFF}
 .projekt.kommentar .hinweis{color:#FFFFFF}
 .projekt.kommentar:hover{border-color:#FFFFFF;outline:1px solid #000000}
-.kommentar-kopf{background:#000000;color:#FFFFFF;padding:22px 28px;border:none}
-.kommentar-kopf .marke{font:600 12px/1.2 var(--kk-mono);letter-spacing:.14em;text-transform:uppercase;color:#FFFFFF}
-.kommentar-kopf h1{color:#FFFFFF;margin:8px 0 6px}
-.kommentar-kopf p{color:#FFFFFF}
-.kommentar-kopf .autor{font:13px/1.4 var(--kk-mono);color:#FFFFFF}
-.kommentar-hinweis{margin:16px 0;padding:10px 14px;border:none;background:#E0E0E0;color:#000000;font-size:14px;line-height:1.5}
-.kommentar-hinweis b{color:#000000}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kommentar-kopf,:root:not([data-theme="light"]) .projekt.kommentar{border:1px solid #555555}}
-:root[data-theme="dark"] .kommentar-kopf,:root[data-theme="dark"] .projekt.kommentar{border:1px solid #555555}
+/* Kommentarseiten (01.01.2027, Jan): Schwarz-Weiß-Grau, Kopf hell im Tagmodus, dunkel nur im Nachtmodus. */
+.kommentar-kopf{--km-grund:#EDEDED;--km-schrift:#111111;--km-linie:#111111;background:var(--km-grund);color:var(--km-schrift);padding:22px 28px;border:none;border-bottom:4px solid var(--km-linie)}
+.kommentar-kopf .marke{font:600 12px/1.2 var(--kk-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--km-schrift)}
+.kommentar-kopf h1{color:var(--km-schrift);margin:8px 0 6px}
+.kommentar-kopf p{color:var(--km-schrift)}
+.kommentar-kopf .autor{font:13px/1.4 var(--kk-mono);color:var(--km-schrift)}
+.kommentar-hinweis{--km-hw-grund:#F5F5F5;--km-hw-schrift:#111111;margin:16px 0;padding:10px 14px;border:none;border-left:3px solid #9A9A9A;background:var(--km-hw-grund);color:var(--km-hw-schrift);font-size:14px;line-height:1.5}
+.kommentar-hinweis b{color:var(--km-hw-schrift)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kommentar-kopf{--km-grund:#262626;--km-schrift:#F2F2F2;--km-linie:#F2F2F2}:root:not([data-theme="light"]) .kommentar-hinweis{--km-hw-grund:#1E1E1E;--km-hw-schrift:#E6E6E6}}
+:root[data-theme="dark"] .kommentar-kopf{--km-grund:#262626;--km-schrift:#F2F2F2;--km-linie:#F2F2F2}
+:root[data-theme="dark"] .kommentar-hinweis{--km-hw-grund:#1E1E1E;--km-hw-schrift:#E6E6E6}
 .kommentar-bezug{font-size:14px}
 
 /* Ukraine-Kachel auf der Sicherheitspolitik-Übersicht (15.12.2026, Wunsch Jan): Kopf in den Flaggenfarben
