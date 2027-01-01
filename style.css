@@ -599,6 +599,13 @@ body.kk-b-sipo .themen .projekt .band.mit-bild{height:120px}
 .st-unter a:hover{border-color:var(--kk-tinte)}
 .st-bereich{display:flex;flex-direction:column}
 .st-bereich .projekt{flex:1}
+/* Gleiche Kachelhöhe je Reihe (01.01.2027, Jan): Kachel und Unterthemen-Knöpfe als Subgrid-Zeilen,
+   freier Platz bleibt unter den Knöpfen statt die Kachel zu strecken. Ohne Subgrid-Unterstützung gilt das Flex-Verhalten oben. */
+@supports (grid-template-rows:subgrid){
+  .projekte:has(> .st-bereich){row-gap:16px}
+  .st-bereich{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:4px;align-content:start}
+  .st-bereich .st-unter{align-self:start}
+}
 .st-hinweis-auswahl{font:400 12px var(--kk-mono);color:var(--kk-grau);margin:6px 0 0}
 details.st-ki{font-size:13px;color:var(--kk-grau)}
 details.st-ki summary{cursor:pointer}
