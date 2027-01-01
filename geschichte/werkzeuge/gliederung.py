@@ -539,7 +539,7 @@ def seite(*, pfad, titel, beschreibung, kicker, h1, einleitung, name, unter, ico
 <body class="kk-b-gesch kk-breit{' kk-einigung' if muster else ''}">
 <div class="kk-leiste"><div class="kk-in">
   <a class="kk-haus" href="{SITE}"><img src="{pre}kk-tasse.svg" alt="" width="22" height="22"><span>Kaffee und Kommiss</span></a>
-  <nav class="kk-bereiche" aria-label="Bereiche"><a href="{SITE}politik/">Politik</a><a href="{SITE}sicherheitspolitik/"><span class="kk-lang">Sicherheitspolitik</span><span class="kk-kurz">Sicherheit</span></a><a href="{G}" aria-current="true">Geschichte</a></nav>
+  <nav class="kk-bereiche" aria-label="Bereiche"><a href="{SITE}politik/">Politik</a><a href="{SITE}wirtschaft/">Wirtschaft</a><a href="{SITE}sicherheitspolitik/"><span class="kk-lang">Sicherheitspolitik</span><span class="kk-kurz">Sicherheit</span></a><a href="{G}" aria-current="true">Geschichte</a></nav>
 </div></div>
 {kopf}
 <main>
