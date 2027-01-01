@@ -623,3 +623,17 @@ details.st-ki summary{cursor:pointer}
 .ih-stufe{font-weight:600}
 .ih-quellen{font-size:13px;color:var(--kk-grau)}
 .ih-quellen a{display:inline-block;min-height:24px;line-height:24px}
+
+/* Kommentar-Kachel Startseite (01.01.2027, Jan): Schwarz-Weiß-Grau, hell im Tagmodus, dunkel nur im Nachtmodus.
+   Banner Variante C „Randnotiz mit Stempel“: Stempel MEINUNG, zwei Notizstriche, Symbol Sprechblase (Inline-SVG, currentColor). */
+.kk-b-komm{--kk-akzent:#111111;--kk-akzent-schrift:#111111;--kk-kopf:#EDEDED;--kk-muster:none;--kk-strich:#9A9A9A;--kk-ico:#111111;--kk-ico-z:#FFFFFF}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .kk-b-komm{--kk-akzent:#F2F2F2;--kk-akzent-schrift:#F2F2F2;--kk-kopf:#262626;--kk-strich:#6A6A6A;--kk-ico:#F2F2F2;--kk-ico-z:#111111}
+}
+:root[data-theme="dark"] .kk-b-komm{--kk-akzent:#F2F2F2;--kk-akzent-schrift:#F2F2F2;--kk-kopf:#262626;--kk-strich:#6A6A6A;--kk-ico:#F2F2F2;--kk-ico-z:#111111}
+.kk-b-komm .band{position:relative}
+.kk-b-komm .deko{position:absolute;inset:0;overflow:hidden}
+.kk-b-komm .ico{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-bottom:-18px;border:2px solid var(--kk-papier);border-radius:9px;background:var(--kk-ico);color:var(--kk-ico-z)}
+.kk-b-komm .stempel{position:absolute;text-transform:uppercase;right:16px;top:14px;padding:6px 10px 5px;border:2px solid var(--kk-akzent);color:var(--kk-akzent);font:700 18px/1 var(--kk-titel);letter-spacing:.2em;transform:rotate(-4deg)}
+.kk-b-komm .notiz{position:absolute;left:76px;right:150px;top:30px;height:2px;background:var(--kk-strich)}
+.kk-b-komm .notiz.b{top:42px;right:190px}
