@@ -77,7 +77,7 @@ RICHTHOFEN = dict(titel="Der „Rote Baron“ und sein Jagdgeschwader 1916–191
                        "Einheit an der Westfront lag; dazu Seiten zu einzelnen Ereignissen bis zu seinem Tod 1918.",
                   hinweis="Mit Karte und Ereignisseiten",
                   bild=("geschichte/erster-weltkrieg/bilder/kacheln/richthofen.jpg", "40% 40%"),
-                  # neues Bild (Jan, 31.12.2026, Luftkampf roter Doppeldecker); Clip vorerst Kamerafahrt (ffmpeg).
+                  # neues Bild (Jan, 31.12.2026, Luftkampf roter Doppeldecker); KI-Clip daraus (Jan, 01.01.2027).
                   # Zielseite im Repo erster-Weltkrieg ohne Kopfbild
                   video=("geschichte/erster-weltkrieg/bilder/kacheln/richthofen", "kachel-richthofen"))
 
