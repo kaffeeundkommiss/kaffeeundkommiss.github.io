@@ -106,7 +106,9 @@ TSINGTAU = dict(titel="Tsingtau 1914", href="tsingtau/", icon="uebersee",
                 text="Japan trat im August 1914 in den Krieg ein und eroberte das deutsche Pachtgebiet Kiautschou. "
                      "Die Gefangenen kamen bis 1920 in Lager wie Bandō, wo 1918 Beethovens Neunte erklang.",
                 hinweis="Mit abspielbarer Karte und Lesarten",
-                bild=("geschichte/erster-weltkrieg/bilder/kacheln/tsingtau.jpg", "50% 45%"))
+                bild=("geschichte/erster-weltkrieg/bilder/kacheln/tsingtau.jpg", "50% 45%"),
+                # KI-Clip (Jan, 02.01.2027), Ziel: Kopfbild uebersee/tsingtau/index.html (gleicher Name, von Hand)
+                video=("geschichte/erster-weltkrieg/bilder/kacheln/tsingtau", "kachel-tsingtau"))
 KAISER = dict(titel="Der Kaiser im Krieg", href="kaiser/", icon="kaiserreich-wk",
               bild=("geschichte/erster-weltkrieg/bilder/kacheln/kaiser.jpg", "60% 22%"),
               text="Wilhelm II. von der Thronrede 1914 bis zur Abdankung 1918: wo er war und wie viel er noch zu sagen hatte.",
@@ -193,7 +195,7 @@ KI_HINWEIS_LAND = ("Bilder der Kacheln Ernst Jünger, Walter Flex an der Ostfron
 KI_HINWEIS_UEBERSEE = ("Bilder der Kacheln Kolonien und Tsingtau 1914: KI-generierte Illustrationen, keine historischen Fotos. "
                        "Kleidung, Uniformen, Waffen, Gebäude und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch "
                        "genau. Die Bilder zeigen Träger und Askari, japanische Infanterie und Musiker im Gefangenenlager sinnbildlich, "
-                       "keine bestimmten Personen und keinen bestimmten Ort. Die Kachel Kolonien spielt beim Antippen kurz einen "
+                       "keine bestimmten Personen und keinen bestimmten Ort. Beide Kacheln spielen beim Antippen kurz einen "
                        "KI-generierten Clip ohne Ton ab, der aus ihrem Bild entstanden ist.")
 KI_HINWEIS_SEE = ("Bilder der Kacheln U-Boot-Krieg, Seeschlachten, Kaperfahrten und Luckner: KI-generierte Illustrationen, keine historischen "
                   "Fotos. U-Boot, Turm, Kleidung und Schiffe sind nicht quellengeprüft und entsprechen keinem bestimmten "
