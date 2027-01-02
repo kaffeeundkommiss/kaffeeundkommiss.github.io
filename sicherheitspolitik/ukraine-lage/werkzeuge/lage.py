@@ -33,6 +33,7 @@ ANKER = {"zivil": "zivil", "kyjiw": "kyjiw", "luftkrieg": "drohnen", "raketen": 
          "front": "gebiet", "militaer": "soldaten", "diplomatie": "meldungen", "taktik": "meldungen"}
 
 
+OSINT_MAX = 3  # Startwert: so viele OSINT-Recherchen zeigt der Reiter Meldungen
 NEU_KERN = 4  # Startwert: so viele Punkte stehen in „Neu seit letzter Woche“ hervorgehoben
 
 
@@ -225,7 +226,7 @@ BLOECKE = ["neu", "kopf", "ueberblick", "front", "luftkrieg", "opfer", "meldunge
 KAPITEL = {
     "front": [("gebiet", "Gebietsveränderung pro Monat"), ("karten", "Lagekarten")],
     "luftkrieg": [("kyjiw", "Kyjiw in der Berichtswoche"), ("drohnen", "Angriffsdrohnen pro Monat"), ("raketen", "Raketen pro Monat")],
-    "opfer": [("zivil", "Zivile Opfer"), ("soldaten", "Getötete ukrainische Soldaten")],
+    "opfer": [("zivil", "Zivile Opfer"), ("soldaten", "Getötete ukrainische Soldaten"), ("karte-zivil", "Karte ziviler Schäden")],
     "datenstand": [("datenstand", "Datenstand"), ("methodik", "Methodik und Grenzen")],
 }
 
@@ -432,7 +433,8 @@ def baue():
     for r in punkte:
         if r["bereich"] not in bereiche:
             bereiche.append(r["bereich"])
-    o.insert(0, kapitelliste([(anker(b), b) for b in bereiche]))
+    osint = lies("osint_recherchen.csv") if (DATEN / "osint_recherchen.csv").exists() else []
+    o.insert(0, kapitelliste([(anker(b), b) for b in bereiche] + ([("m-osint", "OSINT-Recherchen")] if osint else [])))
     for b in bereiche:
         o.append(f'<h3 id="{anker(b)}">{e(b)}</h3><ul class="lg-punkte">')
         for r in (p for p in punkte if p["bereich"] == b):
@@ -443,6 +445,20 @@ def baue():
             o.append(f'<li><time>{stand_datum(r["datum"])}</time> <span class="marke">{e(r["typ"])}</span> {text} <span class="lg-quelle">{q}</span></li>')
         o.append('</ul>')
     o.append(stand_zeile("wochenpunkte", ds, datum(max(r["datum"] for r in punkte))))
+
+    # OSINT-Recherchen (Bellingcat, seit 02.01.2027): nur Link, Datum und eigene Kurzfassung, keine Bilder oder Karten.
+    # Höchstens OSINT_MAX Einträge, neueste zuerst; Pflege im Wochenlauf (Ablaufdatei W2).
+    if osint:
+        o.append('<h3 id="m-osint">OSINT-Recherchen</h3>')
+        o.append('<p>Ausgewählte Recherchen aus offenen Quellen (Fotos, Videos, Satellitenbilder, Schiffsdaten) mit klarem Bezug zum Krieg. '
+                 'Die Texte sind eigene Kurzfassungen der Redaktion (mit KI-Unterstützung erstellt); Bilder und Karten übernehmen wir nicht, bitte im Original ansehen. '
+                 'Jede Recherche zählt hier als eine Quelle. Zahlen daraus gelten erst mit einer zweiten, unabhängigen Quelle als ausreichend belegt.</p>')
+        o.append('<ul class="lg-punkte">')
+        for r in sorted(osint, key=lambda r: r["datum"], reverse=True)[:OSINT_MAX]:
+            o.append(f'<li><time>{datum(r["datum"])}</time> <span class="marke">eigene Zusammenfassung</span> {e(r["text"])} '
+                     f'<span class="lg-quelle"><a href="{e(r["url"])}" lang="en">{e(r["titel"])}</a>, {e(r["quelle"])}, <span class="eine">eine Quelle</span></span></li>')
+        o.append('</ul>')
+        o.append(stand_zeile("osint", ds, datum(max(r["datum"] for r in osint))))
 
     # Soldaten
     o = bl["opfer"]
@@ -455,6 +471,14 @@ def baue():
     o.append(so_lesen("Einzelne öffentliche Angaben des ukrainischen Präsidenten zu getöteten Soldaten, mit Datum.",
                       "Eine laufende amtliche Statistik gibt es nicht. Diese Angaben sind die einzigen offiziellen Werte.",
                       "Einen Verlauf zwischen den Angaben oder die tatsächliche Zahl."))
+
+    # Archivkarte Bellingcat (seit 02.01.2027), nur verlinkt
+    o.append('<h2 id="karte-zivil">Zum Nachschlagen: Karte ziviler Schäden</h2>')
+    o.append('<p><a href="https://ukraine.bellingcat.com/" lang="en">Civilian Harm in Ukraine TimeMap</a> von Bellingcat: einzeln geortete Angriffe auf Wohnhäuser, Schulen, '
+             'Krankenhäuser und andere zivile Orte seit Februar 2022, mit Links zu den Originalaufnahmen. Die Karte ist ein Archiv: Laut Hinweis auf der Karte kommen seit '
+             'August 2025 keine neuen Fälle hinzu (ein Bellingcat-Artikel vom 24.02.2026 nennt Dezember 2025 als Ende). Sie zeigt nur Fälle, die sich sicher orten ließen, '
+             'keine Gesamtzahl und keine geprüfte Verantwortung. Für Opferzahlen gilt oben die UN-Reihe. Nur verlinkt, Inhalte werden hier nicht übernommen. '
+             '<span class="stand">Geprüft 02.01.2027.</span></p>')
 
     # Datenstand
     o = bl["datenstand"]
