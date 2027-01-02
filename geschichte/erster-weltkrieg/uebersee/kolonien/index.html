@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="../../../reiter.css">
 <link rel="stylesheet" href="kolonien.css">
 <link rel="stylesheet" href="../../../../leserfuehrung.css">
+<style>/* Ziel der Überblendung von einer Kachel mit Clip (geschichte/kachel-video.js), Startwerte .6 s / .35 s */@view-transition{navigation:auto}::view-transition-group(kachel-kolonien){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(kachel-kolonien),::view-transition-new(kachel-kolonien){height:100%;object-fit:cover;overflow:clip}::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}@media (prefers-reduced-motion: reduce){@view-transition{navigation:none}}</style>
 </head>
 <body class="kk-b-gesch kk-breit">
 <!-- Seite von Hand gepflegt; die Karten setzt ../werkzeuge/kolonien_karte.py zwischen die Marken karte-afrika und karte-ostafrika. -->
@@ -54,7 +55,7 @@
 
 <main>
 <header class="seitenkopf">
-<figure class="kopfbild"><div class="kopfbild-rahmen"><img src="../../bilder/kacheln/kolonien.jpg" alt="KI-generierte Illustration: Afrikanische Träger mit schweren Lasten auf einem schlammigen Pfad im Regen, daneben Askari in Uniform mit Gewehr" style="object-position:50% 40%" width="1400" height="788"><span class="ki">KI-Bild</span></div>
+<figure class="kopfbild"><div class="kopfbild-rahmen" style="view-transition-name:kachel-kolonien"><img src="../../bilder/kacheln/kolonien.jpg" alt="KI-generierte Illustration: Afrikanische Träger mit schweren Lasten auf einem schlammigen Pfad im Regen, daneben Askari in Uniform mit Gewehr" style="object-position:50% 40%" width="1400" height="788"><span class="ki">KI-Bild</span></div>
 <figcaption>KI-generierte Illustration, kein historisches Foto. Sie stellt Träger und Askari im Feldzug in Ostafrika sinnbildlich dar; Kleidung, Uniformen, Waffen und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch genau. Das Bild zeigt keine bestimmten Personen und keinen bestimmten Ort.</figcaption></figure>
 <div class="kicker">Erster Weltkrieg · Krieg in Übersee · August 1914 bis November 1918</div>
 <h1>Die deutschen Kolonien im Ersten Weltkrieg</h1>

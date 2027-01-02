@@ -99,7 +99,9 @@ KOLONIEN = dict(titel="Die Kolonien 1914–1918", href="kolonien/", icon="uebers
                 text="Togo, Kamerun, Südwestafrika, die Südsee und Tsingtau gingen schnell verloren; in Ostafrika "
                      "kämpfte Lettow-Vorbeck bis November 1918.",
                 hinweis="Mit zwei Karten und Lesarten",
-                bild=("geschichte/erster-weltkrieg/bilder/kacheln/kolonien.jpg", "50% 40%"))
+                bild=("geschichte/erster-weltkrieg/bilder/kacheln/kolonien.jpg", "50% 40%"),
+                # KI-Clip (Jan, 02.01.2027), Ziel: Kopfbild uebersee/kolonien/index.html (gleicher Name, von Hand)
+                video=("geschichte/erster-weltkrieg/bilder/kacheln/kolonien", "kachel-kolonien"))
 TSINGTAU = dict(titel="Tsingtau 1914", href="tsingtau/", icon="uebersee",
                 text="Japan trat im August 1914 in den Krieg ein und eroberte das deutsche Pachtgebiet Kiautschou. "
                      "Die Gefangenen kamen bis 1920 in Lager wie Bandō, wo 1918 Beethovens Neunte erklang.",
@@ -191,7 +193,8 @@ KI_HINWEIS_LAND = ("Bilder der Kacheln Ernst Jünger, Walter Flex an der Ostfron
 KI_HINWEIS_UEBERSEE = ("Bilder der Kacheln Kolonien und Tsingtau 1914: KI-generierte Illustrationen, keine historischen Fotos. "
                        "Kleidung, Uniformen, Waffen, Gebäude und Gelände sind nicht quellengeprüft und in Einzelheiten nicht historisch "
                        "genau. Die Bilder zeigen Träger und Askari, japanische Infanterie und Musiker im Gefangenenlager sinnbildlich, "
-                       "keine bestimmten Personen und keinen bestimmten Ort.")
+                       "keine bestimmten Personen und keinen bestimmten Ort. Die Kachel Kolonien spielt beim Antippen kurz einen "
+                       "KI-generierten Clip ohne Ton ab, der aus ihrem Bild entstanden ist.")
 KI_HINWEIS_SEE = ("Bilder der Kacheln U-Boot-Krieg, Seeschlachten, Kaperfahrten und Luckner: KI-generierte Illustrationen, keine historischen "
                   "Fotos. U-Boot, Turm, Kleidung und Schiffe sind nicht quellengeprüft und entsprechen keinem bestimmten "
                   "Boot, Schiff oder Typ. Die Bilder zeigen keine bestimmten Personen, keine bestimmte Schlacht und keinen "
