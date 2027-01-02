@@ -1,0 +1,59 @@
+/* Iran-Krieg (02.01.2027): baut auf ../ukraine-lage/lage.css auf. Eigene, neutrale Farben ohne Flaggenbezug:
+   Petrol #22555F (Hauptfarbe), Ocker #D1A54A (Kante). Startwerte zum Anpassen. */
+body.kk-b-sipo.kk-iran-seite{--tarn-kopf:#EEF2F1;--kk-muster:none;--ik-haupt:#22555F;--ik-kante:#D1A54A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body.kk-b-sipo.kk-iran-seite{--tarn-kopf:#1F2E31;--ik-haupt:#4F97A3}}
+:root[data-theme="dark"] body.kk-b-sipo.kk-iran-seite{--tarn-kopf:#1F2E31;--ik-haupt:#4F97A3}
+.kk-iran-seite .kk-kopf{border-bottom-color:#22555F}
+.kk-iran-seite .neu-kasten{border-color:#22555F}
+.kk-iran-seite .neu-kasten .neu-kopf{background:#22555F;border-bottom:3px solid #D1A54A}
+.kk-iran-seite .lg-saeule{fill:var(--ik-haupt)}
+.kk-iran-seite .lg-saeule.ik-teil{fill:var(--ik-haupt);fill-opacity:.45;stroke:var(--ik-haupt);stroke-dasharray:3 2}
+.kk-iran-seite .lg-saeule.ik-us{fill:#D1A54A}
+.kk-iran-seite .lg-saeule:hover{fill:var(--kk-tinte)}
+.kk-iran-seite .lg-sw.ik-sw-ukmto{background:var(--ik-haupt)}
+.kk-iran-seite .lg-sw.ik-sw-us{background:#D1A54A}
+.kk-iran-seite .lg-sw.ik-sw-teil{background:transparent;border:1.5px dashed var(--ik-haupt)}
+.typ{display:inline-block;font:600 11px/1.2 var(--kk-mono);padding:2px 6px;border-radius:3px;border:1px solid var(--kk-linie);color:var(--kk-grau);vertical-align:1px;overflow-wrap:anywhere}
+.typ.partei{border-color:#A3261B;color:#A3261B}
+.lg-tab-opfer td:first-child{font-weight:600}
+.lg-tab-opfer td:nth-child(2){white-space:nowrap}
+.ik-hinweis{border-left:4px solid #D1A54A;padding:8px 12px;background:var(--kk-schild,rgba(0,0,0,.03));max-width:48em;font-size:15px}
+
+/* Karte */
+.ik-fig{margin:10px 0 18px}
+.ik-kartenblock{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){.ik-kartenblock{grid-template-columns:1fr}}
+.ik-karte{display:block;width:100%;height:auto;background:#DCE7EA;border:1px solid var(--kk-linie)}
+.ik-land{stroke:#FFFFFF;stroke-width:.8;stroke-linejoin:round}
+.ik-land.ik-sonst{fill:#F1EEE6}
+.ik-land.ik-partei{fill:#C9B27A}
+.ik-land.ik-getroffen{fill:url(#ik-schr)}
+.ik-land.ik-neben{fill:#E4DCCB}
+.ik-schr-grund{fill:#EDE3CB}
+.ik-schr-strich{stroke:#C9B27A;stroke-width:3}
+.ik-name{font:600 24px var(--kk-sans,sans-serif);fill:#4A4639;paint-order:stroke;stroke:#F8F6F0;stroke-width:4px;text-anchor:middle}
+.ik-name.ik-gross{font-size:34px;fill:#23211C}
+.ik-meer{font:italic 500 20px var(--kk-sans,sans-serif);fill:#4F7A83;text-anchor:middle}
+.ik-punkt{stroke:#FFFFFF;stroke-width:2}
+.ik-punkt.ik-angriff{fill:#A3261B}
+.ik-punkt.ik-gegen{fill:#23211C}
+.ik-punkt.ik-see{fill:#22555F}
+.ik-nr{font:700 18px var(--kk-mono,monospace);fill:#FFFFFF;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.ik-ortname{font:600 22px var(--kk-sans,sans-serif);fill:#23211C;paint-order:stroke;stroke:#FFFFFF;stroke-width:4px}
+.ik-legende{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.ik-legende li{display:flex;align-items:center;gap:6px}
+.ik-legende .ik-feld{display:inline-block;width:16px;height:12px;border:1px solid #BBB}
+.ik-feld.ik-partei{background:#C9B27A}
+.ik-feld.ik-getroffen{background:repeating-linear-gradient(45deg,#EDE3CB 0 3px,#C9B27A 3px 6px)}
+.ik-feld.ik-neben{background:#E4DCCB}
+.ik-pkt{display:inline-block;width:12px;height:12px;border-radius:50%}
+.ik-pkt.ik-angriff{background:#A3261B}.ik-pkt.ik-gegen{background:#23211C}.ik-pkt.ik-see{background:#22555F}
+.ik-orte{list-style:none;padding:0;margin:0;font-size:15px}
+.ik-orte li{display:grid;grid-template-columns:28px 1fr;gap:8px;margin:0 0 10px}
+.ik-orte .nr{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;color:#FFF;font:700 12px var(--kk-mono)}
+.ik-orte .nr.ik-angriff{background:#A3261B}.ik-orte .nr.ik-gegen{background:#23211C}.ik-orte .nr.ik-see{background:#22555F}
+.ik-orte .q{font-size:12px;margin-left:4px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ik-karte{background:#2A3B3F}}
+:root[data-theme="dark"] .ik-karte{background:#2A3B3F}
+.ik-wasser{fill:#DCE7EA}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ik-wasser{fill:#2A3B3F}} :root[data-theme="dark"] .ik-wasser{fill:#2A3B3F}

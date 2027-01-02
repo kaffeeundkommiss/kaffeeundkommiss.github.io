@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 80 80">
+  <!-- Symbol Iran-Krieg (02.01.2027): Kompassrose über Meerenge, eigene Zeichnung, ohne Flaggen oder Staatssymbole -->
+  <circle r="38" fill="#FFFFFF" stroke="#23211C" stroke-width="3"/>
+  <clipPath id="i"><circle r="30"/></clipPath>
+  <g clip-path="url(#i)">
+    <rect x="-30" y="-30" width="60" height="60" fill="#22555F"/>
+    <path d="M-30 6 C-14 -2 -4 14 8 6 S 24 -2 30 4 V30 H-30 Z" fill="#D1A54A"/>
+    <path d="M-30 14 C-14 6 -4 22 8 14 S 24 6 30 12" fill="none" stroke="#23211C" stroke-width="1.2" opacity=".55"/>
+  </g>
+  <circle r="30" fill="none" stroke="#23211C" stroke-width="1"/>
+  <g fill="#FFFFFF" stroke="#23211C" stroke-width="1">
+    <path d="M0 -24 L4 -4 L0 0 L-4 -4 Z"/>
+    <path d="M0 24 L4 4 L0 0 L-4 4 Z" fill="#23211C"/>
+    <path d="M-24 0 L-4 -4 L0 0 L-4 4 Z" fill="#23211C"/>
+    <path d="M24 0 L4 -4 L0 0 L4 4 Z"/>
+  </g>
+  <circle r="2.2" fill="#D1A54A" stroke="#23211C" stroke-width="1"/>
+</svg>

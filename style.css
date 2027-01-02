@@ -514,6 +514,16 @@ body.kk-b-sipo .themen .projekt .band.mit-bild{height:120px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .projekt.kk-ukraine .rubrik{color:#6FA8F0}}
 :root[data-theme="dark"] .projekt.kk-ukraine .rubrik{color:#6FA8F0}
 @media (max-width:640px){.projekt.kk-ukraine .band{height:88px}.projekt.kk-ukraine .band img{width:44px;height:54px}}
+/* Iran-Kachel (02.01.2027): neutrale Farben ohne Flaggenbezug, Petrol mit Ockerkante; Startwerte wie Ukraine-Kachel. */
+.projekt.kk-iran{border:2px solid #22555F;border-top:0}
+.projekt.kk-iran .band{height:112px;align-items:center;background:#22555F;border-bottom:4px solid #D1A54A}
+.projekt.kk-iran .band img{width:64px;height:64px;margin:0;border:0;border-radius:0;background:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.projekt.kk-iran .rubrik{color:#22555F}
+.projekt.kk-iran:hover{border-color:#22555F}
+.projekt.kk-iran:hover .titel,.projekt.kk-iran:focus-visible .titel{text-decoration-color:#D1A54A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .projekt.kk-iran .rubrik{color:#7FC0CB}}
+:root[data-theme="dark"] .projekt.kk-iran .rubrik{color:#7FC0CB}
+@media (max-width:640px){.projekt.kk-iran .band{height:88px}.projekt.kk-iran .band img{width:50px;height:50px}}
 /* Sicherheitspolitik-Übersicht: Bundeswehr breit, darunter drei Kacheln in einer Reihe (15.12.2026) */
 @media (min-width:900px){.projekte.drei{grid-template-columns:repeat(3,1fr)}}
 /* Geschichte-Übersicht (21.12.2026): „Militär und Politik nach 1945“ als Zusatz deutlich vom Hauptbereich 1864–1918 absetzen.
@@ -613,7 +623,7 @@ details.st-ki summary{cursor:pointer}
 /* Phase 7.3 (30.12.2026, Jan freigegeben): Auf dem Flecktarn ist Titelschrift ohne Kasten schlecht lesbar.
    Nur Sicherheitspolitik behält den hellen Kasten auch ab 641 px; die NATO-Seite hat ein eigenes Kopfband (kk-nato-seite). */
 @media (min-width:641px){
-  .kk-b-sipo:not(.kk-nato-seite):not(.kk-ukraine-seite) .kk-kopf .kk-schild{background:var(--kk-schild);border:1px solid var(--kk-linie);padding:14px 22px}
+  .kk-b-sipo:not(.kk-nato-seite):not(.kk-ukraine-seite):not(.kk-iran-seite) .kk-kopf .kk-schild{background:var(--kk-schild);border:1px solid var(--kk-linie);padding:14px 22px}
 }
 
 /* Phase 7.1: Inhaltsübersicht /inhalt/ (werkzeuge/inhalt.py) */
